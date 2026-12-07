@@ -8,7 +8,9 @@
 
 ### Q1. What is The Architecture of Mind?
 
-**The Architecture of Mind** is an open, cumulative, adversarial research infrastructure dedicated to investigating the **hard problem of consciousness** — the question of why and how physical processes are accompanied by phenomenal experience. The repository is authored by **Seyed Alireza Alhosseini Almodarresieh** (Independent Researcher, ORCID [0009-0002-4434-2072](https://orcid.org/0009-0002-4434-2072)) and is publicly available at [github.com/modarresi1913/The-Architecture-of-Mind](https://github.com/modarresi1913/The-Architecture-of-Mind).
+**The Architecture of Mind** is an open, interdisciplinary research program investigating the hard problem of consciousness through rigorous analysis of phenomenal experience, physical structure, and psychophysical bridge principles. It develops and tests competing hypotheses, formal models, counterarguments, and empirical approaches to determine whether — and how — physical reality can explain phenomenal presence, qualitative character, and subjective perspective.
+
+The repository is authored by **Seyed Alireza Alhosseini Almodarresieh** (Independent Researcher, ORCID [0009-0002-4434-2072](https://orcid.org/0009-0002-4434-2072)) and is publicly available at [github.com/modarresi1913/The-Architecture-of-Mind](https://github.com/modarresi1913/The-Architecture-of-Mind).
 
 The repository does **not** defend a preferred theory of consciousness. It surveys candidate bridge principles connecting physical organization to phenomenal reality, audits each against adversarial countermodels, and explicitly records what remains unresolved.
 

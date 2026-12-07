@@ -20,6 +20,12 @@
 
 ---
 
+## Project abstract
+
+> **An open, interdisciplinary research program investigating the hard problem of consciousness through rigorous analysis of phenomenal experience, physical structure, and psychophysical bridge principles. It develops and tests competing hypotheses, formal models, counterarguments, and empirical approaches to determine whether — and how — physical reality can explain phenomenal presence, qualitative character, and subjective perspective.**
+
+---
+
 ## What this repository is
 
 **The Architecture of Mind** is an open, cumulative, adversarial research infrastructure dedicated to one of the deepest unresolved problems in philosophy of mind, cognitive science, neuroscience, physics, and theoretical computer science:

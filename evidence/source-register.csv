@@ -1,0 +1,97 @@
+source_id,full_bibliographic_reference,doi_or_url,publication_year,source_type,relevant_claims,verification_status,notes
+SRC-CHALMERS1995,"Chalmers, D. J. (1995). Facing up to the problem of consciousness. Journal of Consciousness Studies, 2(3), 200-219.",—,1995,journal article,CLM-E1;CLM-E2;CLM-E3;CLM-INTNAT,VERIFIED,Conceptual orientation; not newly verified in this run
+SRC-CHALMERS1996,"Chalmers, D. J. (1996). The Conscious Mind. Oxford University Press.",—,1996,book,CLM-HLAW;CLM-INTNAT,VERIFIED,Background reference
+SRC-LEVINE1983,"Levine, J. (1983). Materialism and qualia: the explanatory gap. Pacific Philosophical Quarterly, 64(4), 354-361.",—,1983,journal article,CLM-E2;CLM-INTNAT,VERIFIED,Conceptual orientation
+SRC-LOAR1990,"Loar, B. (1990). Phenomenal states. Philosophical Perspectives, 4, 81-108.",—,1990,journal article,CLM-HID,VERIFIED,Background reference
+SRC-PAPINEAU2002,"Papineau, D. (2002). Thinking about Consciousness. Oxford University Press.",—,2002,book,CLM-HID,VERIFIED,Background reference
+SRC-KRIPKE1980,"Kripke, S. A. (1980). Naming and Necessity. Harvard University Press.",—,1980,book,CLM-HID,VERIFIED,Background reference
+SRC-FRANKISH2016,"Frankish, K. (2016). Illusionism as a problem about phenomenal consciousness. Journal of Consciousness Studies, 23(11-12), 11-39.",—,2016,journal article,CLM-DISSOLUTION,VERIFIED,Background reference
+SRC-GOFF2017,"Goff, P. (2017). Consciousness and Fundamental Reality. Oxford University Press.",—,2017,book,CLM-INTNAT,VERIFIED,Background reference
+SRC-RUSSELL1927,"Russell, B. (1927). The Analysis of Matter. Kegan Paul.",—,1927,book,CLM-INTNAT,VERIFIED,Background reference
+SRC-PERRY1979,"Perry, J. (1979). The problem of the essential indexical. Nous, 13(1), 3-21.",—,1979,journal article,CLM-LPRIME,VERIFIED,Background reference
+SRC-TONONI2004,"Tononi, G. (2004). An information integration theory of consciousness. BMC Neuroscience, 5, 42.",—,2004,journal article,CT-IIT,VERIFIED,Background reference
+SRC-OIZUMI2014,"Oizumi, M., Albantakis, L., and Tononi, G. (2014). From the phenomenology to the mechanisms of consciousness: integrated information theory 3.0. PLoS Computational Biology, 10(5), e1003588.",https://doi.org/10.1371/journal.pcbi.1003588,2014,journal article,CT-IIT,VERIFIED,DOI verified
+SRC-TONONI2016,"Tononi, G., Boly, M., Massimini, M., and Koch, C. (2016). Integrated information theory: from consciousness to its physical substrate. Nature Reviews Neuroscience, 17(7), 450-461.",https://doi.org/10.1038/nrn.2016.44,2016,journal article,CT-IIT,VERIFIED,DOI verified
+SRC-LAMME2006,"Lamme, V. A. F. (2006). Towards a true neural stance on consciousness. Trends in Cognitive Sciences, 10(11), 494-501.",https://doi.org/10.1016/j.tics.2006.09.001,2006,journal article,CT-RP,VERIFIED,DOI verified
+SRC-TSUCHIYA2010,"Tsuchiya, N., and van Boxtel, J. J. A. (2010). Recurrent processing and consciousness. Cognitive Neuroscience, 1, 230-231.",https://doi.org/10.1080/17588928.2010.497582,2010,journal article,CT-RP,VERIFIED,DOI verified
+SRC-ADVERSARIAL2025,"Adversarial testing of global neuronal workspace and integrated information theories of consciousness (2025). Nature, 642, 133-142.",https://doi.org/10.1038/s41586-025-08888-1,2025,journal article,CT-IIT;CT-GNW,VERIFIED,DOI verified
+SRC-DEHAENE2011,"Dehaene, S., and Changeux, J.-P. (2011). Experimental and theoretical approaches to conscious processing. Neuron, 70(2), 200-227.",—,2011,journal article,CT-GNW,VERIFIED,Background reference
+SRC-BAARS1988,"Baars, B. J. (1988). A Cognitive Theory of Consciousness. Cambridge University Press.",—,1988,book,CT-GNW,VERIFIED,Background reference
+SRC-IOANNOU2026,"Ioannou, S. (2026). Monadic panmentalism, the hard problem of consciousness, and the ingredient problem. Synthese, 208, article 41.",https://doi.org/10.1007/s11229-026-05697-5,2026,journal article,CT-PANPSYCH,VERIFIED,DOI verified
+SRC-KIM1998,"Kim, J. (1998). Mind in a Physical World. MIT Press.",—,1998,book,CLM-HCON,VERIFIED,Background reference
+SRC-LEWIS1966,"Lewis, D. (1966). An argument for the identity theory. Journal of Philosophy, 63(1), 17-25.",—,1966,journal article,CLM-HID,VERIFIED,Background reference
+SRC-SHOEMAKER1982,"Shoemaker, S. (1982). The inverted spectrum. Journal of Philosophy, 79(7), 357-381.",—,1982,journal article,CLM-E2,VERIFIED,Background reference
+SRC-BLOCK1995,"Block, N. (1995). On a confusion about a function of consciousness. Behavioral and Brain Sciences, 18(2), 227-247.",—,1995,journal article,CLM-HACCESS,VERIFIED,Background reference
+SRC-FINE1994,"Fine, K. (1994). Essence and modality. Philosophical Perspectives, 8, 1-16.",—,1994,journal article,CLM-HCON,VERIFIED,Background reference
+SRC-LEWIS1986,"Lewis, D. (1986). On the Plurality of Worlds. Blackwell.",—,1986,book,CLM-HCON,VERIFIED,Background reference
+SRC-SHOEMAKER2007,"Shoemaker, S. (2007). Physical Realization. Oxford University Press.",—,2007,book,CLM-PR,VERIFIED,Background reference
+SRC-BAKER2000,"Baker, L. R. (2000). Persons and Bodies. Cambridge University Press.",—,2000,book,CLM-HCON,VERIFIED,Background reference
+SRC-LEWIS1988,"Lewis, D. (1988). What experience teaches. Proceedings of the Russellian Society, 13, 29-57.",—,1988,journal article,CLM-E2,VERIFIED,Background reference
+SRC-CHALMERS2018,"Chalmers, D. J. (2018). The meta-problem of consciousness. Journal of Consciousness Studies, 25(9-10), 6-61.",—,2018,journal article,CLM-DISSOLUTION,VERIFIED,Background reference
+SRC-ARC-COGITATE,"ARC-COGITATE consortium. Experiment 2 materials and pipeline repository Cogitate-consortium/cogitate-msp2.",https://doi.org/10.17617/1.nnma-zh62,2022,dataset+code,CLM-COGITATE-EXP2,VERIFIED,Sample DOI; full-data DOI 10.17617/1.2hd2-sa80; repository commit ff0a7dc6
+SRC-OPENNEURO-DS005684,"OpenNeuro. Dataset ds005684 (color-similarity task; 35 participants; 4 runs; 9 colors).",https://openneuro.org/datasets/ds005684,2022,dataset,CLM-BZ248-BEHAVIORAL;CLM-DS005684-NIFTI;CLM-BZ253,VERIFIED,Versions v1.0.0 (journal citation) and v1.0.1 (project record); manifest of 140 BOLD files approximately 38.9 GB
+SRC-BZ012,"BZ-012: Audits (coreference and identification).",—,2026,research chapter,CLM-HID,RECOVERED,Expanded archive S002
+SRC-BZ014,"BZ-014: Partial Identification of a Latent Target.",—,2026,research chapter,CLM-BZ014,RECOVERED,Interval correction replicated
+SRC-BZ018,"BZ-018: The Phenomenal Determination Principle.",—,2026,research chapter,CLM-CDG;CLM-RIEI,RECOVERED,Expanded archive S002
+SRC-BZ022,"BZ-022: Immanent Physical Realization and the Identity Challenge.",—,2026,research chapter,CLM-PR,RECOVERED,Expanded archive S002
+SRC-BZ022V2,"BZ-022V.2: Finite-State Observability and First-Order Definability Limit.",—,2026,research chapter,CLM-T6,RECOVERED,Theorem T6 conditional on Hanf locality
+SRC-BZ023,"BZ-023: First-Person Reference Fixing and the Identity Test.",—,2026,research chapter,CLM-ACR,RECOVERED,Expanded archive S002
+SRC-BZ024,"BZ-024: The Cross-Reference Warrant.",—,2026,research chapter,CLM-ACR,RECOVERED,Expanded archive S002
+SRC-BZ025,"BZ-025: The Acquaintance Constraint.",—,2026,research chapter,CLM-ACR,RECOVERED,Expanded archive S002
+SRC-BZ026,"BZ-026: The Subject-Boundary Selection Problem.",—,2026,research chapter,CLM-SIP,RECOVERED,Expanded archive S002
+SRC-BZ027,"BZ-027: Causal Exclusion and the Unity of a Subject.",—,2026,research chapter,CLM-BZ027,RECOVERED,Expanded archive S002
+SRC-BZ028,"BZ-028: Phenomenal Specificity and the Inversion Test.",—,2026,research chapter,CLM-E2,RECOVERED,Expanded archive S002
+SRC-BZ029,"BZ-029: Identity Law and Access.",—,2026,research chapter,CLM-HID;CLM-HLAW;CLM-HACCESS,RECOVERED,Expanded archive S002
+SRC-BZ030,"BZ-030: The Triple-Target Identity Audit.",—,2026,research chapter,CLM-HID,RECOVERED,Expanded archive S002
+SRC-BZ031,"BZ-031: A Unified Realization Principle Under Adversarial Test.",—,2026,research chapter,CLM-URP,RECOVERED,Expanded archive S002
+SRC-BZ032,"BZ-032: Perspectival Identity Under Symmetry.",—,2026,research chapter,CLM-PII,RECOVERED,Expanded archive S002
+SRC-BZ033,"BZ-033: Acquaintance Without an Identity Shortcut.",—,2026,research chapter,CLM-ACR,RECOVERED,Expanded archive S002
+SRC-BZ034,"BZ-034: A Posteriori Identity and Explanatory Debt.",—,2026,research chapter,CLM-CTI,RECOVERED,Expanded archive S002
+SRC-BZ035,"BZ-035: The Explanatory Advantage Decision.",—,2026,research chapter,CLM-HID;CLM-HLAW,RECOVERED,Expanded archive S002
+SRC-BZ036,"BZ-036: Constrained Competition and the Risk of the Bridge.",—,2026,research chapter,CLM-HID;CLM-HLAW,RECOVERED,Expanded archive S002
+SRC-BZ037,"BZ-037: The Asymmetric Anchor Test.",—,2026,research chapter,CLM-ACR;CLM-E2,RECOVERED,Expanded archive S002
+SRC-BZ038,"BZ-038: Cross-Domain Reference and the Identity Debt.",—,2026,research chapter,CLM-HID,RECOVERED,Expanded archive S002
+SRC-BZ039,"BZ-039: Realization Causal Exclusion and the Identity Threshold.",—,2026,research chapter,CLM-HCON,RECOVERED,Expanded archive S002
+SRC-BZ040,"BZ-040: Ontological Dependence Without Identity.",—,2026,research chapter,CLM-HCON,RECOVERED,Expanded archive S002
+SRC-BZ041,"BZ-041: Identity versus Distinct Realization.",—,2026,research chapter,CLM-HID,RECOVERED,Expanded archive S002
+SRC-BZ042,"BZ-042: Preservation-first Critical Edition.",—,2026,research chapter,—,RECOVERED,Editorial apparatus
+SRC-BZ043,"BZ-043: Definitive Reconstruction Preservation Master.",—,2026,research chapter,—,RECOVERED,152-page historical master
+SRC-BZ044,"BZ-044: Reconstructed Scholarly Core and Preservation Edition.",—,2026,research chapter,CLM-THM89;CLM-LPRIME;CLM-ISRI;CLM-H1;CLM-P17;CLM-P9;CLM-P10;CLM-P13;CLM-P14;CLM-J2;CLM-16x16,RECOVERED,Expanded archive S002; SHA-256 7b708c95...
+SRC-BZ045,"BZ-045: Reconstructed manuscript.",—,2026,research chapter,—,RECOVERED,Expanded archive S002
+SRC-BZ046,"BZ-046: Scientific Audit and Publication Gate.",—,2026,research chapter,—,RECOVERED,Expanded archive S002
+SRC-BZ047,"BZ-047: Claim-Level Audit and Proof Triage.",—,2026,research chapter,—,RECOVERED,Expanded archive S002
+SRC-BZ048,"BZ-048: Dynamic counterexample to Theorem 8.9 generalization.",—,2026,research chapter,CLM-THM89,RECOVERED,Two-node history-sensitive counterexample
+SRC-BZ053,"BZ-053: Integrated Scholarly Integrity Review.",—,2026,research chapter,—,RECOVERED,Expanded archive S002
+SRC-BZ063,"BZ-063: Model-theoretic conservative-extension argument.",—,2026,research chapter,CLM-H1,RECOVERED,Valid only within formal scope
+SRC-BZ096,"BZ-096: The Architecture of Mind (chapter).",—,2026,research chapter,—,RECOVERED,Expanded archive S002
+SRC-BZ130,"BZ-130: Why Must There Be Experience?",—,2026,research chapter,CLM-E1,RECOVERED,Expanded archive S002
+SRC-BZ191,"BZ-191: Proof-Obligation Audit.",—,2026,research chapter,—,RECOVERED,Expanded archive S002
+SRC-BZ235,"BZ-235: editorial stop-rule note.",—,2026,research chapter,—,RECOVERED,Expanded archive S002
+SRC-BZ237,"BZ-237: Cumulative integration gate.",—,2026,research chapter,—,RECOVERED,—
+SRC-BZ248,"BZ-248: Behavioral reconstruction statistics.",—,2026,research chapter,CLM-BZ248-BEHAVIORAL,RECOVERED,Spearman ~0.835; Pearson ~0.854; split-half ~0.891
+SRC-BZ252,"BZ-252: 40-regressor GLM specification.",—,2026,research chapter,—,RECOVERED,—
+SRC-BZ253,"BZ-253: GLM design feasibility.",—,2026,research chapter,CLM-BZ253,RECOVERED,Full-rank 140/140; median condition 4.39
+SRC-BZ260,"BZ-260: COGITATE EXP2 audit (part 1).",—,2026,research chapter,CLM-COGITATE-EXP2,RECOVERED,—
+SRC-BZ263R,"BZ-263R: Rewritten Integrated Edition (corrected).",—,2026,research chapter,—,RECOVERED,Three versions; reconciliation open
+SRC-BZ266_350,"BZ-266 through BZ-350 (76 identifiers).",—,2026,research chapters,—,MISSING,Not located; not reconstructed
+SRC-BZ281_286,"BZ-281 through BZ-286.",—,2026,research chapters,—,MISSING,Full text not available
+SRC-BZ282,"BZ-282: Physical equivalence and no-uniqueness.",—,2026,research chapter,CLM-BZ282,RECOVERED,—
+SRC-BZ293,"BZ-293: synthetic benchmark RMSE.",—,2026,research chapter,CLM-BZ293,UNVERIFIED,Code and seed registry absent
+SRC-BZ298,"BZ-298: Mahalanobis schedules.",—,2026,research chapter,CLM-BZ298,UNVERIFIED,Same
+SRC-BZ301,"BZ-301: RBF OOD detection.",—,2026,research chapter,CLM-BZ301,UNVERIFIED,Same
+SRC-BZ307,"BZ-307: Independent Calibration Problem.",—,2026,research chapter,CLM-BZ307,RECOVERED,Protocol specified; not executed
+SRC-BZ313,"BZ-313: three situations that must not be collapsed.",—,2026,research chapter,—,RECOVERED,—
+SRC-BZ349,"BZ-349: recovered transcript (Farsi).",—,2026,research chapter,—,RECOVERED,Summary-level English content
+SRC-BZ350,"BZ-350.",—,2026,research chapter,—,SUMMARY-ONLY,Title/opening question only
+SRC-BZ351R_360,"BZ-351R through BZ-360.",—,2026,research chapters,—,SUMMARY-ONLY,Summaries only
+SRC-BZ361,"BZ-361.",—,2026,research chapter,—,MISSING,No reliable content
+SRC-BZ362_400,"BZ-362 through BZ-400 (39 identifiers).",—,2026,research chapters,—,MISSING,Not located
+SRC-BZ406,"BZ-406: Empirical Discriminability Standard (Farsi).",—,2026,research chapter,—,RECOVERED,Methodological proposals; not completed validation
+SRC-BZ407,"BZ-407.",—,2026,research chapter,—,MISSING,Reported but not retrieved
+SRC-BZ409,"BZ-409: Self-Model Architecture hypothesis.",—,2026,research chapter,CLM-BZ409,RECOVERED,Tests S1-S4 not executed
+SRC-BZ410,"BZ-410: Independence of Phenomenal Reality.",—,2026,research chapter,CLM-BZ410,RECOVERED,Experiments A-D not executed
+SRC-BZ411,"BZ-411: Explanatory Gap Structural Symmetry.",—,2026,research chapter,CLM-BZ411,RECOVERED,—
+SRC-BZ412,"BZ-412: determination/explanation distinction.",—,2026,research chapter,—,RECOVERED,—
+SRC-BZ413,"BZ-413: identity-warrant criteria.",—,2026,research chapter,CLM-BZ413,RECOVERED,—
+SRC-BZ414,"BZ-414: intrinsic-nature test (partial).",—,2026,research chapter,CLM-INTNAT,RECOVERED (partial),Incomplete; SYNTHESIS analysis in App. G
+SRC-BZ415,"BZ-415.",—,2026,research chapter,—,MISSING,Full text missing

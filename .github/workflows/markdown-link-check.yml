@@ -1,0 +1,42 @@
+name: Markdown Link Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.md'
+  pull_request:
+    branches: [main]
+    paths:
+      - '**.md'
+
+jobs:
+  markdown-link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check internal markdown links
+        run: |
+          set -e
+          pip install --quiet markdown-it-py linkcheckmd
+          python3 - <<'PY'
+          import os, sys, re
+          from pathlib import Path
+          broken = []
+          for md in Path('.').rglob('*.md'):
+              text = md.read_text(encoding='utf-8')
+              # Match [text](path) where path is not http
+              for m in re.finditer(r'\[([^\]]+)\]\(([^)]+)\)', text):
+                  link = m.group(2).split('#')[0].split(' ')[0]
+                  if not link or link.startswith('http') or link.startswith('mailto:'):
+                      continue
+                  target = (md.parent / link).resolve()
+                  if not target.exists():
+                      broken.append(f"{md}:{link}")
+          if broken:
+              print("Broken internal links:")
+              for b in broken:
+                  print(f"  {b}")
+              sys.exit(1)
+          print("All internal markdown links resolve.")
+          PY

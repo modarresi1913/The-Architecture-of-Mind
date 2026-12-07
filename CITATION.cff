@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite as below."
+title: "The Architecture of Mind: Explanatory Targets, Structural Limits, and the Psychophysical Bridge Problem"
+abstract: >-
+  An open, cumulative, adversarial research infrastructure investigating
+  whether the hard problem of consciousness can be solved or dissolved
+  through a rigorous explanatory framework. The program surveys candidate
+  bridge principles connecting physical organization to phenomenal reality,
+  audits each against adversarial countermodels, and explicitly records
+  what remains unresolved. The hard problem remains open at all three
+  primary phenomenal targets (presence, qualitative character, subject
+  unity and perspective).
+authors:
+  - family-names: "Alhosseini Almodarresieh"
+    given-names: "Seyed Alireza"
+    orcid: "https://orcid.org/0009-0002-4434-2072"
+keywords:
+  - consciousness
+  - hard problem of consciousness
+  - philosophy of mind
+  - psychophysical bridge
+  - phenomenal experience
+  - structural realism
+  - causal modeling
+  - neuroscience
+  - formal logic
+  - open science
+license: "CC-BY-4.0"
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+type: software
+version: "1.0.0"
+date-released: "2026-12-07"
+url: "https://github.com/modarresi1913/the-architecture-of-mind"
+repository-code: "https://github.com/modarresi1913/the-architecture-of-mind"
+preferred-citation:
+  type: software
+  authors:
+    - family-names: "Alhosseini Almodarresieh"
+      given-names: "Seyed Alireza"
+      orcid: "https://orcid.org/0009-0002-4434-2072"
+  title: "The Architecture of Mind: Explanatory Targets, Structural Limits, and the Psychophysical Bridge Problem"
+  year: 2026
+  url: "https://github.com/modarresi1913/the-architecture-of-mind"

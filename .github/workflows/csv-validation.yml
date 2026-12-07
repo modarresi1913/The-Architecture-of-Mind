@@ -1,0 +1,46 @@
+name: CSV Structure Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'evidence/*.csv'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evidence/*.csv'
+
+jobs:
+  csv-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CSV structure
+        run: |
+          set -e
+          python3 - <<'PY'
+          import csv, sys, os
+          errors = []
+          for root, dirs, files in os.walk('evidence'):
+              for f in files:
+                  if not f.endswith('.csv'):
+                      continue
+                  path = os.path.join(root, f)
+                  with open(path, newline='', encoding='utf-8') as fh:
+                      reader = csv.reader(fh)
+                      rows = list(reader)
+                  if not rows:
+                      errors.append(f"{path}: empty file")
+                      continue
+                  header = rows[0]
+                  ncols = len(header)
+                  for i, row in enumerate(rows[1:], start=2):
+                      if len(row) != ncols:
+                          errors.append(f"{path}: row {i} has {len(row)} columns, expected {ncols}")
+          if errors:
+              print("CSV structure errors:")
+              for e in errors:
+                  print(f"  {e}")
+              sys.exit(1)
+          print("All CSV files have consistent column counts.")
+          PY

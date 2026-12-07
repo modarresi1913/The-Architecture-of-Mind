@@ -1,0 +1,50 @@
+claim_id,claim_statement,research_domain,source,method,evidence_type,assumptions,epistemic_status,replication_status,known_limitations,last_reviewed,related_claims
+CLM-E1,E1 phenomenal presence is open,phenomenal presence,program-wide,conceptual,conceptual,—,OPEN,not applicable,No independently motivated bridge principle exhibited,2026-12-07,CLM-E2;CLM-E3
+CLM-E2,E2 qualitative character is open,qualitative character,program-wide,conceptual,conceptual,—,OPEN,not applicable,No asymmetric anchor defeating P.17,2026-12-07,CLM-E1;CLM-E3
+CLM-E3,E3 subject and perspective is open,subject unity,program-wide,conceptual,conceptual,—,OPEN,not applicable,No unity principle handling fission/fusion/nesting,2026-12-07,CLM-E1;CLM-E2
+CLM-THM89,Theorem 8.9 unrestricted form is open/not proved,formal,BZ-044;BZ-048,formal,formal,Posr and IC;exhaustiveness of selector classes,OPEN / NOT PROVED,not applicable,Static-selector proof does not cover dynamic selectors,2026-12-07,CLM-LPRIME;CLM-TETRA
+CLM-LPRIME,L' is an independent psychophysical premise not a theorem,bridge,BZ-044,formal,formal,Self-modeling map F;indexical anchoring conditions,ASSUMPTION (independent psychophysical commitment),not applicable,Biconditional carries psychophysical content,2026-12-07,CLM-THM89;CLM-TETRA
+CLM-TETRA,Binding tetralemma is conditional,formal,BZ-044,formal,formal,Negative theorem;L' biconditional;phenomenal datum,CONDITIONAL,not applicable,Premises not all independently established,2026-12-07,CLM-THM89;CLM-LPRIME
+CLM-ISRI,ISRI is conjectural not a consciousness measure,bridge,BZ-044;BZ-018,formal+computational,formal+computational,Finite-state Markov kernels;intervention family U,CONJECTURAL,not applicable,Bridge from J_cut to experience not independently warranted,2026-12-07,CLM-CDG;CLM-RIEI
+CLM-CDG,CDG/CBG is conjectural,bridge,BZ-018,formal,formal,Intervention-response kernels;common response alphabet,CONJECTURAL,not applicable,Permutation countermodel survives,2026-12-07,CLM-ISRI;CLM-RIEI
+CLM-SIP,SIP is conjectural and introduces a primitive psychophysical postulate,bridge,BZ-026,formal,formal,Biconditional E(P) iff R(P) and B(P) and T(P),CONJECTURAL,not applicable,Biconditional is additional commitment not derivation,2026-12-07,CLM-HLAW;CLM-LPRIME
+CLM-ACR,ACR is conjectural,bridge,BZ-033;BZ-037,formal+conceptual,formal,First-person acquaintance;cross-modal tracking,CONJECTURAL,not applicable,Calibration firewall;permutation survives,2026-12-07,CLM-CDG;CLM-INTNAT
+CLM-PR,PR is conjectural,bridge,BZ-022,formal,formal,Realization relation;physical organization O(e),CONJECTURAL,not applicable,Sufficiency not independently motivated,2026-12-07,CLM-HCON;CLM-HID
+CLM-RIEI,RIEI is conjectural,bridge,BZ-044,formal,formal,Realization-indexed episodes;J_cut threshold,CONJECTURAL,not applicable,Identity is postulate not derivation,2026-12-07,CLM-ISRI;CLM-URP
+CLM-URP,URP is conjectural,bridge,BZ-031,formal,formal,Single conjunctive bridge postulate,CONJECTURAL,not applicable,Not non-circular despite single-sentence form,2026-12-07,CLM-RIEI;CLM-PII
+CLM-PII,PII is conjectural,bridge,BZ-032,formal,formal,Robust selector;cross-domain identity,CONJECTURAL,not applicable,PII-X unsupported without independent anchor,2026-12-07,CLM-RIEI;CLM-URP
+CLM-CTI,CTI is conjectural,bridge,BZ-034,formal,formal,Token identity;constraints C1-C4,CONJECTURAL,not applicable,Identity axiom I not derived from C1-C4,2026-12-07,CLM-HID;CLM-RIEI
+CLM-HID,H-ID is conjectural,bridge,BZ-029;BZ-035,formal,formal,Token identity;physical individuation,CONJECTURAL,not applicable,Independent warrant owed;IW-3 and IW-7 unsatisfied,2026-12-07,CLM-HCON;CLM-HLAW;CLM-RIEI
+CLM-HCON,H-CON is conjectural,bridge,BZ-029,formal,formal,Constitution relation;dependence without identity,CONJECTURAL,not applicable,Constitution criteria owed;realization-exclusion countermodel,2026-12-07,CLM-HID;CLM-HLAW
+CLM-HLAW,H-LAW is conjectural,bridge,BZ-029;BZ-035,formal,formal,Fundamental psychophysical law;compact form,CONJECTURAL,not applicable,Compact law form and independent constraints owed,2026-12-07,CLM-HID;CLM-SIP
+CLM-HACCESS,H-ACCESS is control not a presence account,bridge,program-wide,formal,formal,Physical causal model;no phenomenal predicate,— (control),not applicable,Does not address E1/E2/E3,2026-12-07,CLM-HID;CLM-HLAW
+CLM-INTNAT,Intrinsic-nature alternatives H1-H5 are open,bridge,BZ-414 (partial);App. G SYNTHESIS,formal+conceptual,formal+conceptual,INC-1 through INC-7;perfect-substitute test,OPEN (partial; SYNTHESIS analysis),not applicable,Independent motivation owed for any alternative,2026-12-07,CLM-HID;CLM-HCON;CLM-HLAW
+CLM-DISSOLUTION,Dissolution/Exit 4 is conjectural,bridge,BZ-044,formal+conceptual,formal,Gap-surplus hypothesis;meta-problem mechanism,CONJECTURAL,not applicable,D-2 (no residual explanandum) undefended,2026-12-07,CLM-HACCESS
+CLM-H1,Free-predicate underdetermination,formal,BZ-044;BZ-063,formal,formal,Satisfiable L-theory;fresh predicate E,PROVED-IN-FRAMEWORK,not applicable,Model-theoretic;not metaphysical zombie possibility,2026-12-07,CLM-THM89;CLM-ISRI
+CLM-P17,Label permutation,formal,BZ-044;BZ-018,formal,formal,Permutation-invariant constraints,PROVED-IN-FRAMEWORK,not applicable,Formal;not metaphysical inversion possibility,2026-12-07,CLM-CDG;CLM-RIEI
+CLM-P9,ISRI non-entailment,formal,BZ-044,formal,formal,ISRI physical conditions;unconstrained E,PROVED-IN-FRAMEWORK,not applicable,—,2026-12-07,CLM-ISRI;CLM-H1
+CLM-P10,Vanishing-coupling witness corrected,formal,BZ-044,formal,formal,Two-bit epsilon-coupled family,PROVED-IN-FRAMEWORK,not applicable,Corrected from earlier RETIRED version,2026-12-07,CLM-ISRI;CLM-P13
+CLM-P13,Positive cut influence,formal,BZ-044,formal,formal,Finite A;finite U,PROVED-IN-FRAMEWORK,not applicable,—,2026-12-07,CLM-P14;CLM-P10
+CLM-P14,Finite-kernel perturbation bound,formal,BZ-044,formal,formal,Sup-norm kernel difference delta,PROVED-IN-FRAMEWORK,not applicable,Lipschitz bound,2026-12-07,CLM-P13
+CLM-J2,Adaptive observational equivalence,formal,BZ-044,formal,formal,Identical conditional kernels;screening-off,PROVED-IN-FRAMEWORK (conditional),not applicable,Screening-off assumption may be undefended,2026-12-07,CLM-HID;CLM-HLAW
+CLM-THM31,Invariance theorem,formal,BZ-044,formal,formal,Non-rigid relational structure,PROVED-IN-FRAMEWORK,not applicable,Standard;finite relational structures,2026-12-07,—
+CLM-THM41,Bounded self-model non-rigidity,formal,BZ-044,formal,formal,Pigeonhole;quotient equivariance,PROVED-IN-FRAMEWORK (conditional on equivariance),not applicable,Equivariance assumption must hold,2026-12-07,—
+CLM-BZ027,Closure-subject gap,formal,BZ-027,formal,formal,PE optimization;physical vocabulary,PROVED-IN-FRAMEWORK,not applicable,—,2026-12-07,CLM-INTNAT
+CLM-BZ282,Conditional no-uniqueness,formal,BZ-282,formal,formal,Identical physical kernels;label symmetry,PROVED-IN-FRAMEWORK,not applicable,—,2026-12-07,CLM-P17
+CLM-BZ411,Symmetry-underdetermination dilemma,formal,BZ-411,formal,formal,Symmetry group G,PROVED-IN-FRAMEWORK (conditional),not applicable,—,2026-12-07,CLM-P17
+CLM-BZ413,Twin-mapping underdetermination,formal,BZ-413,formal,formal,Twin-mapping transformation,PROVED-IN-FRAMEWORK (conditional),not applicable,—,2026-12-07,CLM-P17;CLM-BZ411
+CLM-T6,Finite-state observability theorem T6,formal,BZ-022V.2,formal,formal,Bounded-degree Hanf locality theorem,PROVED-IN-FRAMEWORK (conditional on Hanf locality),not applicable,External theorem;verify bibliographic version,2026-12-07,—
+CLM-BZ253,GLM design feasibility,empirical/computational,BZ-253,computational,computational,BIDS events files;140 conditions,REPLICATED,BIDS-based computation,Full-rank 140/140;median condition 4.39,2026-12-07,—
+CLM-BZ248-BEHAVIORAL,Behavioral reconstruction statistics,empirical,BZ-248,empirical,empirical,Project record;no preserved artifacts,PROVISIONAL / NOT INDEPENDENTLY REPRODUCED,not reproduced,Coding ambiguities: 9000/9999;first-trial;valid-score filter;per-statistic N,2026-12-07,—
+CLM-16x16,16x16 boundary computation,computational,BZ-044 section 8,computational,computational,Reported exhaustive search,COMPUTED-UNVERIFIED,not reproduced,Reproducibility package absent,2026-12-07,—
+CLM-BZ293,Synthetic benchmark RMSE,computational,BZ-293,computational,computational,—,UNVERIFIED-IN-SOURCE,not reproduced,Code and seed registry absent,2026-12-07,—
+CLM-BZ298,Mahalanobis schedules,computational,BZ-298,computational,computational,—,UNVERIFIED-IN-SOURCE,not reproduced,Same,2026-12-07,—
+CLM-BZ301,RBF OOD detection,computational,BZ-301,computational,computational,—,UNVERIFIED-IN-SOURCE,not reproduced,Same,2026-12-07,—
+CLM-DS005684-NIFTI,Participant-level neural analysis of ds005684,empirical,ds005684,empirical,empirical,—,NOT DONE (explicit),not applicable,No NIfTI acquired,2026-12-07,—
+CLM-COGITATE-EXP2,COGITATE EXP2 decoding,empirical,COGITATE EXP2,empirical,empirical,—,NOT DONE (explicit),not applicable,Archive not downloaded;decoder not rerun,2026-12-07,—
+CLM-BZ307,EDS protocol,empirical,BZ-307;BZ-406,empirical,hypothetical,—,RESEARCH PROGRAM,not applicable,Not executed,2026-12-07,—
+CLM-BZ410,Experiments A-D,empirical,BZ-410,empirical,hypothetical,—,RESEARCH PROGRAM,not applicable,Not executed,2026-12-07,—
+CLM-BZ409,Tests S1-S4,empirical,BZ-409,empirical,hypothetical,—,RESEARCH PROGRAM,not applicable,Not executed,2026-12-07,—
+CLM-RETIRED-VC,Earlier vanishing-coupling family,formal,BZ-044,formal,formal,1-epsilon+epsilon*x_2;1-epsilon+epsilon*x_1,RETIRED,not applicable,Absorbing-state defect;J_cut=epsilon incorrect,2026-12-07,CLM-P10
+CLM-RETIRED-SUMCUT,Sum-based cut measure,formal,BZ-044,formal,formal,Sum of directed cut sums,RETIRED,not applicable,Two-node one-directional graph counterexample,2026-12-07,CLM-P13
+CLM-BZ014,Cross-condition interval correction,formal/computational,BZ-014,computational,computational,"s,c in [0.85,0.95]; r1=0.60, r2=0.30",REPLICATED,script recompute,"Supersedes earlier [0.375, 0.428571]",2026-12-07,—

@@ -1,0 +1,23 @@
+name: Citation File Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'CITATION.cff'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'CITATION.cff'
+
+jobs:
+  citation-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate CITATION.cff
+        run: |
+          set -e
+          pip install --quiet cffconvert
+          cffconvert --validate -i CITATION.cff
+          echo "CITATION.cff is valid."

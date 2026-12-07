@@ -1,0 +1,73 @@
+name: Repository Consistency Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  consistency-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check status-label consistency
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, sys, os
+          from pathlib import Path
+
+          # Status labels allowed in the repository (as actual status assignments)
+          ALLOWED_STATUS = {
+              'PROVED-IN-FRAMEWORK', 'REPLICATED', 'SUPPORTED', 'CONDITIONAL',
+              'CONJECTURAL', 'OPEN', 'REFUTED',
+              'PROVISIONAL', 'COMPUTED-UNVERIFIED', 'UNVERIFIED-IN-SOURCE',
+              'NOT DONE (explicit)', 'RESEARCH PROGRAM', 'RETIRED', 'SYNTHESIS',
+              'ASSUMPTION', 'IDENTIFIED', 'INCOMPLETE',
+              'Control (not a presence account)',
+              'Independent psychophysical premise, not theorem',
+              'OPEN / NOT PROVED', 'OPEN (partial)',
+              'PROVISIONAL / NOT INDEPENDENTLY REPRODUCED',
+              'CONJECTURAL; introduces a primitive psychophysical postulate',
+              'CONJECTURAL — not a consciousness measure',
+          }
+
+          # Prohibited as actual status assignments (not as ordinary English words)
+          # We check for patterns like "**Status:** validated" or "Status: confirmed"
+          issues = []
+          status_pattern = re.compile(r'\*\*Status[^:]*:\*\*\s*(validated|confirmed|scientifically proven)', re.I)
+          status_alt = re.compile(r'^Status:\s*(validated|confirmed|scientifically proven)', re.I | re.M)
+
+          for md in Path('.').rglob('*.md'):
+              text = md.read_text(encoding='utf-8')
+              for p in [status_pattern, status_alt]:
+                  for m in p.finditer(text):
+                      # Allow in epistemic-status.md where prohibited labels are listed
+                      if 'epistemic-status.md' in str(md) or 'CONTRIBUTING.md' in str(md):
+                          continue
+                      issues.append(f"{md}: uses '{m.group(1)}' as a status label")
+
+          if issues:
+              print("Status-label consistency issues:")
+              for i in issues:
+                  print(f"  {i}")
+              sys.exit(1)
+          print("Status-label consistency check passed.")
+          PY
+      - name: Check required files exist
+        run: |
+          set -e
+          for f in README.md CONTRIBUTING.md GOVERNANCE.md CODE_OF_CONDUCT.md CITATION.cff LICENSE SECURITY.md CHANGELOG.md; do
+            if [ ! -f "$f" ]; then
+              echo "MISSING: $f"
+              exit 1
+            fi
+          done
+          for d in research evidence community templates .github; do
+            if [ ! -d "$d" ]; then
+              echo "MISSING DIR: $d"
+              exit 1
+            fi
+          done
+          echo "All required files and directories present."

@@ -1,0 +1,137 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "scholarly": "https://schema.org/"
+  },
+  "@type": "ScholarlyArticle",
+  "@id": "https://github.com/modarresi1913/The-Architecture-of-Mind",
+  "name": "The Architecture of Mind: An Open Research Infrastructure for the Hard Problem of Consciousness",
+  "headline": "The Architecture of Mind — Hard Problem of Consciousness Research Repository",
+  "description": "An open, cumulative, adversarial research infrastructure dedicated to investigating whether the hard problem of consciousness can be solved or dissolved through a rigorous explanatory framework. The repository surveys candidate bridge principles connecting physical organization to phenomenal reality, audits each against adversarial countermodels, and explicitly records what remains unresolved. The hard problem remains open at all three primary phenomenal targets: E1 (phenomenal presence), E2 (qualitative character), and E3 (subject unity and perspective).",
+  "abstract": "The Architecture of Mind is an open research program investigating whether the hard problem of consciousness can be solved or dissolved through a rigorous explanatory framework. The program surveys sixteen candidate bridge principles connecting physical organization to phenomenal experience, including ISRI (intervention-stable recurrent integration), CDG/CBG (counterfactual and bridge geometry), SIP (structural identity postulate), L' (indexical-anchor biconditional), H-ID (token identity), H-CON (constitution), H-LAW (fundamental psychophysical law), RIEI, URP, PII, CTI, and the intrinsic-nature alternatives H1-H5. Each candidate is audited against adversarial countermodels, with formal limitation results including Proposition H.1 (free-predicate underdetermination), Proposition P.17 (label permutation), Proposition P.9 (ISRI non-entailment), Proposition P.10 (vanishing-coupling witness), Proposition P.13 (positive cut influence), Proposition P.14 (perturbation bound), and Proposition J.2 (observational equivalence). The hard problem of consciousness remains UNRESOLVED at all three primary phenomenal targets.",
+  "author": {
+    "@type": "Person",
+    "name": "Seyed Alireza Alhosseini Almodarresieh",
+    "givenName": "Seyed Alireza",
+    "familyName": "Alhosseini Almodarresieh",
+    "jobTitle": "Independent Researcher",
+    "identifier": "https://orcid.org/0009-0002-4434-2072",
+    "url": "https://almodarresieh.github.io",
+    "sameAs": [
+      "https://orcid.org/0009-0002-4434-2072",
+      "https://almodarresieh.github.io"
+    ]
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Seyed Alireza Alhosseini Almodarresieh"
+  },
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "version": "1.0.0",
+  "inLanguage": "en",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/modarresi1913/The-Architecture-of-Mind",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "hard problem of consciousness",
+    "phenomenal consciousness",
+    "philosophy of mind",
+    "psychophysical bridge",
+    "qualia",
+    "phenomenal experience",
+    "consciousness research",
+    "explanatory gap",
+    "subject unity",
+    "qualitative character",
+    "phenomenal presence",
+    "structural realism",
+    "causal modeling",
+    "integrated information theory",
+    "recurrent processing",
+    "illusionism",
+    "Russellian monism",
+    "intrinsic nature",
+    "formal logic",
+    "neuroscience",
+    "open science",
+    "reproducibility",
+    "adversarial evaluation",
+    "countermodels",
+    "psychophysical law",
+    "token identity",
+    "constitution",
+    "grounding",
+    "supervenience",
+    "conservative extension",
+    "automorphism invariance",
+    "indexicality",
+    "self-model",
+    "meta-problem of consciousness"
+  ],
+  "about": [
+    {
+      "@type": "Thing",
+      "name": "Hard Problem of Consciousness",
+      "description": "The question of why and how physical processes are accompanied by phenomenal experience."
+    },
+    {
+      "@type": "Thing",
+      "name": "Phenomenal Presence (E1)",
+      "description": "Why is there something it is like to be a system at all?"
+    },
+    {
+      "@type": "Thing",
+      "name": "Qualitative Character (E2)",
+      "description": "Why does experience have this particular qualitative character rather than another?"
+    },
+    {
+      "@type": "Thing",
+      "name": "Subject and Perspective (E3)",
+      "description": "Why is experience organized as a perspective? What establishes ownership, subject identity, and phenomenal unity?"
+    },
+    {
+      "@type": "Thing",
+      "name": "Psychophysical Bridge Problem",
+      "description": "What independently motivated, non-circular principle connects physical reality to phenomenal experience?"
+    }
+  ],
+  "citation": [
+    {
+      "@type": "ScholarlyArticle",
+      "author": {"@type": "Person", "name": "Chalmers, D. J."},
+      "name": "Facing up to the problem of consciousness",
+      "datePublished": "1995",
+      "isPartOf": {"@type": "PublicationIssue", "name": "Journal of Consciousness Studies, 2(3), 200-219"}
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "author": {"@type": "Person", "name": "Levine, J."},
+      "name": "Materialism and qualia: the explanatory gap",
+      "datePublished": "1983",
+      "isPartOf": {"@type": "PublicationIssue", "name": "Pacific Philosophical Quarterly, 64(4), 354-361"}
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "author": {"@type": "Person", "name": "Tononi, G., Boly, M., Massimini, M., Koch, C."},
+      "name": "Integrated information theory: from consciousness to its physical substrate",
+      "datePublished": "2016",
+      "isPartOf": {"@type": "PublicationIssue", "name": "Nature Reviews Neuroscience, 17(7), 450-461"},
+      "identifier": "https://doi.org/10.1038/nrn.2016.44"
+    }
+  ],
+  "mainEntity": {
+    "@type": "Thing",
+    "name": "The Architecture of Mind Research Repository",
+    "description": "An open research infrastructure for the hard problem of consciousness.",
+    "url": "https://github.com/modarresi1913/The-Architecture-of-Mind"
+  },
+  "isPartOf": {
+    "@type": "CreativeWork",
+    "name": "Independent Research Program",
+    "publisher": {
+      "@type": "Person",
+      "name": "Seyed Alireza Alhosseini Almodarresieh"
+    }
+  }
+}

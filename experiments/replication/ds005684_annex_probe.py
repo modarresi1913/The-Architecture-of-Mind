@@ -48,7 +48,7 @@ OBJECTS = [
 
 def object_url(item: dict) -> str:
     # Use exact object shards from symlink targets in the pinned upstream tree.
-    return BASE + "/" + item["shard"] + "/" + item["key"]
+    return BASE + "/" + item["shard"] + "/" + item["key"] + "/" + item["key"]
 
 def main() -> int:
     out = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "annex-probe-output")

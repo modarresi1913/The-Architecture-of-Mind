@@ -1,18 +1,18 @@
 {
   "candidate_group_correlations": {
     "equal_participant_weighted": {
-      "n_pairs": 36,
-      "pearson": 0.8471971545600112,
-      "spearman": 0.8251204038343015
+      "n_pairs": 45,
+      "pearson": 0.9243938384267637,
+      "spearman": 0.9075321923260123
     },
     "pooled_trial_weighted": {
-      "n_pairs": 36,
-      "pearson": 0.8464220875955106,
-      "spearman": 0.820337097145407
+      "n_pairs": 45,
+      "pearson": 0.9240545507066558,
+      "spearman": 0.905022664105316
     }
   },
   "dataset_doi": "10.18112/openneuro.ds005684.v1.0.1",
-  "diagonal_transitions_excluded": 618,
+  "diagonal_transitions_included": 618,
   "files": 140,
   "hue_distance": "circular HSV hue distance in degrees: min(|\u0394h|,360-|\u0394h|); hues 0,40,...,320",
   "interpretation_limits": [
@@ -24,17 +24,17 @@
   "invalid_report_trials": 124,
   "issues": [],
   "mean_individual_correlations": {
-    "mean_pearson": 0.7704475558167351,
-    "mean_spearman": 0.7593578372533041,
+    "mean_pearson": 0.8761839011979113,
+    "mean_spearman": 0.874479102440492,
     "n_participants": 35,
     "pair_count_distribution": {
-      "36": 35
+      "45": 35
     }
   },
   "no_report_trials": 5635,
   "participant_bootstrap_equal_weighted_group_spearman": {
-    "ci_2_5": 0.7988122170453817,
-    "ci_97_5": 0.8394703239009851,
+    "ci_2_5": 0.8941628064636166,
+    "ci_97_5": 0.9148527307417486,
     "resamples_requested": 10000,
     "seed": 20261212,
     "successful_resamples": 10000
@@ -42,9 +42,9 @@
   "participants": 35,
   "report_trials": 5565,
   "split_half_runs_1_2_vs_3_4": {
-    "mean_pearson": 0.8941516899750044,
-    "mean_shared_pairs": 35.885714285714286,
-    "mean_spearman": 0.8806657330402801
+    "mean_pearson": 0.9301283475822576,
+    "mean_shared_pairs": 44.542857142857144,
+    "mean_spearman": 0.9246627252525109
   },
   "trials_after_first": 11200,
   "valid_rating_mapping": {

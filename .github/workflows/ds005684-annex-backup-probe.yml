@@ -1,0 +1,25 @@
+name: ds005684 annex backup probe
+on:
+  push:
+    paths:
+      - "experiments/replication/ds005684_annex_backup_probe.py"
+      - ".github/workflows/ds005684-annex-backup-probe.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+      - name: Probe configured GCS backup and verify SHA-256E
+        run: python experiments/replication/ds005684_annex_backup_probe.py annex-backup-probe-output
+      - name: Upload backup probe report and verified source files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-annex-backup-probe
+          path: annex-backup-probe-output/
+          if-no-files-found: warn

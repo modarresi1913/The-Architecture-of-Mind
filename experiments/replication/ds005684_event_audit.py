@@ -107,13 +107,17 @@ def audit_file(path: Path, root: Path) -> tuple[dict, list[dict]]:
                                "detail": f"score_eval={score}; paper requires cursor movement and button click within 4000 ms"})
         elif report == "No_Report":
             counts["no_report_trials"] += 1
-            if score == 9999:
+            # 9999 is the explicit No_Report sentinel. 9000 means the cursor
+            # moved but no response was submitted; under the paper's criterion
+            # (no decision-button click within 4000 ms), this is also a valid
+            # no-report trial. Do not treat cursor movement as a button click.
+            if score in {9000, 9999}:
                 counts["valid_no_report_trials"] += 1
             else:
                 counts["invalid_no_report_trials"] += 1
                 issues.append({"file": rel, "trial": trial_no, "severity": "REVIEW",
-                               "code": "NO_REPORT_RESPONSE_CODE",
-                               "detail": f"score_eval={score}; paper defines valid no-report as no button click within 4000 ms"})
+                               "code": "NO_REPORT_BUTTON_RESPONSE",
+                               "detail": f"score_eval={score}; no-report trial has a submitted rating code"})
 
         try:
             onset = float(a["onset"])
@@ -175,12 +179,12 @@ def main() -> int:
         "sha256_scope": "Each materialized events TSV only; not imaging payloads or entire dataset.",
         "first_trial_rule": "First Stim/Eval pair retained in QA but excluded from behavioral validity denominators, per Hirao et al. (2025), Table 3.",
         "valid_report_rule": "score_eval in {-4,-3,-2,-1,1,2,3,4}; paper requires cursor movement and button click within 4000 ms.",
-        "valid_no_report_rule": "score_eval == 9999; paper requires no button click within 4000 ms.",
-        "sentinel_semantics": {"9000": "cursor moved but no response submitted", "9999": "No_Report; no rating required"},
+        "valid_no_report_rule": "score_eval in {9000,9999}; 9000 means cursor moved without submission, consistent with no button click; 9999 is the explicit No_Report sentinel.",
+        "sentinel_semantics": {"9000": "cursor moved but no response submitted; valid in No_Report when no button click occurred", "9999": "No_Report; no rating required"},
         "limitations": [
             "This is event-file QA, not the BZ-248 correlation reproduction.",
             "The exact BZ-248 estimand, split-half construction, aggregation unit, and per-statistic N must be specified separately.",
-            "The event file does not independently prove button-click timing; the score code is used as the submitted-response indicator.",
+            "The event file does not independently prove button-click timing; score codes are used as response indicators. In No_Report, 9000 (cursor moved, no submission) and 9999 (no rating required) are both consistent with no button click.",
             "No NIfTI payload is read or analyzed by this script."
         ],
     }

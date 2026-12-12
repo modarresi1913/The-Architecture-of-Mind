@@ -28,3 +28,8 @@ This produces per-file SHA-256 hashes, event summaries, and issue rows. It is no
 ## Executed results
 
 The initial 140-file v1.0.1 event audit has been executed and its outputs committed in `results/ds005684-event-audit/`. See [the audit report](ds005684-event-audit-2026-12-12.md) for counts, limitations, and the workflow run. This does not reproduce BZ-248 correlations or analyze NIfTI data.
+
+
+## Candidate behavioral reconstruction
+
+The candidate reconstruction is implemented in `ds005684_behavioral_reanalysis.py`, tested by `test_ds005684_behavioral_reanalysis.py`, and run by the same pinned-data GitHub Actions workflow. See [the report](ds005684-candidate-behavioral-reconstruction-2026-12-12.md) and machine-readable output in `results/ds005684-event-audit/behavioral-reanalysis.json`. This is a candidate analysis, not an exact BZ-248/BZ-257 reproduction; it reports 36-pair and 45-pair sensitivity results.

@@ -23,3 +23,8 @@ python -m unittest -v test_ds005684_event_audit.py
 ```
 
 This produces per-file SHA-256 hashes, event summaries, and issue rows. It is not the BZ-248 correlation reproduction and does not analyze NIfTI files. The first trial is retained in QA but omitted from behavioral validity denominators, consistent with Hirao et al. (2025), Table 3.
+
+
+## Executed results
+
+The initial 140-file v1.0.1 event audit has been executed and its outputs committed in `results/ds005684-event-audit/`. See [the audit report](ds005684-event-audit-2026-12-12.md) for counts, limitations, and the workflow run. This does not reproduce BZ-248 correlations or analyze NIfTI data.

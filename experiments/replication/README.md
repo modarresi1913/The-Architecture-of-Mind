@@ -29,6 +29,10 @@ The candidate reconstruction is implemented in `ds005684_behavioral_reanalysis.p
 
 This is a candidate analysis, not an exact BZ-248/BZ-257 reproduction. The original pair set, aggregation unit, hue metric, split-half definition, and bootstrap specification remain unresolved. Results remain COMPUTED-UNVERIFIED and must not be promoted to REPLICATED.
 
+## Upstream analysis-code audit
+
+The pinned OpenNeuro Git tree contains MATLAB fMRI-analysis entries and task-source entries, but the inspected entries are symlinks into Git-annex rather than readable source payloads. Their exact blob SHAs and annex keys, and the distinction between identified pointers and acquired source files, are recorded in [the upstream code audit](ds005684-upstream-code-audit.md). The authors' preprocessing scripts have not yet been retrieved or audited at source level.
+
 ## NIfTI acquisition and neural analysis
 
 The next dependency is actual acquisition of BOLD NIfTI payloads from the pinned v1.0.1 snapshot. The Git mirror's pointer entries are not acquired imaging data. Follow [the NIfTI acquisition and handoff protocol](../protocols/ds005684-nifti-acquisition.md). No participant-level neural result is currently available.

@@ -83,6 +83,12 @@ This gate is a prerequisite for claims that depend on the behavioral reconstruct
 **Pass:** A complete reproducibility package exists: code commit, environment, manifest, hashes, seeds, raw/minimally processed outputs, statistical procedure, uncertainty, tests, deviations, and independent rerun record.  
 **Fail/stop:** Missing artifacts or only an internal rerun. In that case, retain a lower evidence tier.
 
+The paper reports 35 recruited participants but excludes four for excessive head motion from fMRI analysis. Behavioral event QA should retain and report all participants unless a separately justified behavioral exclusion is specified.
+
+## Event-file QA implementation
+
+The repository implementation is `../replication/ds005684_event_audit.py`, with unit tests in `../replication/test_ds005684_event_audit.py`. Run it only after the exact v1.0.1 event files have been materialized locally. It produces per-file SHA-256, event summaries, issue rows, and an audit manifest. It is an event QA tool, not a BZ-248 correlation reproduction and not an fMRI analysis.
+
 ## Required outputs
 
 1. Dataset manifest and SHA-256 file-hash ledger.

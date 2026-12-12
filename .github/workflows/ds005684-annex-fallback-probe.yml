@@ -1,0 +1,25 @@
+name: ds005684 annex fallback acquisition probe
+on:
+  push:
+    paths:
+      - experiments/replication/ds005684_annex_fallback_probe.py
+      - .github/workflows/ds005684-annex-fallback-probe.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+      - name: Probe declared S3 and GCS annex locations
+        run: python experiments/replication/ds005684_annex_fallback_probe.py "$RUNNER_TEMP/ds005684-annex-fallback"
+      - name: Upload probe report and verified source payloads
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-annex-fallback-probe
+          path: ${{ runner.temp }}/ds005684-annex-fallback/
+          if-no-files-found: warn
+          retention-days: 30

@@ -27,7 +27,7 @@ The evidence policy defines **REPLICATED** as an independent rerun by a party ot
 - `CLM-BZ253` / `REP-BZ253`: BIDS event-file design-matrix rank and condition calculation; 140/140 full-rank and median condition number 4.39. The replication row says “computed in this edition,” not independent replication.
 - `REP-BZ014`: the row says “script recompute,” without evidence that a different analyst independently reran it.
 
-Accordingly, the BZ-253 claim has been demoted from **REPLICATED** to **COMPUTED-UNVERIFIED** pending a preserved execution package and independent rerun. The replication row now explicitly records that independent replication has not been demonstrated. BZ-014 is flagged for the same tier audit; its mathematical result is not being changed by this note.
+Accordingly, both BZ-253 and BZ-014 have been demoted from **REPLICATED** to **COMPUTED-UNVERIFIED** pending the required preserved execution package and independent rerun. The replication register and current-status ledger now explicitly record that independent replication has not been demonstrated. These are status corrections, not claims that either numerical result is false.
 
 This is a status correction, not a claim that the numerical result is false.
 
@@ -77,7 +77,7 @@ The existing `ds005684-eight-gate.md` is currently only a placeholder. It names 
 | ID | Action | Status |
 |---|---|---|
 | AUD-01 | Reconcile BZ-253 tier with evidence policy | Corrected in this commit |
-| AUD-02 | Review BZ-014 “REPLICATED” label against independent-rerun rule | Open |
+| AUD-02 | Review BZ-014 “REPLICATED” label against independent-rerun rule | Corrected in this commit |
 | AUD-03 | Update ds005684 metadata and availability record | Corrected in this commit |
 | AUD-04 | Recover BZ-248 analysis definition/source and identify estimands | Open |
 | AUD-05 | Acquire the exact v1.0.1 events snapshot, preserve all file hashes, and run complete behavioral data audit | Open |

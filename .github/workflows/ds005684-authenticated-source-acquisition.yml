@@ -1,0 +1,72 @@
+name: ds005684 authenticated source-code acquisition
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git-annex datalad
+      - name: Install Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Install OpenNeuro CLI and annex remote
+        env:
+          OPENNEURO_API_KEY: ${{ secrets.OPENNEURO_API_KEY }}
+        run: |
+          test -n "$OPENNEURO_API_KEY" || { echo "Missing repository secret OPENNEURO_API_KEY"; exit 2; }
+          deno install -A --global jsr:@openneuro/cli -n openneuro
+          curl -fsSL https://raw.githubusercontent.com/OpenNeuroOrg/openneuro/refs/heads/master/bin/git-annex-remote-openneuro -o git-annex-remote-openneuro
+          chmod +x git-annex-remote-openneuro
+          sudo install -m 0755 git-annex-remote-openneuro /usr/local/bin/git-annex-remote-openneuro
+          openneuro login --error-reporting true
+      - name: Download pinned ds005684 snapshot metadata
+        run: |
+          openneuro download ds005684 ds005684
+          cd ds005684
+          git status --short
+          git tag --list
+      - name: Retrieve only four source-code annex objects
+        run: |
+          cd ds005684
+          git annex get \
+            code/fmri_analysis/job_preprocess_ColSim_verXXXX.m \
+            code/fmri_analysis/set_general_info_ColSim.m \
+            code/task/task_0212_block1_CB1.sce \
+            code/task/task_0212_block1_CB2.sce
+          python3 - <<'PY'
+          import hashlib, pathlib, sys
+          expected = {
+            "code/fmri_analysis/job_preprocess_ColSim_verXXXX.m": (13264, "a0b8efeb57619c50ea01ef151acf3bc6470fa03bc2e08b12b8802d985919534c"),
+            "code/fmri_analysis/set_general_info_ColSim.m": (4954, "79852e1b9cfa2a8c66817a37007b44d55c35393d25f606e548ca9bac2a3d119c"),
+            "code/task/task_0212_block1_CB1.sce": (31631, "b30c56a230a20951697eaaf7cae1bf7f3ba417046507e0abec4bac7e3804119f"),
+            "code/task/task_0212_block1_CB2.sce": (31636, "e9a5e1dfdb437f5eb14ecb1f9f6bd1ae78139314c52e2d4273656559a2015ae0"),
+          }
+          for name, (size, digest) in expected.items():
+              p = pathlib.Path(name)
+              data = p.read_bytes()
+              actual = hashlib.sha256(data).hexdigest()
+              print(f"{name}: bytes={len(data)} sha256={actual}")
+              if len(data) != size or actual != digest:
+                  raise SystemExit(f"INTEGRITY FAILURE: {name}")
+          print("ALL FOUR SOURCE FILES ACQUIRED AND HASH-VERIFIED")
+          PY
+      - name: Upload verified source files
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-verified-source-code
+          path: |
+            ds005684/code/fmri_analysis/job_preprocess_ColSim_verXXXX.m
+            ds005684/code/fmri_analysis/set_general_info_ColSim.m
+            ds005684/code/task/task_0212_block1_CB1.sce
+            ds005684/code/task/task_0212_block1_CB2.sce
+          if-no-files-found: error
+          retention-days: 30

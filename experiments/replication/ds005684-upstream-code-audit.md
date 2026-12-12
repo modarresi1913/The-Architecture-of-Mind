@@ -57,3 +57,20 @@ Do not infer script behavior from filenames or annex keys. If retrieval fails, r
 - Dataset paper: https://www.nature.com/articles/s41597-025-04511-0
 - OpenNeuro Git / annex documentation: https://openneuro.readthedocs.io/git.html
 - OpenNeuro CLI documentation: https://docs.openneuro.org/packages/openneuro-cli.html
+
+
+## Additional discovery: the git-annex branch is present
+
+The upstream GitHub mirror exposes a `git-annex` branch at commit
+`99ceb0922e620b474e4570df29863044229687df`. Its complete recursive tree contains 1,811 entries. This branch is not the payload store itself, but it contains the annex location logs and remote configuration needed to determine where payload retrieval should occur.
+
+For the four code annex keys, the branch contains corresponding `.log` records. Each record lists the same three annex UUIDs, with the most recent record marking the OpenNeuro UUID unavailable in that clone and the S3 UUIDs as known locations. The branch's `remote.log` maps:
+- `c37a5075-03e9-4379-a8fa-1571cafad3f8` to `s3-PUBLIC`, bucket `openneuro.org`, host `s3.amazonaws.com`, prefix `ds005684/`, public URL `https://s3.amazonaws.com/openneuro.org`;
+- `bb8cacd4-2140-46e9-999f-9ec03edb64fb` to `s3-BACKUP`, bucket `openneuro-production`, host `storage.googleapis.com`, prefix `ds005684/`, configured `public=no`;
+- `ad44adc1-d36a-4877-ba4c-6ad44acd1396` to the OpenNeuro remote.
+
+The remote configuration records the S3-PUBLIC remote as `public=no` despite its name and public URL field. This is not sufficient to conclude that anonymous object access succeeds. A direct attempt to open a guessed object URL through the web retrieval interface did not return the object. No payload was downloaded, and no digest verification was performed.
+
+### Consequence
+
+The blocker is now narrower and actionable: the mirror does publish annex location metadata, including an S3-PUBLIC endpoint and object-prefix convention, but actual object retrieval remains unverified. Next, test the exact git-annex remote retrieval path (preferably with DataLad/git-annex and the pinned dataset clone) and record HTTP/access results. Do not equate a remote declaration or a guessed URL with a successful download.

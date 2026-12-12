@@ -51,6 +51,10 @@ The event sidecar distinguishes:
 These codes are not interchangeable. The README notes a 30-second wait before the first stimulus in each session; this timing note does not automatically justify dropping the first trial. Any exclusion rule must be justified and preregistered.
 
 **Pass:** A complete machine-readable QA report exists, with every anomaly resolved or explicitly carried forward.  
+**Partial result (2026-12-12):** 140/140 event TSVs were acquired and SHA-256 hashed in CI; all 22,680 rows formed 11,340 Stim/Eval pairs; no structural errors were found. The first pair in each run was retained in QA but omitted from behavioral denominators. Report validity counts were 5,441/5,565; No_Report validity counts were 5,635/5,635 under the score-code proxy. The full report is `../replication/ds005684-event-audit-2026-12-12.md`.
+
+**Still required before Gate 4 can pass:** validate exact event timing/order, duplicate and missing trials, all JSON sidecar mappings, and any unexplained anomalies. The TSV does not expose click timestamps, so the 4,000-ms criterion cannot be directly verified from score codes alone.
+
 **Fail/stop:** Unresolved coding ambiguity, unexplained event loss, or undocumented exclusion.
 
 ## Gate 5 — Behavioral analysis and estimand lock

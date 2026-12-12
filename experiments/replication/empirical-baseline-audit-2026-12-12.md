@@ -2,7 +2,7 @@
 
 **Audit status:** V0 initial inventory completed; remediation items opened below.  
 **Scope:** Repository claim register, replication register, evidence policy, current-status ledger, dataset records, and publicly accessible ds005684 snapshot metadata.  
-**No participant-level neural analysis was performed in this audit.**
+**No participant-level neural analysis was performed in this audit.** Event-file QA was subsequently executed and its outputs committed; see `ds005684-event-audit-2026-12-12.md`.
 
 ## 1. Baseline sources inspected
 
@@ -63,7 +63,7 @@ Therefore, the three target statistics cannot responsibly be recomputed from one
 
 ## 5. Eight-gate protocol readiness
 
-The eight-gate protocol has now been expanded with operational pass/stop criteria. The repository also contains a standard-library Python event-file QA script and unit tests, plus a GitHub Actions workflow intended to run those tests and audit all 140 event TSVs from the pinned public dataset commit. At the time of this audit update, the Actions run is in progress; no event audit output is yet claimed as completed.
+The eight-gate protocol has operational pass/stop criteria. The standard-library Python event-file QA script and unit tests passed in GitHub Actions. All 140 event TSVs were fetched from the pinned public dataset commit, audited, SHA-256 hashed, and the summary/hash ledger plus issue file were committed. Gate 4 is partially completed: pairing/schema/sentinel and onset checks passed, but full temporal, duplicate/missing-event, and sidecar cross-validation still need to be added. Gates 5–8 remain open.
 
 ## 6. Other empirical items
 
@@ -80,7 +80,7 @@ The eight-gate protocol has now been expanded with operational pass/stop criteri
 | AUD-02 | Review BZ-014 “REPLICATED” label against independent-rerun rule | Corrected in this commit |
 | AUD-03 | Update ds005684 metadata and availability record | Corrected in this commit |
 | AUD-04 | Recover BZ-248 analysis definition/source and identify estimands | Open; published paper resolves trial validity rules but not BZ-248 estimand |
-| AUD-05 | Acquire the exact v1.0.1 events snapshot, preserve all file hashes, and run complete behavioral data audit | GitHub Actions execution in progress |
+| AUD-05 | Acquire the exact v1.0.1 events snapshot, preserve all file hashes, and run complete behavioral data audit | Initial 140-file event QA and SHA-256 manifest completed; broader temporal/sidecar QA remains open |
 | AUD-06 | Acquire NIfTI payloads and verify hashes before any neural analysis | Open |
 | AUD-07 | Expand and independently review the eight-gate neural protocol | Open |
 | AUD-08 | Acquire COGITATE EXP2 full data under the applicable data-use terms | Open |
@@ -94,4 +94,4 @@ The eight-gate protocol has now been expanded with operational pass/stop criteri
 
 ## 9. Reproducibility boundary
 
-The Git mirror commit/tree SHA and per-file Git blob IDs are inventory identifiers, not SHA-256 hashes of downloaded dataset payloads. No full dataset SHA-256 manifest, local NIfTI acquisition, or complete BZ-248 statistical rerun is claimed here.
+The Git mirror commit/tree SHA and per-file Git blob IDs are inventory identifiers, not SHA-256 hashes of downloaded dataset payloads. The 140-file events TSV SHA-256 manifest is now committed. No full dataset SHA-256 manifest, local NIfTI acquisition, or complete BZ-248 statistical rerun is claimed.

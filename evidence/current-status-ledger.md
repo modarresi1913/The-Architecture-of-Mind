@@ -113,3 +113,5 @@ This ledger records the enforced epistemic status of every major research item i
 **The hard problem of consciousness is UNRESOLVED.**
 
 This repository does not claim to have solved it. All three primary phenomenal targets (E1, E2, E3) remain OPEN. The program's contribution is the disciplined audit framework, the formal limitation results within their stated scopes, and the explicit inventory of unpaid explanatory debts.
+
+| ds005684 event-file QA | COMPUTED-UNVERIFIED | 140/140 events TSVs audited in CI; 22,680 rows; 11,340 pairs; 11,200 behavioral trials after first-trial omission; 11,076 valid and 124 invalid Report trials; per-file SHA-256 manifest committed. BZ-248 correlations and neural analysis remain open. |

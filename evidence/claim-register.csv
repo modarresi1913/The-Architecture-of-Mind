@@ -47,4 +47,4 @@ CLM-BZ410,Experiments A-D,empirical,BZ-410,empirical,hypothetical,—,RESEARCH P
 CLM-BZ409,Tests S1-S4,empirical,BZ-409,empirical,hypothetical,—,RESEARCH PROGRAM,not applicable,Not executed,2026-12-07,—
 CLM-RETIRED-VC,Earlier vanishing-coupling family,formal,BZ-044,formal,formal,1-epsilon+epsilon*x_2;1-epsilon+epsilon*x_1,RETIRED,not applicable,Absorbing-state defect;J_cut=epsilon incorrect,2026-12-07,CLM-P10
 CLM-RETIRED-SUMCUT,Sum-based cut measure,formal,BZ-044,formal,formal,Sum of directed cut sums,RETIRED,not applicable,Two-node one-directional graph counterexample,2026-12-07,CLM-P13
-CLM-BZ014,Cross-condition interval correction,formal/computational,BZ-014,computational,computational,"s,c in [0.85,0.95]; r1=0.60, r2=0.30",REPLICATED,script recompute,"Supersedes earlier [0.375, 0.428571]",2026-12-07,—
+CLM-BZ014,Cross-condition interval correction,formal/computational,BZ-014,computational,computational,"s,c in [0.85,0.95]; r1=0.60, r2=0.30",COMPUTED-UNVERIFIED,in-edition script recompute; independent rerun not documented,"Supersedes earlier [0.375, 0.428571]; exact arithmetic reported, but independent replication not documented",2026-12-12,—

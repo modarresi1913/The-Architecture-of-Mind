@@ -6,6 +6,8 @@ on:
     paths:
       - "experiments/replication/ds005684_event_audit.py"
       - "experiments/replication/test_ds005684_event_audit.py"
+      - "experiments/replication/ds005684_behavioral_reanalysis.py"
+      - "experiments/replication/test_ds005684_behavioral_reanalysis.py"
       - ".github/workflows/ds005684-event-audit.yml"
 
 permissions:
@@ -24,7 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Run unit tests
         working-directory: experiments/replication
-        run: python -m unittest -v test_ds005684_event_audit.py
+        run: python -m unittest -v test_ds005684_event_audit.py test_ds005684_behavioral_reanalysis.py
       - name: Fetch pinned ds005684 v1.0.1 event files
         env:
           DATASET_COMMIT: 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
@@ -36,6 +38,9 @@ jobs:
       - name: Run event-file audit
         run: |
           python experiments/replication/ds005684_event_audit.py "$RUNNER_TEMP/ds005684" --out "$RUNNER_TEMP/ds005684-audit"
+      - name: Run candidate behavioral geometry reanalysis
+        run: |
+          python experiments/replication/ds005684_behavioral_reanalysis.py "$RUNNER_TEMP/ds005684" --out "$RUNNER_TEMP/ds005684-audit/behavioral-reanalysis.json" --bootstrap 10000 --seed 20261212
       - name: Persist audit outputs in repository
         if: success()
         run: |

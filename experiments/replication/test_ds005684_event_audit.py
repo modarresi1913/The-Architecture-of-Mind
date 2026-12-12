@@ -58,10 +58,10 @@ class EventAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
             p = self.make_file(root, [
-                "1\\t0\\t1\\tReport\\tStim\\t2",
-                "8\\t0\\t1\\tReport\\tEval\\t2",
-                "10\\t0\\t2\\tNo_Report\\tStim\\t9000",
-                "17\\t0\\t2\\tNo_Report\\tEval\\t9000",
+                "1\t0\t1\tReport\tStim\t2",
+                "8\t0\t1\tReport\tEval\t2",
+                "10\t0\t2\tNo_Report\tStim\t9000",
+                "17\t0\t2\tNo_Report\tEval\t9000",
             ])
             summary, issues = mod.audit_file(p, root)
             self.assertEqual(summary["valid_no_report_trials"], 1)

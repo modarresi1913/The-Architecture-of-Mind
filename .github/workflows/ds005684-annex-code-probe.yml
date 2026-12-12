@@ -1,0 +1,30 @@
+name: ds005684 annex source-code acquisition probe
+
+on:
+  push:
+    paths:
+      - "experiments/replication/ds005684_annex_probe.py"
+      - ".github/workflows/ds005684-annex-code-probe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+      - name: Probe exact S3 annex objects and verify SHA-256E
+        run: |
+          python experiments/replication/ds005684_annex_probe.py "$RUNNER_TEMP/ds005684-annex-probe"
+      - name: Upload acquisition probe report and verified source files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-annex-source-probe
+          path: ${{ runner.temp }}/ds005684-annex-probe/
+          if-no-files-found: warn
+          retention-days: 30

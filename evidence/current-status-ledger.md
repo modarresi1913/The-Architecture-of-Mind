@@ -2,7 +2,7 @@
 
 This ledger records the enforced epistemic status of every major research item in the program. It is the authoritative source for status labels used throughout the repository.
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-12
 **Authority:** This ledger supersedes any conflicting status statement in earlier documents.
 
 ---
@@ -40,7 +40,7 @@ This ledger records the enforced epistemic status of every major research item i
 | BZ-411 (symmetry-underdetermination dilemma) | PROVED-IN-FRAMEWORK (conditional) | — |
 | BZ-413 (twin-mapping underdetermination) | PROVED-IN-FRAMEWORK (conditional) | — |
 | BZ-022V.2 / Theorem T6 | PROVED-IN-FRAMEWORK (conditional on Hanf locality) | External theorem; bibliographic version to verify. |
-| BZ-014 interval correction | REPLICATED | Recomputed by script. |
+| BZ-014 interval correction | COMPUTED-UNVERIFIED | Recomputed by an in-edition script; independent rerun not documented. |
 | BZ-253 GLM design feasibility | COMPUTED-UNVERIFIED | BIDS events files; rank and condition computed in this edition; independent rerun and full reproducibility package not documented. |
 | Binding tetralemma (Cor 8.11) | CONDITIONAL | Depends on Theorem 8.9, L′, and phenomenal datum. |
 

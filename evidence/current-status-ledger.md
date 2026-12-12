@@ -80,7 +80,7 @@ This ledger records the enforced epistemic status of every major research item i
 | BZ-293 RMSE values | UNVERIFIED-IN-SOURCE | Code and seed registry absent. |
 | BZ-298 Mahalanobis schedules | UNVERIFIED-IN-SOURCE | Same. |
 | BZ-301 RBF OOD values | UNVERIFIED-IN-SOURCE | Same. |
-| ds005684 participant-level neural analysis | NOT DONE (explicit) | No NIfTI acquired. |
+| ds005684 participant-level neural analysis | NOT DONE (explicit) | Public mirror contains 140 BOLD annex pointer entries; payloads not acquired/hash-verified in project workspace. |
 | COGITATE EXP2 decoding | NOT DONE (explicit) | Archive not downloaded; decoder not rerun. |
 | BZ-307 / BZ-406 EDS protocol | RESEARCH PROGRAM | Not executed. |
 | BZ-410 Experiments A–D | RESEARCH PROGRAM | Not executed. |

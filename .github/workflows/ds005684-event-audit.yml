@@ -1,0 +1,46 @@
+name: ds005684 event-file audit
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "experiments/replication/ds005684_event_audit.py"
+      - "experiments/replication/test_ds005684_event_audit.py"
+      - ".github/workflows/ds005684-event-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  event-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        working-directory: experiments/replication
+        run: python -m unittest -v test_ds005684_event_audit.py
+      - name: Fetch pinned ds005684 v1.0.1 event files
+        env:
+          DATASET_COMMIT: 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/OpenNeuroDatasets/ds005684.git "$RUNNER_TEMP/ds005684"
+          git -C "$RUNNER_TEMP/ds005684" checkout "$DATASET_COMMIT"
+          git -C "$RUNNER_TEMP/ds005684" sparse-checkout set --no-cone '/*/' '/sub-*/' '/sub-*/ses-*/' '/sub-*/ses-*/func/' '/sub-*/ses-*/func/*_events.tsv' '/sub-*/ses-*/func/*_events.json' '/README' '/CHANGES' '/dataset_description.json'
+          test "$(find "$RUNNER_TEMP/ds005684" -name '*_events.tsv' -type f | wc -l)" -eq 140
+      - name: Run event-file audit
+        run: |
+          python experiments/replication/ds005684_event_audit.py "$RUNNER_TEMP/ds005684" --out "$RUNNER_TEMP/ds005684-audit"
+      - name: Upload audit outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-event-audit
+          path: ${{ runner.temp }}/ds005684-audit/
+          if-no-files-found: warn
+          retention-days: 90

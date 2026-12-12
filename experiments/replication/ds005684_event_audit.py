@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Auditable event-file QA for OpenNeuro ds005684 v1.0.1.
 
+CI note: this script is run by .github/workflows/ds005684-event-audit.yml.
+
 This script does NOT reproduce the project's BZ-248 correlations. It performs
 schema, pairing, sentinel-code, first-trial, and per-file SHA-256 checks.
 It uses only the Python standard library.

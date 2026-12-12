@@ -41,7 +41,7 @@ This ledger records the enforced epistemic status of every major research item i
 | BZ-413 (twin-mapping underdetermination) | PROVED-IN-FRAMEWORK (conditional) | — |
 | BZ-022V.2 / Theorem T6 | PROVED-IN-FRAMEWORK (conditional on Hanf locality) | External theorem; bibliographic version to verify. |
 | BZ-014 interval correction | REPLICATED | Recomputed by script. |
-| BZ-253 GLM design feasibility | REPLICATED | BIDS events files; rank and condition computed. |
+| BZ-253 GLM design feasibility | COMPUTED-UNVERIFIED | BIDS events files; rank and condition computed in this edition; independent rerun and full reproducibility package not documented. |
 | Binding tetralemma (Cor 8.11) | CONDITIONAL | Depends on Theorem 8.9, L′, and phenomenal datum. |
 
 ---

@@ -1,6 +1,6 @@
 # Empirical Validation Program
 
-**Status:** Research program — not yet executed  
+**Status (2026-12-12):** V0 baseline inventory completed. V1 event-file acquisition and initial QA executed for all 140 ds005684 v1.0.1 events TSVs; BZ-248 correlation reproduction remains NOT DONE. V2–V4 remain NOT DONE / RESEARCH PROGRAM.  
 **Scope:** Reproduce and audit the repository's existing empirical claims before initiating new experiments.  
 **Publication rule:** This program does not modify or delay the published edition of *The Architecture of Mind*. Corrections and new results belong in version-controlled research records.
 
@@ -16,11 +16,15 @@ Establish which empirical claims in the repository survive transparent, reproduc
 4. Preserve existing status labels and prior results. Do not silently overwrite, harmonize, or upgrade them.
 5. Publish the inventory as a dated, version-controlled report.
 
+**Status:** COMPLETED as an initial baseline inventory on 2026-12-12. The dated report records remaining remediation actions.
+
 **Exit condition:** Every empirical claim in scope has a traceable status and an explicit next action.
 
 ## Phase V1 — Reproduce ds005684 behavioral results
 
 This phase precedes any participant-level neural claim.
+
+**Current status:** PARTIAL. The exact v1.0.1 event snapshot was fetched from pinned commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0` in CI; all 140 events TSVs were SHA-256 hashed and structurally audited. The initial trial and 9000/9999 semantics were resolved using the dataset paper and sidecar. The exact BZ-248 estimand and source analysis remain unrecovered, so the reported correlations remain provisional and unreproduced. See `experiments/replication/ds005684-event-audit-2026-12-12.md`.
 
 1. Acquire the relevant OpenNeuro ds005684 release and record the exact version, DOI, file manifest, and cryptographic hashes.
 2. Preserve the existing event-data artifacts and document any differences from the acquired release.

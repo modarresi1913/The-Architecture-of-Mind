@@ -157,6 +157,7 @@ def main():
             "spearman":spearman([h1[p] for p in common],[h2[p] for p in common])}
 
     # Candidate A: pooled trial-weighted pair means.
+    pooled = defaultdict(list)
     for sid in participants:
         for p, vals in subj[sid][0].items(): pooled[p].extend(vals)
     pooled_means = pair_means(pooled)

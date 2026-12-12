@@ -9,7 +9,7 @@ on:
       - ".github/workflows/ds005684-event-audit.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   event-audit:
@@ -36,6 +36,18 @@ jobs:
       - name: Run event-file audit
         run: |
           python experiments/replication/ds005684_event_audit.py "$RUNNER_TEMP/ds005684" --out "$RUNNER_TEMP/ds005684-audit"
+      - name: Persist audit outputs in repository
+        if: success()
+        run: |
+          mkdir -p experiments/replication/results/ds005684-event-audit
+          cp -a "$RUNNER_TEMP/ds005684-audit/." experiments/replication/results/ds005684-event-audit/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/replication/results/ds005684-event-audit/
+          if ! git diff --cached --quiet; then
+            git commit -m "Add ds005684 event audit results"
+            git push
+          fi
       - name: Upload audit outputs
         if: always()
         uses: actions/upload-artifact@v4

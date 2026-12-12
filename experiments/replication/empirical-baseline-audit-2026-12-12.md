@@ -39,11 +39,11 @@ The repository previously stated that participant-level NIfTI files had never be
 - Current snapshot described by its dataset metadata: v1.0.1.
 - Dataset DOI: `10.18112/openneuro.ds005684.v1.0.1`.
 - License field: CC0.
-- Public GitHub mirror tree SHA: `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`.
+- Public GitHub mirror main-branch commit SHA: `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0` (the corresponding tree SHA returned by the commit endpoint is `f907082873c5fe0880076d6f1afaf2753dbd9a24`).
 - Mirror tree inventory: 996 entries; 140 `*_events.tsv` files (759,264 bytes in the Git tree); 140 `*_bold.nii.gz` entries.
 - The BOLD NIfTI entries in the Git mirror are Git-annex/DataLad pointer entries (mode `120000`), not the imaging payloads. Therefore, the tree listing does **not** prove that the imaging files have been downloaded or locally verified.
 - A representative events file and its JSON sidecar were inspected. The sidecar defines `9000` as cursor movement without a submitted response, and `9999` as a No_Report trial with no rating required. These codes must not be collapsed into one generic missing-value category.
-- The dataset README states that a 30-second wait precedes stimulus presentation of the first trial in each session. This is a timing fact; it does not, by itself, justify dropping the first trial.
+- The published dataset paper (Hirao et al., 2025, Table 3) explicitly omits the first trial of each run from behavioral valid/invalid counts. It defines a valid report trial as cursor movement plus a decision-button click within 4,000 ms, and a valid no-report trial as no button click within 4,000 ms. Separately, the paper states that the initial 30 seconds of functional volumes were discarded during fMRI preprocessing. The event QA should preserve the first trial but omit it from the behavioral denominators when reproducing Table 3.
 - Dataset CHANGES records v1.0.1 on 2026-04-14 and replacement of T1w images for all 35 subjects due to corruption in the earlier release, plus event/participant metadata-description fixes.
 
 **Implication:** Behavioral event files are publicly discoverable and individually retrievable; full NIfTI payload acquisition and hash verification remain outstanding. The earlier blanket statement “NIfTI never acquired” should be interpreted as “not acquired into this project’s preserved analysis workspace,” not “not publicly available.”
@@ -52,7 +52,7 @@ The repository previously stated that participant-level NIfTI files had never be
 
 The current repository record gives approximate target values (Spearman 0.835, Pearson 0.854, split-half 0.891), but does not preserve the exact BZ-248 analysis script, full estimand definition, participant/trial inclusion table, or an executable mapping from raw events to those statistics.
 
-The event schema now clarifies two special codes, but that alone does not determine:
+The published paper resolves the first-trial and 4,000-ms validity rules, and the event sidecar resolves the sentinel semantics (`9000` = cursor moved without submitted response; `9999` = No_Report/no rating required). These resolutions narrow the ambiguity but do not determine:
 - which rows/columns were used to form the compared vectors;
 - whether scores were aggregated within participant, color pair, run, or another unit;
 - the exact split-half partition and aggregation;
@@ -63,7 +63,7 @@ Therefore, the three target statistics cannot responsibly be recomputed from one
 
 ## 5. Eight-gate protocol readiness
 
-The existing `ds005684-eight-gate.md` is currently only a placeholder. It names an eight-gate program but does not define eight operational gates, pass/fail criteria, or required artifacts. It is not execution-ready. The protocol must be expanded and reviewed before neural analysis begins.
+The eight-gate protocol has now been expanded with operational pass/stop criteria. The repository also contains a standard-library Python event-file QA script and unit tests, plus a GitHub Actions workflow intended to run those tests and audit all 140 event TSVs from the pinned public dataset commit. At the time of this audit update, the Actions run is in progress; no event audit output is yet claimed as completed.
 
 ## 6. Other empirical items
 
@@ -79,8 +79,8 @@ The existing `ds005684-eight-gate.md` is currently only a placeholder. It names 
 | AUD-01 | Reconcile BZ-253 tier with evidence policy | Corrected in this commit |
 | AUD-02 | Review BZ-014 “REPLICATED” label against independent-rerun rule | Corrected in this commit |
 | AUD-03 | Update ds005684 metadata and availability record | Corrected in this commit |
-| AUD-04 | Recover BZ-248 analysis definition/source and identify estimands | Open |
-| AUD-05 | Acquire the exact v1.0.1 events snapshot, preserve all file hashes, and run complete behavioral data audit | Open |
+| AUD-04 | Recover BZ-248 analysis definition/source and identify estimands | Open; published paper resolves trial validity rules but not BZ-248 estimand |
+| AUD-05 | Acquire the exact v1.0.1 events snapshot, preserve all file hashes, and run complete behavioral data audit | GitHub Actions execution in progress |
 | AUD-06 | Acquire NIfTI payloads and verify hashes before any neural analysis | Open |
 | AUD-07 | Expand and independently review the eight-gate neural protocol | Open |
 | AUD-08 | Acquire COGITATE EXP2 full data under the applicable data-use terms | Open |
@@ -94,4 +94,4 @@ The existing `ds005684-eight-gate.md` is currently only a placeholder. It names 
 
 ## 9. Reproducibility boundary
 
-The Git mirror tree SHA and per-file Git blob IDs are inventory identifiers, not SHA-256 hashes of downloaded dataset payloads. No full dataset SHA-256 manifest, local NIfTI acquisition, or complete BZ-248 statistical rerun is claimed here.
+The Git mirror commit/tree SHA and per-file Git blob IDs are inventory identifiers, not SHA-256 hashes of downloaded dataset payloads. No full dataset SHA-256 manifest, local NIfTI acquisition, or complete BZ-248 statistical rerun is claimed here.

@@ -32,8 +32,11 @@ jobs:
         run: |
           openneuro download ds005684 ds005684
           cd ds005684
+          git fetch --tags
+          git checkout 1.0.1
+          test "$(git describe --tags --exact-match)" = "1.0.1"
           git status --short
-          git tag --list
+          git rev-parse HEAD
       - name: Retrieve only four source-code annex objects
         run: |
           cd ds005684

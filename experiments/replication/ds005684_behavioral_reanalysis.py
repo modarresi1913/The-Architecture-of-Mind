@@ -112,15 +112,14 @@ def main():
             counts["valid_report_trials"] += 1
             a, b = prev["color"], cur["color"]
             if a == b:
-                counts["diagonal_transitions_excluded"] += 1
-                continue
+                counts["diagonal_transitions_included"] += 1
             pair = tuple(sorted((a,b)))
             d = DISSIMILARITY[score]
             subj[participant][0][pair].append(d)
             subj[participant][half][pair].append(d)
 
     participants = sorted(subj)
-    all_pairs = [(a,b) for a in range(1,10) for b in range(a+1,10)]
+    all_pairs = [(a,b) for a in range(1,10) for b in range(a,10)]
     hue = {c: (c-1)*40 for c in range(1,10)}
     hue_distance = {p: min(abs(hue[p[0]]-hue[p[1]]),360-abs(hue[p[0]]-hue[p[1]])) for p in all_pairs}
 
@@ -180,7 +179,7 @@ def main():
         "valid_report_trials":counts["valid_report_trials"],
         "invalid_report_trials":counts["invalid_report_trials"],
         "no_report_trials":counts["no_report_trials"],
-        "diagonal_transitions_excluded":counts["diagonal_transitions_excluded"],
+        "diagonal_transitions_included":counts["diagonal_transitions_included"],
         "valid_rating_mapping":{str(k):v for k,v in DISSIMILARITY.items()},
         "hue_distance":"circular HSV hue distance in degrees: min(|Δh|,360-|Δh|); hues 0,40,...,320",
         "candidate_group_correlations":{

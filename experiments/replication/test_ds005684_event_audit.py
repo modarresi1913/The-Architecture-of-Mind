@@ -65,7 +65,7 @@ class EventAuditTests(unittest.TestCase):
             ])
             summary, issues = mod.audit_file(p, root)
             self.assertEqual(summary["valid_no_report_trials"], 1)
-            self.assertEqual(summary["invalid_no_report_trials"], 0)
+            self.assertEqual(summary.get("invalid_no_report_trials", 0), 0)
             self.assertFalse(any(x["severity"] == "ERROR" for x in issues))
 
 

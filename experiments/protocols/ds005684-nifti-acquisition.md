@@ -19,18 +19,30 @@ Do not silently substitute v1.0.0 or a moving default branch.
 
 ## Acquisition environment
 
-Use a machine with adequate disk space and stable access to OpenNeuro's DataLad/git-annex content store. Record OS, DataLad version, git-annex version, Python version, and available disk space before acquisition.
+Use a machine with adequate disk space and stable access to OpenNeuro's annex object store. The upstream GitHub dataset page currently reports 635 files and approximately 36.5 GB for the full dataset; do not assume the BOLD-only subset size without measuring it. Record OS, DataLad version, git-annex version, OpenNeuro CLI version if used, Python version, and available disk space before acquisition.
 
-Install DataLad and git-annex using the supported instructions for the operating system. Then:
+### Route A — DataLad from the pinned public mirror
 
 ```bash
 datalad install -s https://github.com/OpenNeuroDatasets/ds005684.git ds005684
 cd ds005684
 git checkout 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
-git annex get -J 4 'sub-*/ses-*/func/*_bold.nii.gz'
+# Inspect configured remotes and annex availability before retrieval:
+git remote -v
+git annex info
+# Retrieve only the BOLD payloads required by the frozen analysis:
+datalad get -J 4 'sub-*/ses-*/func/*_bold.nii.gz'
 ```
 
-If the pinned commit cannot be checked out or the annex objects cannot be retrieved from the configured remotes, stop and record the exact error. Do not treat Git-annex pointer text as a NIfTI payload. Do not change the snapshot to make acquisition appear successful.
+The Git clone alone does not transfer annexed payloads. If the clone has no usable annex remote or retrieval fails, do not claim acquisition. Record the exact error and use Route B rather than silently switching versions.
+
+### Route B — Official OpenNeuro CLI / authenticated remote
+
+OpenNeuro's current documentation describes authenticated Git access and the OpenNeuro CLI/DataLad workflow for annexed files. Set up the official CLI and authenticate according to its current documentation, download the intended snapshot, and retrieve annexed BOLD files with `git-annex get` or `datalad get`. Then verify that the downloaded repository resolves to the pinned v1.0.1 snapshot and commit above. If the CLI download defaults to a different snapshot or does not expose a reproducible snapshot selector, stop and document that limitation; do not use a moving draft as a substitute.
+
+Official instructions: https://docs.openneuro.org/openneuro-packages-openneuro-cli-readme/ and https://docs.openneuro.org/git/.
+
+For either route, do not treat Git-annex pointer text as a NIfTI payload. Do not change the snapshot to make acquisition appear successful.
 
 The command above requests BOLD images only. Anatomical images should be acquired only if the selected registration/preprocessing strategy requires them; record that decision before retrieval. Keep the four participants reported as motion-excluded in the paper in the acquisition/QC audit; do not silently remove them before independent motion QC. The paper's published exclusion is a comparator, not a substitute for reproducing subject/run QC.
 
@@ -94,7 +106,7 @@ Commit or archive:
 9. subject/run motion and preprocessing QC;
 10. frozen model specification, code commit, seeds, raw outputs, and analysis report.
 
-Do not upload raw human imaging data to this repository unless the dataset licence, repository policy, and data governance checks explicitly permit it. The dataset metadata currently declares CC0; preserve that source record and re-check terms at acquisition time.
+Do not upload raw human imaging data to this repository unless the dataset licence, repository policy, and data governance checks explicitly permit it. The dataset metadata for v1.0.1 declares CC0; preserve that source record and re-check terms at acquisition time. The article's own reuse licence is separate from the dataset licence; do not conflate them.
 
 ## Stop conditions
 
@@ -102,7 +114,8 @@ Stop before inferential analysis if the snapshot is ambiguous, payloads remain p
 
 ## References
 
-- OpenNeuro dataset: https://openneuro.org/datasets/ds005684/versions/1.0.1
+- OpenNeuro dataset and snapshot: https://openneuro.org/datasets/ds005684/versions/1.0.1
+- OpenNeuro GitHub mirror (dataset size/file-count overview): https://github.com/OpenNeuroDatasets/ds005684
 - DataLad OpenNeuro handbook: https://handbook.datalad.org/en/latest/usecases/openneuro.html
 - OpenNeuro CLI documentation: https://docs.openneuro.org/openneuro-packages-openneuro-cli-readme/
 - Dataset paper: https://www.nature.com/articles/s41597-025-04511-0

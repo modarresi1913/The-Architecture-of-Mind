@@ -66,9 +66,9 @@ Complete the three-hypothesis comparison (now extended to five with H4 and H5 in
 
 Acquire the dataset, verify hashes and versions, resolve scoring decisions, reproduce the BZ-248 behavioral statistics, then execute the eight-gate program to the neural-estimation gate.
 
-- **Status:** IN PROGRESS (event-file QA completed; BZ-248 reproduction and NIfTI analysis not done)
-- **Completed:** all 140 v1.0.1 events TSVs fetched from pinned commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`; per-file SHA-256 manifest and QA outputs committed under `experiments/replication/results/ds005684-event-audit/`; 22,680 rows / 11,340 pairs; first-trial omission and 9000/9999 semantics resolved; 11,200 behavioral trials after first-trial omission; 11,076 valid / 124 invalid report trials.
-- **Open:** exact BZ-248 estimand, aggregation unit, split-half construction, and per-statistic N; full event timing/sidecar QA; NIfTI payload acquisition and analysis.
+- **Status:** IN PROGRESS (event-file QA complete; candidate behavioral reconstruction complete; exact BZ-248 reproduction and NIfTI analysis not done)
+- **Completed:** all 140 v1.0.1 events TSVs fetched from pinned commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`; per-file SHA-256 manifest and QA outputs committed; 22,680 rows / 11,340 pairs; first-trial omission and 9000/9999 semantics resolved; 11,200 behavioral trials after first-trial omission; 11,076 valid / 124 invalid report trials. Candidate off-diagonal reconstruction: group Spearman 0.8251, Pearson 0.8472; mean individual Spearman 0.7594; split-half Pearson 0.8942; bootstrap 95% CI [0.7988, 0.8395].
+- **Open:** recover original BZ-248/BZ-257 estimand/code; reconcile 36 distinct pairs vs 45 including diagonals; exact hue-distance and aggregation rules; full event timing/sidecar QA; NIfTI payload acquisition and analysis.
 - **Destination:** `experiments/replication/`
 
 ### R-2.2 COGITATE EXP2 gated reanalysis

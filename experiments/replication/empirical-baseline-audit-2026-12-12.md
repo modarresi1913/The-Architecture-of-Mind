@@ -95,3 +95,8 @@ The eight-gate protocol has operational pass/stop criteria. The standard-library
 ## 9. Reproducibility boundary
 
 The Git mirror commit/tree SHA and per-file Git blob IDs are inventory identifiers, not SHA-256 hashes of downloaded dataset payloads. The 140-file events TSV SHA-256 manifest is now committed. No full dataset SHA-256 manifest, local NIfTI acquisition, or complete BZ-248 statistical rerun is claimed.
+
+
+## 10. Candidate behavioral reconstruction executed after the baseline audit
+
+A candidate analysis of all 140 event files was subsequently executed and committed. Its exact assumptions, pair-set sensitivity, correlation values, bootstrap interval, and limitations are documented in [the candidate reconstruction report](ds005684-candidate-behavioral-reconstruction-2026-12-12.md). The candidate 36-pair results are close to but do not exactly reproduce the project-record targets. The original BZ-248/BZ-257 estimand and source code remain unavailable; no promotion to REPLICATED is warranted.

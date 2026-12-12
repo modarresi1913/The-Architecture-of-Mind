@@ -1,0 +1,24 @@
+{
+  "dataset_expected_doi": "10.18112/openneuro.ds005684.v1.0.1",
+  "dataset_root": "/home/runner/work/_temp/ds005684",
+  "event_files_found": 140,
+  "event_files_expected": 140,
+  "all_expected_files_present": true,
+  "total_rows": 22680,
+  "total_trials": 11340,
+  "issue_count": 124,
+  "sha256_scope": "Each materialized events TSV only; not imaging payloads or entire dataset.",
+  "first_trial_rule": "First Stim/Eval pair retained in QA but excluded from behavioral validity denominators, per Hirao et al. (2025), Table 3.",
+  "valid_report_rule": "score_eval in {-4,-3,-2,-1,1,2,3,4}; paper requires cursor movement and button click within 4000 ms.",
+  "valid_no_report_rule": "score_eval in {9000,9999}; 9000 means cursor moved without submission, consistent with no button click; 9999 is the explicit No_Report sentinel.",
+  "sentinel_semantics": {
+    "9000": "cursor moved but no response submitted; valid in No_Report when no button click occurred",
+    "9999": "No_Report; no rating required"
+  },
+  "limitations": [
+    "This is event-file QA, not the BZ-248 correlation reproduction.",
+    "The exact BZ-248 estimand, split-half construction, aggregation unit, and per-statistic N must be specified separately.",
+    "The event file does not independently prove button-click timing; score codes are used as response indicators. In No_Report, 9000 (cursor moved, no submission) and 9999 (no rating required) are both consistent with no button click.",
+    "No NIfTI payload is read or analyzed by this script."
+  ]
+}

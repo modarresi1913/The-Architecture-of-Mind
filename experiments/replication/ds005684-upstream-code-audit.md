@@ -86,3 +86,21 @@ For the four code annex keys, corresponding `.log` records list three annex UUID
 - `ad44adc1-d36a-4877-ba4c-6ad44acd1396` to the OpenNeuro remote.
 
 A remote declaration or location log is not proof of anonymous object access. The two direct probes above narrowed the blocker but did not acquire the payloads.
+
+
+## Authenticated acquisition workflow prepared
+
+A repository workflow is now available at:
+`.github/workflows/ds005684-authenticated-source-acquisition.yml`
+
+It is deliberately limited to the four small source-code annex objects; it does not download NIfTI data. It:
+1. requires the repository Actions secret `OPENNEURO_API_KEY` (the key must never be pasted into an issue, commit, or chat);
+2. uses the official OpenNeuro CLI login flow;
+3. downloads the dataset and checks out snapshot tag `1.0.1`;
+4. retrieves only the four listed code paths through git-annex;
+5. checks exact byte counts and SHA-256 digests against the annex keys;
+6. uploads an artifact only if all four files pass verification.
+
+**The workflow has been committed but has not been run successfully** because the repository does not yet have the user's OpenNeuro API key configured as an Actions secret. To proceed, sign in to OpenNeuro, create an API key from the account's key-generation page, then add it in the repository's Settings → Secrets and variables → Actions → New repository secret, using the name `OPENNEURO_API_KEY`. Then run the workflow manually from Actions → “ds005684 authenticated source-code acquisition” → Run workflow.
+
+Official instructions: OpenNeuro CLI authentication and annex retrieval are documented at https://docs.openneuro.org/packages/openneuro-cli.html and https://docs.openneuro.org/git.html. These docs confirm that the CLI accepts `OPENNEURO_API_KEY`, that dataset downloads create a DataLad dataset, and that annexed payloads require `git annex get` or `datalad get`.

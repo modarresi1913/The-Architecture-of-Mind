@@ -6,7 +6,7 @@
 
 The pinned OpenNeuro Git mirror commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0` contains exactly four entries under `code/`: two fMRI-analysis MATLAB scripts and two task scripts. All four entries are Git symlinks into `.git/annex/objects/`; none of the four Git blobs contains executable source code.
 
-This audit now covers both subdirectories in the pinned `code/` tree and fetches all four Git blobs to resolve their symlink targets. The annex keys identify the expected payload sizes and SHA-256E digests, but the payload bytes have not been downloaded or independently verified.
+This audit covers both subdirectories in the pinned `code/` tree and fetches all four Git blobs to resolve their symlink targets. The annex keys identify expected payload sizes and SHA-256E digests, but the payload bytes have not been downloaded or independently verified.
 
 ## Exact pinned tree inventory
 
@@ -19,11 +19,26 @@ This audit now covers both subdirectories in the pinned `code/` tree and fetches
 
 The four blob contents were fetched. Each is a relative path into the annex object store. The Git blob SHA therefore identifies the symlink text, not the MATLAB/Psychtoolbox payload.
 
+## Direct retrieval probes (2026-12-12)
+
+Two no-credential CI probes were added to test the configured annex remotes against all four exact object keys. Each probe attempted only these small code objects and would retain a payload only after exact byte-count and SHA-256E digest verification.
+
+| Remote | Objects attempted | Verified | Result |
+|---|---:|---:|---|
+| S3-PUBLIC — `s3.amazonaws.com/openneuro.org/ds005684/` | 4 | 0 | All four requests returned HTTP 404 |
+| S3-BACKUP — `storage.googleapis.com/openneuro-production/ds005684/` | 4 | 0 | All four requests returned HTTP 403 |
+
+- S3-PUBLIC probe workflow: https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/48971622515
+- S3-BACKUP probe workflow: https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/48971986638
+- Both reports are retained as workflow artifacts. Neither run acquired a payload.
+- These results establish failure of the tested anonymous URL requests, not absence of the objects from the remote. The URL layout was inferred from the annex key and remote metadata; a 404 may reflect an incorrect object-key layout as well as an unavailable object.
+- The backup's 403 is consistent with access being restricted, but does not independently prove which authorization mechanism is required.
+
 ## Access-path finding
 
-The official OpenNeuro Git documentation states that dataset Git access requires authentication; anonymous clones of public datasets are described as a future capability. It also distinguishes Git metadata from annexed file content: annex objects are retrieved through the configured OpenNeuro S3 special remote, not by cloning Git alone. The official CLI documentation specifies login, snapshot download, and then `git-annex get` or `datalad get` to retrieve annexed payloads.
+The official OpenNeuro Git documentation states that dataset Git access requires authentication; anonymous clones of public datasets are described as a future capability. It distinguishes Git metadata from annexed file content: annex objects are retrieved through configured remotes, not by cloning Git alone. The official CLI documentation specifies login, snapshot download, and then `git-annex get` or `datalad get` to retrieve annexed payloads.
 
-Consequently, a public GitHub mirror and a pinned Git commit do not establish that the source payloads or NIfTI data are available through that mirror. The correct next route is authenticated OpenNeuro CLI/DataLad retrieval, or a confirmed reachable annex remote. No credentials are present in this audit environment, and no annex payload retrieval is claimed.
+The public GitHub mirror and pinned Git commit therefore do not establish that source payloads or NIfTI data are available through that mirror. The no-credential probes did not retrieve the four code files. The next valid route is an authenticated OpenNeuro CLI/DataLad retrieval or a remote URL/credential configuration supplied by an authorized dataset user.
 
 ## What this establishes — and what it does not
 
@@ -31,10 +46,13 @@ Established:
 - the complete pinned `code/` directory inventory has four entries;
 - two entries are fMRI-analysis MATLAB scripts and two are task scripts, based on their names and paths only;
 - all four Git entries are annex-backed symlinks;
-- the annex keys encode expected sizes and SHA256E digests as listed above.
+- the annex keys encode expected sizes and SHA256E digests as listed above;
+- the tested anonymous S3-PUBLIC requests returned 404 and tested GCS backup requests returned 403.
 
 Not established:
 - the contents or correctness of any source script;
+- whether the objects are absent from either remote;
+- whether authenticated retrieval succeeds;
 - software/toolbox versions or preprocessing parameters;
 - whether the scripts reproduce the paper's tables or figures;
 - the exact BZ-248/BZ-257 behavioral estimand;
@@ -58,19 +76,13 @@ Do not infer script behavior from filenames or annex keys. If retrieval fails, r
 - OpenNeuro Git / annex documentation: https://openneuro.readthedocs.io/git.html
 - OpenNeuro CLI documentation: https://docs.openneuro.org/packages/openneuro-cli.html
 
+## git-annex branch and remote metadata
 
-## Additional discovery: the git-annex branch is present
+The upstream GitHub mirror exposes a `git-annex` branch at commit `99ceb0922e620b474e4570df29863044229687df`. Its complete recursive tree contains 1,811 entries. This branch contains annex location logs and remote configuration, not the payload store itself.
 
-The upstream GitHub mirror exposes a `git-annex` branch at commit
-`99ceb0922e620b474e4570df29863044229687df`. Its complete recursive tree contains 1,811 entries. This branch is not the payload store itself, but it contains the annex location logs and remote configuration needed to determine where payload retrieval should occur.
-
-For the four code annex keys, the branch contains corresponding `.log` records. Each record lists the same three annex UUIDs, with the most recent record marking the OpenNeuro UUID unavailable in that clone and the S3 UUIDs as known locations. The branch's `remote.log` maps:
+For the four code annex keys, corresponding `.log` records list three annex UUIDs, with the most recent record marking the OpenNeuro UUID unavailable in that clone and the S3 UUIDs as known locations. The branch's `remote.log` maps:
 - `c37a5075-03e9-4379-a8fa-1571cafad3f8` to `s3-PUBLIC`, bucket `openneuro.org`, host `s3.amazonaws.com`, prefix `ds005684/`, public URL `https://s3.amazonaws.com/openneuro.org`;
 - `bb8cacd4-2140-46e9-999f-9ec03edb64fb` to `s3-BACKUP`, bucket `openneuro-production`, host `storage.googleapis.com`, prefix `ds005684/`, configured `public=no`;
 - `ad44adc1-d36a-4877-ba4c-6ad44acd1396` to the OpenNeuro remote.
 
-The remote configuration records the S3-PUBLIC remote as `public=no` despite its name and public URL field. This is not sufficient to conclude that anonymous object access succeeds. A direct attempt to open a guessed object URL through the web retrieval interface did not return the object. No payload was downloaded, and no digest verification was performed.
-
-### Consequence
-
-The blocker is now narrower and actionable: the mirror does publish annex location metadata, including an S3-PUBLIC endpoint and object-prefix convention, but actual object retrieval remains unverified. Next, test the exact git-annex remote retrieval path (preferably with DataLad/git-annex and the pinned dataset clone) and record HTTP/access results. Do not equate a remote declaration or a guessed URL with a successful download.
+A remote declaration or location log is not proof of anonymous object access. The two direct probes above narrowed the blocker but did not acquire the payloads.

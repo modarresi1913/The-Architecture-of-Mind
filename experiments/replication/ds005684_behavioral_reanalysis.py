@@ -122,6 +122,8 @@ def main():
     all_pairs = [(a,b) for a in range(1,10) for b in range(a,10)]
     hue = {c: (c-1)*40 for c in range(1,10)}
     hue_distance = {p: min(abs(hue[p[0]]-hue[p[1]]),360-abs(hue[p[0]]-hue[p[1]])) for p in all_pairs}
+    hue_linear_distance = {p: abs(hue[p[0]]-hue[p[1]]) for p in all_pairs}
+    offdiag_pairs = [(a,b) for a in range(1,10) for b in range(a+1,10)]
 
     def pair_means(vals):
         return {p: mean(v) for p,v in vals.items() if v}
@@ -140,14 +142,31 @@ def main():
         split[sid] = {"n_shared_pairs":len(shared),"pearson":pearson([h1[p] for p in shared],[h2[p] for p in shared]),
                       "spearman":spearman([h1[p] for p in shared],[h2[p] for p in shared])}
 
+    individual_offdiag = {}
+    split_offdiag = {}
+    for sid in participants:
+        av = subject_pair_means[sid]
+        shared = [p for p in offdiag_pairs if p in av]
+        individual_offdiag[sid] = {"n_pairs":len(shared),
+            "pearson":pearson([hue_distance[p] for p in shared],[av[p] for p in shared]),
+            "spearman":spearman([hue_distance[p] for p in shared],[av[p] for p in shared])}
+        h1, h2 = pair_means(subj[sid][1]), pair_means(subj[sid][2])
+        common = [p for p in offdiag_pairs if p in h1 and p in h2]
+        split_offdiag[sid] = {"n_shared_pairs":len(common),
+            "pearson":pearson([h1[p] for p in common],[h2[p] for p in common]),
+            "spearman":spearman([h1[p] for p in common],[h2[p] for p in common])}
+
     # Candidate A: pooled trial-weighted pair means.
-    pooled = defaultdict(list)
     for sid in participants:
         for p, vals in subj[sid][0].items(): pooled[p].extend(vals)
     pooled_means = pair_means(pooled)
     pooled_pairs = [p for p in all_pairs if p in pooled_means]
     pooled_x = [hue_distance[p] for p in pooled_pairs]
     pooled_y = [pooled_means[p] for p in pooled_pairs]
+    pooled_off = [p for p in offdiag_pairs if p in pooled_means]
+    pooled_off_x = [hue_distance[p] for p in pooled_off]
+    pooled_off_y = [pooled_means[p] for p in pooled_off]
+    pooled_off_linear_x = [hue_linear_distance[p] for p in pooled_off]
 
     # Candidate B: equal participant weighting after each participant's pair mean.
     equal_means = {}
@@ -157,10 +176,15 @@ def main():
     equal_pairs = [p for p in all_pairs if p in equal_means]
     equal_x = [hue_distance[p] for p in equal_pairs]
     equal_y = [equal_means[p] for p in equal_pairs]
+    equal_off = [p for p in offdiag_pairs if p in equal_means]
+    equal_off_x = [hue_distance[p] for p in equal_off]
+    equal_off_y = [equal_means[p] for p in equal_off]
+    equal_off_linear_x = [hue_linear_distance[p] for p in equal_off]
 
     # Participant bootstrap of Candidate B, resampling people (not trials).
     rng = random.Random(args.seed)
     boot = []
+    boot_offdiag = []
     for _ in range(args.bootstrap):
         sample = [rng.choice(participants) for _ in participants]
         vals_by_pair = {}
@@ -170,6 +194,9 @@ def main():
         pp = [p for p in all_pairs if p in vals_by_pair]
         if len(pp) >= 3:
             boot.append(spearman([hue_distance[p] for p in pp],[vals_by_pair[p] for p in pp]))
+        pp_off = [p for p in offdiag_pairs if p in vals_by_pair]
+        if len(pp_off) >= 3:
+            boot_offdiag.append(spearman([hue_distance[p] for p in pp_off],[vals_by_pair[p] for p in pp_off]))
 
     result = {
         "dataset_doi":"10.18112/openneuro.ds005684.v1.0.1",
@@ -184,22 +211,35 @@ def main():
         "hue_distance":"circular HSV hue distance in degrees: min(|Δh|,360-|Δh|); hues 0,40,...,320",
         "candidate_group_correlations":{
             "pooled_trial_weighted":{"n_pairs":len(pooled_pairs),"pearson":pearson(pooled_x,pooled_y),"spearman":spearman(pooled_x,pooled_y)},
-            "equal_participant_weighted":{"n_pairs":len(equal_pairs),"pearson":pearson(equal_x,equal_y),"spearman":spearman(equal_x,equal_y)}
+            "equal_participant_weighted":{"n_pairs":len(equal_pairs),"pearson":pearson(equal_x,equal_y),"spearman":spearman(equal_x,equal_y)},
+            "pooled_trial_weighted_off_diagonal_36":{"n_pairs":len(pooled_off),"pearson":pearson(pooled_off_x,pooled_off_y),"spearman":spearman(pooled_off_x,pooled_off_y)},
+            "equal_participant_weighted_off_diagonal_36":{"n_pairs":len(equal_off),"pearson":pearson(equal_off_x,equal_off_y),"spearman":spearman(equal_off_x,equal_off_y)},
+            "pooled_off_diagonal_linear_hue":{"n_pairs":len(pooled_off),"pearson":pearson(pooled_off_linear_x,pooled_off_y),"spearman":spearman(pooled_off_linear_x,pooled_off_y)},
+            "equal_off_diagonal_linear_hue":{"n_pairs":len(equal_off),"pearson":pearson(equal_off_linear_x,equal_off_y),"spearman":spearman(equal_off_linear_x,equal_off_y)}
         },
         "mean_individual_correlations":{
             "n_participants":len(participants),
             "mean_pearson":mean([v["pearson"] for v in individual.values() if v["pearson"] is not None]),
             "mean_spearman":mean([v["spearman"] for v in individual.values() if v["spearman"] is not None]),
-            "pair_count_distribution":dict(sorted({n:sum(1 for v in individual.values() if v["n_pairs"]==n) for n in set(v["n_pairs"] for v in individual.values())}.items()))
+            "pair_count_distribution":dict(sorted({n:sum(1 for v in individual.values() if v["n_pairs"]==n) for n in set(v["n_pairs"] for v in individual.values())}.items())),
+            "off_diagonal_36_mean_pearson":mean([v["pearson"] for v in individual_offdiag.values() if v["pearson"] is not None]),
+            "off_diagonal_36_mean_spearman":mean([v["spearman"] for v in individual_offdiag.values() if v["spearman"] is not None])
         },
         "split_half_runs_1_2_vs_3_4":{
             "mean_pearson":mean([v["pearson"] for v in split.values() if v["pearson"] is not None]),
             "mean_spearman":mean([v["spearman"] for v in split.values() if v["spearman"] is not None]),
-            "mean_shared_pairs":mean([v["n_shared_pairs"] for v in split.values()])
+            "mean_shared_pairs":mean([v["n_shared_pairs"] for v in split.values()]),
+            "off_diagonal_36_mean_pearson":mean([v["pearson"] for v in split_offdiag.values() if v["pearson"] is not None]),
+            "off_diagonal_36_mean_spearman":mean([v["spearman"] for v in split_offdiag.values() if v["spearman"] is not None]),
+            "off_diagonal_36_mean_shared_pairs":mean([v["n_shared_pairs"] for v in split_offdiag.values()])
         },
         "participant_bootstrap_equal_weighted_group_spearman":{
             "seed":args.seed,"resamples_requested":args.bootstrap,"successful_resamples":len(boot),
             "ci_2_5":percentile(boot,0.025),"ci_97_5":percentile(boot,0.975)
+        },
+        "participant_bootstrap_off_diagonal_36_spearman":{
+            "seed":args.seed,"resamples_requested":args.bootstrap,"successful_resamples":len(boot_offdiag),
+            "ci_2_5":percentile(boot_offdiag,0.025),"ci_97_5":percentile(boot_offdiag,0.975)
         },
         "issues":issues,
         "interpretation_limits":[

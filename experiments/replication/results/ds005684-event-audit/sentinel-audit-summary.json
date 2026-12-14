@@ -1,0 +1,54 @@
+{
+  "dataset": "ds005684",
+  "snapshot": "1.0.1",
+  "files_audited": 140,
+  "files_expected": 140,
+  "total_rows": 22680,
+  "total_trials": 11340,
+  "sentinel_counts": {
+    "8000_total": 0,
+    "8000_in_report": 0,
+    "8000_in_no_report": 0,
+    "8000_first_trial": 0,
+    "8000_subsequent": 0,
+    "9000_total": 290,
+    "9000_in_report": 114,
+    "9000_in_no_report": 176,
+    "9000_first_trial": 6,
+    "9000_subsequent": 284,
+    "9999_total": 5510,
+    "9999_in_report": 16,
+    "9999_in_no_report": 5494,
+    "9999_first_trial": 35,
+    "9999_subsequent": 5475
+  },
+  "valid_rating_counts": {
+    "total": 5540,
+    "in_report": 5540,
+    "in_no_report": 0,
+    "first_trial": 99,
+    "subsequent": 5441,
+    "by_value": {
+      "rating_value_-1": 511,
+      "rating_value_-2": 599,
+      "rating_value_-3": 875,
+      "rating_value_-4": 839,
+      "rating_value_1": 652,
+      "rating_value_2": 667,
+      "rating_value_3": 725,
+      "rating_value_4": 672
+    }
+  },
+  "unexpected_values_count": 0,
+  "unexpected_values": [],
+  "interpretation": {
+    "8000_source": "task_0212_block1_CB1.sce L753, L770: 'clicked at the out of range' / center response",
+    "8000_in_events_json": false,
+    "9000_source": "task_0212_block1_CB1.sce L774: 'moved cursor, but did not click'",
+    "9000_in_events_json": true,
+    "9999_source": "task_0212_block1_CB1.sce L777: 'did not move and click'; also L488 for first trial",
+    "9999_in_events_json": true,
+    "valid_ratings_from_source": "task_0212_block1_CB1.sce L748-780: response-area quadrants produce {-4,-3,-2,-1,1,2,3,4}",
+    "zero_producible": false
+  }
+}

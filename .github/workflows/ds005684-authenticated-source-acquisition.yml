@@ -9,6 +9,9 @@ permissions:
 jobs:
   acquire:
     runs-on: ubuntu-latest
+    env:
+      OPENNEURO_API_KEY: ${{ secrets.OPENNEURO_API_KEY }}
+      OPENNEURO_URL: https://openneuro.org
     steps:
       - name: Install system dependencies
         run: |
@@ -19,8 +22,6 @@ jobs:
         with:
           deno-version: v2.x
       - name: Install OpenNeuro CLI and annex remote
-        env:
-          OPENNEURO_API_KEY: ${{ secrets.OPENNEURO_API_KEY }}
         run: |
           test -n "$OPENNEURO_API_KEY" || { echo "Missing repository secret OPENNEURO_API_KEY"; exit 2; }
           deno install -A --global jsr:@openneuro/cli -n openneuro

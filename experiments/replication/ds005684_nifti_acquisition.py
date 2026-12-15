@@ -6,7 +6,7 @@ verifies each file's byte size, SHA-256 hash, gzip integrity, and NIfTI-1 header
 and produces a machine-readable acquisition report and CSV manifest.
 
 PREREQUISITES (checked at startup):
-  - git-annex installed (for Route A) OR direct S3 access (Route B)
+  - DataLad/git-annex installed for the pinned Route A
   - Python 3.10+ with nibabel (for NIfTI header verification)
   - >= 40 GiB available disk space (recommended 50 GiB)
 
@@ -16,7 +16,7 @@ ROUTE A (preferred): DataLad from the pinned public mirror
   3. datalad get -J 4 'sub-*/ses-*/func/*_bold.nii.gz'
   4. Run this script with --route datalad --datalad-root /path/to/ds005684
 
-ROUTE B (fallback): Direct S3 via git-annex object store
+ROUTE B: DISABLED — do not use until annex-key-to-object URL mapping is independently verified.
   1. git clone https://github.com/OpenNeuroDatasets/ds005684.git ds005684-meta
   2. Read annex keys from the git-annex branch (symlink targets)
   3. Construct S3 URLs: https://s3.amazonaws.com/openneuro.org/ds005684/{shard}/{key}/{key}
@@ -184,25 +184,28 @@ def verify_nifti_header(path: pathlib.Path) -> dict:
             return {"nifti_readable": False, "error": "header too short"}
         # sizeof_hdr (offset 0, int32) should be 348 for NIfTI-1
         sizeof_hdr = struct.unpack("<i", header[0:4])[0]
+        endian = "<"
+        if sizeof_hdr != 348:
+            sizeof_hdr = struct.unpack(">i", header[0:4])[0]
+            endian = ">"
         if sizeof_hdr != 348:
             return {"nifti_readable": False, "error": f"not NIfTI-1 (sizeof_hdr={sizeof_hdr})"}
-        # dim array (offset 40, 8 x int16)
-        dims = struct.unpack("<8h", header[40:56])
+        dims = struct.unpack(endian + "8h", header[40:56])
         ndim = dims[0]
+        if ndim < 1 or ndim > 7:
+            return {"nifti_readable": False, "error": f"invalid ndim={ndim}"}
         shape = tuple(dims[1 : 1 + ndim])
-        # datatype (offset 70, int16)
-        datatype = struct.unpack("<h", header[70:72])[0]
-        # pixdim (offset 76, 8 x float32) — TR is pixdim[4]
-        pixdim = struct.unpack("<8f", header[76:108])
-        tr_ms = pixdim[4]
+        datatype = struct.unpack(endian + "h", header[70:72])[0]
+        pixdim = struct.unpack(endian + "8f", header[76:108])
+        time_unit_code = header[123] & 0x38
+        tr_raw = pixdim[4]
+        tr_seconds = tr_raw if time_unit_code == 8 else (tr_raw / 1000.0 if time_unit_code == 16 else (tr_raw / 1000000.0 if time_unit_code == 24 else None))
         return {
-            "nifti_readable": True,
-            "sizeof_hdr": sizeof_hdr,
-            "ndim": ndim,
-            "shape": list(shape),
-            "datatype": datatype,
-            "tr_ms": tr_ms,
-            "expected_shape": [70, 70, 45, 862],
+            "nifti_readable": True, "sizeof_hdr": sizeof_hdr,
+            "endianness": "little" if endian == "<" else "big",
+            "ndim": ndim, "shape": list(shape), "datatype": datatype,
+            "pixdim4_raw": tr_raw, "time_unit_code": time_unit_code,
+            "tr_seconds": tr_seconds, "expected_shape": [70, 70, 45, 862],
             "shape_matches_expected": list(shape) == [70, 70, 45, 862],
         }
     except Exception as e:
@@ -222,33 +225,38 @@ def acquire_via_datalad(datalad_root: pathlib.Path, manifest_rows: list, out_dir
             results.append(rec)
             log(f"NOT FOUND: {row['bold_path']}", logfile)
             continue
-        # Check if it's a real file (not a git-annex pointer)
+        annex_key = None
+        payload = bold_path
         if bold_path.is_symlink():
-            target = os.readlink(str(bold_path))
-            real = pathlib.Path(target)
-            if not real.exists():
+            annex_key = pathlib.Path(os.readlink(str(bold_path))).name
+            payload = bold_path.resolve()
+            if not payload.is_file():
                 rec["acquisition_status"] = "ANNEX_POINTER_UNRESOLVED"
                 rec["validation_status"] = "NOT_VALIDATED"
                 results.append(rec)
                 log(f"UNRESOLVED POINTER: {row['bold_path']}", logfile)
                 continue
-        actual_size = bold_path.stat().st_size
-        actual_sha256 = sha256_file(bold_path)
+        key_size, key_hash = parse_annex_key(annex_key) if annex_key else (None, None)
+        expected_size = row.get("expected_size_bytes") or key_size
+        expected_hash = row.get("expected_sha256") or key_hash
+        rec["annex_key"] = annex_key or ""
+        rec["expected_size_bytes"] = expected_size or ""
+        rec["expected_sha256"] = expected_hash or ""
+        actual_size = payload.stat().st_size
+        actual_sha256 = sha256_file(payload)
         rec["actual_size_bytes"] = actual_size
         rec["actual_sha256"] = actual_sha256
+        size_ok = bool(expected_size) and actual_size == int(expected_size)
+        hash_ok = bool(expected_hash) and actual_sha256.lower() == str(expected_hash).lower()
+        rec["size_matches_expected"] = size_ok
+        rec["hash_matches_expected"] = hash_ok
         rec["acquisition_status"] = "ACQUIRED"
-        # Verify gzip
-        gz = verify_gzip(bold_path)
+        gz = verify_gzip(payload)
+        nii = verify_nifti_header(payload)
         rec["gzip_valid"] = gz["gzip_valid"]
-        # Verify NIfTI header
-        nii = verify_nifti_header(bold_path)
         rec["nifti_readable"] = nii.get("nifti_readable", False)
         rec["nifti_shape"] = json.dumps(nii.get("shape", []))
-        if (
-            rec.get("gzip_valid")
-            and rec.get("nifti_readable")
-            and nii.get("shape_matches_expected")
-        ):
+        if size_ok and hash_ok and gz["gzip_valid"] and nii.get("nifti_readable") and nii.get("shape_matches_expected"):
             rec["validation_status"] = "VERIFIED"
         else:
             rec["validation_status"] = "VALIDATION_FAILED"
@@ -358,7 +366,7 @@ def main() -> int:
     log("=" * 70, logfile)
 
     # Prerequisite: disk space check
-    disk = shutil.disk_usage("/")
+    disk = shutil.disk_usage(args.out)
     avail_gib = disk.free / (1024 ** 3)
     log(f"Disk available: {avail_gib:.1f} GiB (required: >= {args.min_disk_gib} GiB)", logfile)
     if avail_gib < args.min_disk_gib:
@@ -376,8 +384,17 @@ def main() -> int:
         return 2
 
     # Read manifest
-    manifest_rows = list(csv.DictReader(args.manifest.open()))
-    log(f"Manifest entries: {len(manifest_rows)}", logfile)
+    with args.manifest.open(newline="") as mf:
+        manifest_rows = list(csv.DictReader(mf))
+    required = {"bold_path", "participant", "session", "run"}
+    if not manifest_rows or not required.issubset(manifest_rows[0]):
+        log("ERROR: empty manifest or required columns missing", logfile)
+        return 1
+    paths = [r["bold_path"] for r in manifest_rows]
+    if len(manifest_rows) != 140 or len(set(paths)) != 140:
+        log(f"ERROR: expected 140 unique BOLD paths; found {len(manifest_rows)} rows and {len(set(paths))} unique", logfile)
+        return 1
+    log("Manifest entries: 140 unique BOLD paths", logfile)
 
     # Prerequisite: route-specific checks
     if args.route == "datalad":
@@ -386,10 +403,8 @@ def main() -> int:
             return 1
         results = acquire_via_datalad(args.datalad_root, manifest_rows, args.out, logfile)
     elif args.route == "s3":
-        if not args.git_root or not args.git_root.exists():
-            log("ERROR: --git-root not provided or does not exist", logfile)
-            return 1
-        results = acquire_via_s3(args.git_root, manifest_rows, args.out, logfile)
+        log("BLOCKED: direct S3 route disabled pending independent URL-mapping verification", logfile)
+        return 3
 
     # Write CSV manifest
     fields = list(results[0].keys()) if results else []

@@ -358,3 +358,18 @@ Current sandbox verification:
 | **BLOCKED** | Phase A2 (no auth + branch absent), Phase B (disk + tooling), Phase C (prerequisite B), Phase D (prerequisite B), Phase G (no auth) |
 | **NOT DONE** | Phase E (prerequisite D not met) |
 | **SCIENTIFICALLY INCONCLUSIVE** | No neural results produced; no scientific conclusion can be drawn; all open questions (E1/E2/E3, Theorem 8.9, BZ-248) remain in their prior status |
+
+
+---
+
+## 11. Post-publication status correction (2026-12-15)
+
+This addendum supersedes stale statements above about PR creation and authentication:
+
+- PR #12 has since been merged into `main` (merge commit `b94688f0b255c9a8148b5d7d92755e162d46a863`). Its sentinel/event audit is now part of the default branch.
+- PR #15 is open as a draft and has been retargeted to `main`. Retargeting exposed a mergeability/conflict state that must be resolved before review; it is not merged.
+- Repository writes for this update were performed through the authorized GitHub integration. This does not imply that `gh` CLI is installed in the recorded acquisition sandbox, nor that any PAT was used there.
+- The recorded acquisition environment remains unchanged: 6.3 GiB available, no git-annex/DataLad, and **0/140 BOLD payloads acquired**.
+- Consequently, BIDS validation and all neural gates remain blocked/not run. No neural finding is claimed.
+
+The earlier Phase G row and authentication-blocker narrative describe the original sandbox session only; they must not be read as the current GitHub PR state.

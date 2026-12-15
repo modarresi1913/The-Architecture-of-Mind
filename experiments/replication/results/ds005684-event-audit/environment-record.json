@@ -69,13 +69,6 @@
       "severity": "BLOCKING",
       "description": "git-annex and datalad are not installed. Route A (DataLad) cannot execute. Direct S3 Route B requires either git-annex (to read annex keys from the git-annex branch) or the OpenNeuro GraphQL API (which returns file URLs but may include signed URLs that must not be committed).",
       "mitigation": "Install git-annex and datalad, or use the OpenNeuro CLI with authenticated access."
-    },
-    {
-      "id": "BLK-AUTH-01",
-      "phase": "A2/G",
-      "severity": "BLOCKING",
-      "description": "No secure GitHub authentication is available. Both prior PATs were exposed in chat and are forbidden per Rule 10. gh CLI is not installed. Cannot push branches or create PRs.",
-      "mitigation": "User must provision a new PAT via a secure channel (not chat) and install gh CLI, or use SSH key authentication configured outside this chat."
     }
   ],
   "what_was_completed_despite_blockers": [
@@ -85,5 +78,18 @@
     "OpenNeuro GraphQL API reachability confirmed",
     "Eight-gate protocol read and understood",
     "Existing acquisition protocol document reviewed (experiments/protocols/ds005684-nifti-acquisition.md)"
+  ],
+  "repository_update": {
+    "recorded_at": "2026-12-15",
+    "github_access": "Repository updates in this follow-up were performed through the authorized GitHub integration.",
+    "gh_cli_in_acquisition_environment": "NOT INSTALLED (unchanged)",
+    "personal_access_token_used": false,
+    "pr12": "MERGED into main at b94688f0b255c9a8148b5d7d92755e162d46a863",
+    "pr15": "OPEN_DRAFT; retargeted to main; mergeability requires conflict/status review",
+    "scientific_status": "UNCHANGED: 0/140 BOLD payloads acquired; no neural analysis performed."
+  },
+  "notes": [
+    "BLK-AUTH-01 removed from the current acquisition blockers: GitHub repository writes are available through the authorized integration, without using a PAT.",
+    "This does not install gh CLI in the acquisition sandbox and does not resolve disk-space or git-annex/DataLad blockers."
   ]
 }

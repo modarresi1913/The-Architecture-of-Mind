@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-12-16T17:54:15.151968+00:00",
+  "dataset": "ds005684",
+  "snapshot": "1.0.1",
+  "dataset_path": "/tmp/my-project/ds005684",
+  "environment": {
+    "timestamp": "2026-12-16T17:54:05.968445+00:00",
+    "dataset_path": "/tmp/my-project/ds005684",
+    "python_version": "3.12.16 (main, Dec  1 2026, 15:53:36) [Clang 23.1.3 ]",
+    "packages": {
+      "bids_validator": "1.14.7.post0",
+      "bidsschematools": "2.0.1"
+    },
+    "node_validator": {
+      "attempted": true,
+      "installed": false,
+      "version": null,
+      "error": "rc=1: npm error npx canceled due to missing packages and no YES option: [\"bids-validator@1.15.0\"]\nnpm error A complete log of this run can be found in: /home/z/.npm/_logs/2026-12-16T17_54_06_174Z-debug-0.lo",
+      "npm_global": ""
+    }
+  },
+  "bidsschematools_validator": {
+    "tool": "bidsschematools.validator",
+    "version": "2.0.1",
+    "started": "2026-12-16T17:54:08.085697+00:00",
+    "status": "ERROR",
+    "errors": [],
+    "warnings": [],
+    "output": null,
+    "raw_issues_count": 7,
+    "raw_issues": [],
+    "error": "KeyError: slice(None, 100, None)",
+    "completed": "2026-12-16T17:54:47.460309+00:00",
+    "validate_all_error": "TypeError: validate_all() missing 1 required positional argument: 'regex_schema'",
+    "final_status": "BLOCKED \u2014 requires regex_schema construction that needs additional API setup not documented in the package"
+  },
+  "bids_validator_path_based": {
+    "tool": "bids_validator.BIDSValidator",
+    "version": "1.14.7.post0",
+    "started": "2026-12-16T17:54:11.685303+00:00",
+    "status": "COMPLETED",
+    "checked_files": 644,
+    "valid_files": 639,
+    "invalid_files": 5,
+    "invalid_paths": [
+      "/.acquisition-log.txt",
+      "/.acquisition-state.json",
+      "/.bidsignore",
+      "/.gitattributes",
+      "/.datalad/config"
+    ],
+    "total_files": 644,
+    "completed": "2026-12-16T17:54:15.151915+00:00",
+    "invalid_path_adjudication": [
+      {
+        "path": "/.acquisition-log.txt",
+        "exists": true,
+        "size_bytes": 101767,
+        "adjudication": "EXPECTED_NON_BIDS",
+        "reason": "OpenNeuro acquisition metadata. Not part of BIDS schema. Expected non-BIDS. NOT an error."
+      },
+      {
+        "path": "/.acquisition-state.json",
+        "exists": true,
+        "size_bytes": 428898,
+        "adjudication": "EXPECTED_NON_BIDS",
+        "reason": "OpenNeuro acquisition metadata. Not part of BIDS schema. Expected non-BIDS. NOT an error."
+      },
+      {
+        "path": "/.bidsignore",
+        "exists": true,
+        "size_bytes": 12,
+        "adjudication": "EXPECTED_NON_BIDS",
+        "reason": "Standard BIDS-allowed config file (.bidsignore) or git config (.gitattributes). Not a BIDS data file. Expected non-BIDS. NOT an error."
+      },
+      {
+        "path": "/.gitattributes",
+        "exists": true,
+        "size_bytes": 427,
+        "adjudication": "EXPECTED_NON_BIDS",
+        "reason": "Standard BIDS-allowed config file (.bidsignore) or git config (.gitattributes). Not a BIDS data file. Expected non-BIDS. NOT an error."
+      },
+      {
+        "path": "/.datalad/config",
+        "exists": true,
+        "size_bytes": 63,
+        "adjudication": "EXPECTED_NON_BIDS",
+        "reason": "DataLad configuration directory. Standard for OpenNeuro datasets. Not a BIDS data file. Expected non-BIDS. NOT an error."
+      }
+    ],
+    "truly_invalid_count": 0
+  },
+  "node_js_cli": {
+    "attempted": true,
+    "installed": false,
+    "version": null,
+    "error": "rc=1: npm error npx canceled due to missing packages and no YES option: [\"bids-validator@1.15.0\"]\nnpm error A complete log of this run can be found in: /home/z/.npm/_logs/2026-12-16T17_54_06_174Z-debug-0.lo",
+    "npm_global": ""
+  },
+  "summary": {
+    "node_js_cli_available": false,
+    "bidsschematools_completed": false,
+    "bids_validator_path_completed": true,
+    "official_validator_overall": "PARTIAL_PASS",
+    "truly_invalid_bids_files": 0
+  }
+}

@@ -1,0 +1,7 @@
+# Neural Audit Environment Lock
+# Generated: 2026-12-16T18:01:32.101708+00:00
+python==3.12.16
+nibabel==5.5.0
+numpy==2.1.3
+scipy==1.14.1
+# Missing scripts: ds005684_neural_analysis.py, ds005684_neural_assemble.py

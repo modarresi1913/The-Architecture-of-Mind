@@ -1,0 +1,19 @@
+# BIDS Validator Environment Lock
+# Generated: 2026-12-16T17:54:15.152471+00:00
+
+## Python packages
+bids-validator==1.14.7.post0
+bidsschematools==2.0.1
+python==3.12.16
+
+## Node.js (attempted, not available)
+# Node.js bids-validator CLI could not be installed (npm registry timeout in sandbox)
+# To run the canonical Node.js validator on an unrestricted machine:
+#   npm install -g bids-validator@1.15.0
+#   bids-validator --version
+#   bids-validator --json /path/to/ds005684 > bids-validator-output.json
+
+## Dataset
+path=/tmp/my-project/ds005684
+snapshot=ds005684 v1.0.1
+commit=87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0

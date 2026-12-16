@@ -1,0 +1,47 @@
+{
+  "audit_timestamp": "2026-12-16T18:01:32.101575+00:00",
+  "independent_reproduction_attempted": true,
+  "independent_reproduction_completed": false,
+  "blocker": "Analysis scripts not found in repository or on disk",
+  "reported_results_verified_from_json": true,
+  "reported_results_reproduced_from_scripts": false,
+  "overall_verdict": "UNVERIFIED",
+  "reported_results": {
+    "A1_univariate": {
+      "n": 35,
+      "mean_active_fraction": 0.28,
+      "result": "qualitative reproduction"
+    },
+    "A2_R": {
+      "n": 35,
+      "mean_accuracy": 0.104,
+      "p_holm": 0.294,
+      "significant": false,
+      "result": "NULL"
+    },
+    "A2_NR": {
+      "n": 35,
+      "mean_accuracy": 0.114,
+      "p_holm": 0.678,
+      "significant": false,
+      "result": "NULL"
+    },
+    "A3_R": {
+      "n": 34,
+      "mean_rho": -0.073,
+      "p_ttest": 0.0018,
+      "result": "NEGATIVE"
+    },
+    "A3_NR": {
+      "n": 34,
+      "mean_rho": 0.032,
+      "p_ttest": 0.116,
+      "result": "NULL"
+    }
+  },
+  "chance_level": {
+    "n_classes": 9,
+    "chance": 0.111,
+    "justification": "balanced 9-class"
+  }
+}

@@ -1,0 +1,11 @@
+Reproduction Log
+Date: 2026-12-16T18:01:32.101676+00:00
+
+1. Located analysis scripts: NOT FOUND in repo or on disk
+2. Located preprocessing outputs: NOT FOUND
+3. Located per-subject CSVs: NOT FOUND
+4. Verified input data: 140/140 BOLD SHA-256 verified
+5. Inspected summary JSON: results internally consistent
+6. Independent reproduction: BLOCKED (scripts missing)
+
+VERDICT: UNVERIFIED — COMPUTED-UNVERIFIED until scripts committed

@@ -1,0 +1,51 @@
+{
+ "dataset": "ds005684",
+ "snapshot": "1.0.1",
+ "snapshot_identifier": "ds005684:1.0.1 (git mirror commit 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0)",
+ "doi": "https://doi.org/10.18112/openneuro.ds005684.v1.0.1",
+ "generated": "2026-12-15T07:10:37",
+ "acquisition_method": "OpenNeuro GraphQL API snapshot.files(recursive:true) -> versionId-pinned S3 URLs (https://s3.amazonaws.com/openneuro.org/ds005684/<path>?versionId=...), 16 parallel HTTPS downloads, no credentials (public dataset)",
+ "environment": {
+  "os": "Debian GNU/Linux 13 (trixie), kernel 5.10.134, x86_64",
+  "python": "3.12.16",
+  "numpy": "2.1.3",
+  "scipy": "1.14.1",
+  "nibabel": "5.5.0",
+  "curl": "8.x",
+  "storage": "PolarFS scratch mount /tmp/my-project (rootfs too small)",
+  "workspace_note": "acquisition on a large scratch filesystem because the sandbox root filesystem is 9.9 GiB; payload set is 39.2 GB"
+ },
+ "summary": {
+  "files_expected": 642,
+  "files_verified": 642,
+  "files_failed": 0,
+  "annex_keyed_payloads": 179,
+  "bold_files": 140,
+  "t1w_files": 35,
+  "total_bytes_inventory": 39213179518,
+  "total_bytes_on_disk": 39213179518,
+  "all_140_bold_sha256_rehashed_independently": 179,
+  "rehash_mismatches": [],
+  "small_file_spotcheck_ok": 40,
+  "small_file_spotcheck_bad": [],
+  "bold_dimension_summary": {
+   "(70, 70, 45, 862)": 140
+  },
+  "byte_total_note": "on-disk total excludes two hidden root files (.bidsignore 33 B, .gitattributes 406 B) counted in the inventory total; difference = 439 B"
+ },
+ "verification_rules": {
+  "annex_keyed": "SHA-256 vs git-annex key digest + exact byte size",
+  "small_files": "git blob SHA-1 (git object header + content) vs public git mirror at pinned commit 87ac231e",
+  "gzip": "full-stream gzip integrity for all .gz payloads",
+  "nifti": "NIfTI-1 header parse, dimensions and datatype recorded"
+ },
+ "acquisition_window": {
+  "start": "2026-12-15T06:12:26",
+  "complete_run_1": "2026-12-15T06:34:45 (179 annex+small verified; 463 small files failed first pass with an incorrect small-file digest rule, corrected and re-verified in run 2)",
+  "complete_run_2": "2026-12-15T07:10:42"
+ },
+ "failures": [],
+ "provenance": {
+  "events_tsv_provenance": "140 events.tsv payloads were seeded from the previously blob-verified local sentinel-audit copies and re-verified byte-for-byte against the git mirror blob ids during acquisition"
+ }
+}

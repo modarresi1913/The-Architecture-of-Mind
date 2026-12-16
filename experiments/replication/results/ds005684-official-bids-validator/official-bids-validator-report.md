@@ -1,25 +1,62 @@
-# Official BIDS Validator Report — ds005684 v1.0.1
+# BIDS Validation Report — ds005684 v1.0.1 (CORRECTED)
 
-**Date:** 2026-12-16
+**Date:** 2026-12-16 (corrected 2026-12-17)
 **Dataset:** OpenNeuro ds005684 v1.0.1
 **Dataset path:** `/tmp/my-project/ds005684/`
 **Protocol:** `experiments/protocols/ds005684-next-execution-official-bids-and-neural-audit.md` Section B
 
 ---
 
+## Correction notice
+
+This report corrects the previous version (commit `146165a`) which incorrectly described the `BIDSValidator().is_bids(path)` result as "official BIDS dataset validation." That function only checks BIDS **path/name patterns** — it does NOT validate metadata, JSON sidecars, TSV contents, required files, or cross-file consistency. The previous PARTIAL_PASS label is withdrawn.
+
+---
+
 ## Executive summary
 
-**Gate 3 official BIDS Validator: PARTIAL_PASS (path-based). Canonical Node.js CLI: BLOCKED.**
+| Check | Status | What it actually verifies |
+|-------|--------|--------------------------|
+| Custom 15/15 structural checks | **COMPLETED (separate result)** | Root files, counts, TR, dims, events structure — but NOT a substitute for the official validator |
+| `BIDSValidator.is_bids()` path pattern check | **PATH_PATTERN_CHECK: COMPLETED** | File path/name conforms to BIDS entity naming — NOT dataset-level validity |
+| Official Node.js `bids-validator` CLI (canonical) | **BLOCKED** | npm registry timeout; cannot install in this sandbox |
+| Official `bidsschematools` schema validator | **BLOCKED** | API requires pre-built regex_schema; could not construct |
+| **Gate 3 overall** | **BLOCKED** | Cannot be called PASS or PARTIAL_PASS until the canonical official validator runs successfully |
 
-The official `bids_validator.BIDSValidator` (Python, v1.14.7.post0) validated all 644 files in the dataset. 639/644 are BIDS-compliant. The 5 non-compliant paths are all expected non-BIDS configuration files (.bidsignore, .gitattributes, .datalad/config, .acquisition-log.txt, .acquisition-state.json) — NOT BIDS errors.
+## What each check actually verifies
 
-The canonical Node.js `bids-validator` CLI (v1.15.0) could not be installed because the npm registry times out in this sandbox. This is an environmental blocker, not a dataset issue.
+### Custom 15/15 structural checks — COMPLETED (separate result, NOT official validation)
 
-The `bidsschematools.validator` schema-based validator (v2.0.1) could not be run because its `validate_all` function requires a pre-built `regex_schema` object that needs additional API setup not fully documented in the package.
+These are project-defined structural checks (`ds005684_bids_validation.py`). They verify:
+- Root files exist (dataset_description.json, README, CHANGES, participants.tsv)
+- BIDSVersion = 1.9.0, License = CC0
+- 35 participants = 35 subject directories
+- 140 BOLD files, 35 T1w files, 140 events.tsv
+- Events 1:1 with BOLD
+- All bold.json sidecars are valid JSON with TaskName and RepetitionTime=1.0
+- All BOLD dimensions = (70,70,45,862)
+- All events.tsv have 162 rows
 
-## Validators attempted
+**These are useful structural checks but are NOT a substitute for the official BIDS Validator.** They do not verify: TSV column schemas, JSON sidecar required fields, cross-file consistency, entity ordering, or BIDS schema compliance.
 
-### 1. Node.js bids-validator CLI (canonical) — BLOCKED
+### BIDSValidator.is_bids() path pattern check — PATH_PATTERN_CHECK: COMPLETED
+
+| Item | Value |
+|------|-------|
+| Package | bids-validator v1.14.7.post0 (Python pip) |
+| Method | `BIDSValidator().is_bids(path)` for all 644 files |
+| Total files checked | 644 |
+| BIDS-conforming paths | 639 |
+| Non-conforming paths | 5 (all expected config files: .bidsignore, .gitattributes, .datalad/config, .acquisition-log.txt, .acquisition-state.json) |
+| Truly invalid BIDS paths | 0 |
+
+**What this checks:** Whether a file path matches BIDS entity naming patterns (e.g., `sub-XX/ses-YY/func/sub-XX_ses-YY_task-ZZ_run-W_bold.nii.gz`).
+
+**What this does NOT check:** Metadata content, JSON sidecar fields, TSV column schemas, required file presence, cross-file consistency, NIfTI header validity, or any dataset-level BIDS rule.
+
+**This result is NOT dataset-level BIDS validation and must not be described as such.**
+
+### Official Node.js bids-validator CLI (canonical) — BLOCKED
 
 | Item | Value |
 |------|-------|
@@ -28,74 +65,32 @@ The `bidsschematools.validator` schema-based validator (v2.0.1) could not be run
 | Error | `npm error npx canceled due to missing packages` |
 | Installed | No |
 
-**To run on an unrestricted machine:**
+**To unblock:** Run on an unrestricted machine:
 ```bash
 npm install -g bids-validator@1.15.0
 bids-validator --version
 bids-validator --json /tmp/my-project/ds005684 > bids-validator-node-output.json
 ```
 
-### 2. bidsschematools.validator (Python schema validator) — BLOCKED
+### Official bidsschematools schema validator — BLOCKED
 
 | Item | Value |
 |------|-------|
 | Package | bidsschematools v2.0.1 (pip) |
-| Status | **BLOCKED** — API requires pre-built regex_schema |
+| Status | **BLOCKED** — `validate_all()` requires pre-built `regex_schema` |
 | Error | `validate_all() missing 1 required positional argument: 'regex_schema'` |
-| `validate_bids()` | Returned 7 issues but crashed on slicing (internal bug) |
-
-### 3. bids_validator.BIDSValidator (Python path-based) — COMPLETED
-
-| Item | Value |
-|------|-------|
-| Package | bids-validator v1.14.7.post0 (pip) |
-| Status | **COMPLETED** |
-| Method | `BIDSValidator().is_bids(path)` for every file |
-| Total files checked | 644 |
-| BIDS-compliant | 639 |
-| Non-BIDS paths | 5 (all expected config files) |
-| Truly invalid BIDS files | **0** |
-
-## Adjudication of 5 non-BIDS paths
-
-| Path | Exists | Size | Adjudication | Reason |
-|------|--------|------|--------------|--------|
-| `/.acquisition-log.txt` | Yes | small | EXPECTED_NON_BIDS | OpenNeuro acquisition metadata. Not part of BIDS schema. |
-| `/.acquisition-state.json` | Yes | small | EXPECTED_NON_BIDS | OpenNeuro acquisition state. Not part of BIDS schema. |
-| `/.bidsignore` | Yes | 33 B | EXPECTED_NON_BIDS | Standard BIDS-allowed config file for ignoring paths. |
-| `/.gitattributes` | Yes | 406 B | EXPECTED_NON_BIDS | Git config. Not a BIDS data file. |
-| `/.datalad/config` | Yes | small | EXPECTED_NON_BIDS | DataLad configuration. Standard for OpenNeuro datasets. |
-
-**All 5 are expected configuration/metadata files, not BIDS data files. None represent BIDS validation errors.**
-
-## BIDS dataset structure (verified by path-based validator)
-
-All 639 BIDS-compliant files include:
-- 140 BOLD NIfTI files (`sub-*/ses-*/func/*_bold.nii.gz`)
-- 35 T1w NIfTI files (`sub-*/ses-*/anat/*_T1w.nii.gz`)
-- 140 events.tsv files
-- 140 events.json sidecars
-- 140 bold.json sidecars
-- 35 T1w.json sidecars
-- Root metadata: dataset_description.json, participants.tsv, participants.json, README, CHANGES
-- Source code: code/fmri_analysis/*.m, code/task/*.sce
 
 ## Gate 3 status
 
-| Sub-gate | Status |
-|----------|--------|
-| Custom 15/15 structural checks | **PASS** |
-| Official BIDSValidator (path-based) | **PASS** — 639/644 BIDS-compliant, 0 truly invalid |
-| Official bidsschematools (schema) | **BLOCKED** — API setup complexity |
-| Official Node.js CLI (canonical) | **BLOCKED** — npm registry timeout |
+**Gate 3: BLOCKED.**
 
-**Gate 3 overall: PARTIAL_PASS.** The path-based official validator passes. The canonical Node.js CLI and schema-based validator are blocked by environmental constraints, not dataset issues. On an unrestricted machine, run `npx bids-validator@1.15.0 /tmp/my-project/ds005684` to complete the canonical validation.
+The custom structural checks and path pattern check are completed and useful, but they do NOT constitute official BIDS validation. The canonical Node.js `bids-validator` CLI must run successfully before Gate 3 can be marked PASS or PARTIAL_PASS. Until then, Gate 3 remains BLOCKED.
 
 ## Artifacts
 
 | File | Description |
 |------|-------------|
-| `official-bids-validator-report.json` | Full machine-readable report |
-| `environment-lock.txt` | Package versions and environment |
+| `official-bids-validator-report.json` | Full machine-readable report (corrected labels) |
+| `environment-lock.txt` | Package versions |
 | `commands.log` | Exact commands and exit status |
 | `validator-stdout.txt` | Captured stdout |

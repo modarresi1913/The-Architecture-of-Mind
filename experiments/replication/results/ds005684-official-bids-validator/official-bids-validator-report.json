@@ -88,7 +88,8 @@
         "reason": "DataLad configuration directory. Standard for OpenNeuro datasets. Not a BIDS data file. Expected non-BIDS. NOT an error."
       }
     ],
-    "truly_invalid_count": 0
+    "truly_invalid_count": 0,
+    "label": "PATH_PATTERN_CHECK (not dataset validation)"
   },
   "node_js_cli": {
     "attempted": true,
@@ -101,7 +102,10 @@
     "node_js_cli_available": false,
     "bidsschematools_completed": false,
     "bids_validator_path_completed": true,
-    "official_validator_overall": "PARTIAL_PASS",
-    "truly_invalid_bids_files": 0
-  }
+    "path_pattern_check_label": "PATH_PATTERN_CHECK: COMPLETED (not dataset-level validation)",
+    "official_validator_overall": "BLOCKED",
+    "gate_3_status": "BLOCKED",
+    "correction_notice": "Previous version incorrectly described is_bids() path check as 'official BIDS validation'. Corrected: is_bids() only checks path/name patterns, not dataset-level validity. Gate 3 cannot be PASS or PARTIAL_PASS until the canonical Node.js validator runs."
+  },
+  "correction_timestamp": "2026-12-16T18:13:57.269027+00:00"
 }

@@ -1,83 +1,106 @@
-# Neural Analysis Provenance Audit
+# Neural Analysis Provenance Audit (CORRECTED)
 
-**Date:** 2026-12-16T18:01:32.101256+00:00
+**Date:** 2026-12-17 (corrects 2026-12-16 version)
 **Dataset:** OpenNeuro ds005684 v1.0.1
 **Protocol:** Section C of ds005684-next-execution-official-bids-and-neural-audit.md
 
 ---
 
+## Correction notice
+
+This report corrects the 2026-12-16 version which described the unverified neural results as "internally consistent and methodologically sound." That assessment was unsupported because the analysis scripts are missing. The corrected report removes those claims and labels the prior results as HISTORICAL/UNVERIFIED.
+
+---
+
 ## Executive summary
 
-**VERDICT: UNVERIFIED.** The reported neural analysis results (A1, A2, A3) are internally consistent and methodologically sound as described in the report and summary JSON. However, **independent reproduction is BLOCKED** because the analysis scripts referenced in the previous report (`ds005684_neural_analysis.py`, `ds005684_neural_assemble.py`) are NOT present in the repository or on disk. Only the summary JSON exists.
+**VERDICT: HISTORICAL/UNVERIFIED.** The reported neural analysis results (A1, A2, A3) in `neural-analysis.json` are preserved as a historical summary from a 2026-12-15 session. They CANNOT be independently verified because the analysis scripts (`ds005684_neural_analysis.py`, `ds005684_neural_assemble.py`) referenced in that report are NOT present in the repository, any branch, any commit, or on disk. Only the summary JSON exists.
 
-## What was verified
+A new independent reconstruction (`EXP-DS005684-IR1`) is being built separately. It does NOT use the prior results as targets and does NOT claim to reproduce them.
+
+## Exhaustive search for missing scripts
+
+Searched:
+- All repository branches (`main`, `review/sentinel-audit`, `research/ds005684-full-neural-validation`)
+- All commits in git history (`git log --all --name-only`)
+- Persistent storage (`/tmp/my-project/`, `/home/z/my-project/`)
+- Download directories (`/tmp/my-project/download/`)
+
+**Result:** Scripts NOT FOUND. The December 15 report references them but they were never committed.
+
+## What was verified (input data only)
 
 ### Input data integrity
 - All 140 BOLD NIfTI files verified by SHA-256 (Section A: 140/140 PASS)
 - All 140 events.tsv files previously audited (sentinel audit)
-- Dataset is complete and structurally BIDS-valid (Section B)
+- Dataset is complete and physically present
 
-### Reported results (from neural-analysis.json)
+## Historical/unverified results (from neural-analysis.json, 2026-12-15)
 
-| Analysis | n | Metric | Value | p (Holm) | Significant | Result |
-|----------|---|--------|-------|----------|-------------|--------|
-| A1 univariate | 35 | mean active fraction | 0.280 | N/A | N/A | Qualitative reproduction |
-| A2-R decoding | 35 | mean accuracy | 0.104 | 0.294 | No | NULL — at chance |
-| A2-NR decoding | 35 | mean accuracy | 0.114 | 0.678 | No | NULL — at chance |
-| A3-R RSA | 34 | mean rho | -0.073 | 0.0018 (uncorrected) | N/A | NEGATIVE (unexplained) |
-| A3-NR RSA | 34 | mean rho | 0.032 | 0.116 | No | NULL |
+These results are preserved for transparency. They are NOT verified and must NOT be treated as established findings.
 
-### Chance level justification
-- Task: 9-class color classification
-- Naive chance: 1/9 = 0.111
-- Reported R accuracy (0.104) is BELOW chance; NR (0.114) is AT chance
-- Both are consistent with the null hypothesis
+| Analysis | n | Reported metric | Reported value | Reported p | Reported significance | Verification status |
+|----------|---|-----------------|----------------|------------|----------------------|---------------------|
+| A1 univariate | 35 | mean active fraction | 0.280 | N/A | N/A | UNVERIFIED (scripts missing) |
+| A2-R decoding | 35 | mean accuracy | 0.104 | 0.294 (Holm) | No | UNVERIFIED (scripts missing) |
+| A2-NR decoding | 35 | mean accuracy | 0.114 | 0.678 (Holm) | No | UNVERIFIED (scripts missing) |
+| A3-R RSA | 34 | mean rho | -0.073 | 0.0018 (uncorrected) | N/A | UNVERIFIED (scripts missing) |
+| A3-NR RSA | 34 | mean rho | 0.032 | 0.116 | No | UNVERIFIED (scripts missing) |
 
-## What is BLOCKED
+## Specific reassessments requested by reviewer
 
-### Missing analysis scripts
-The following scripts, referenced in the previous report, were NOT FOUND:
-- `ds005684_neural_analysis.py` (GLM, decode, RSA, univariate stages)
-- `ds005684_neural_assemble.py` (assembly stage)
+### A2 accuracies (0.104 and 0.114) — CANNOT be interpreted confidently
 
-Search performed:
-- Repository (all branches): NOT FOUND
-- Disk (/tmp/my-project, /home/z): NOT FOUND
-- Git history (all commits): NOT FOUND
+The reported accuracies cannot be assessed against chance until:
+1. The actual class distribution in each test set is verified
+2. The chance baseline is computed from the real label distribution (not assumed to be 1/9)
+3. The permutation null distribution is inspected
 
-### Missing preprocessing outputs
-No GLM output directories, preprocessing outputs, or per-subject CSV files found on disk. Only the final summary JSON exists.
+**Claim "at chance" is NOT confirmed.** The reported values (0.104, 0.114) are near 1/9 = 0.111, but without the scripts we cannot verify:
+- Whether the test sets were balanced
+- Whether the permutation null was computed correctly
+- Whether the accuracy metric was computed correctly
 
-## Methodology audit (from report text, not independently verified)
+### A3-Report (rho = -0.073, p = 0.0018) — NOT a confirmed effect
 
-### Cross-validation (as reported)
-- Fold-local: train runs 1-2, test runs 3-4 (and reverse split)
-- Participant is the unit of analysis (n=35)
-- Train/test separation: LOW leakage risk (different runs)
-- Feature selection: UNKNOWN (script unavailable)
-- Preprocessing: UNKNOWN (script unavailable)
+The negative correlation cannot be described as a confirmed effect because:
+1. The exact test (t-test? permutation? sign-flip?) is not independently verifiable
+2. The sample size (n=34 vs n=35) is not explained (1 participant excluded — why?)
+3. The permutation distribution is not available
+4. The correction status is unclear (0.0018 is reported as "uncorrected" — was it part of a Holm family?)
+5. The behavioral dissimilarity matrix source is not independently verified
 
-### Permutation test (as reported)
-- 1000-permutation null, subject-level
-- Exchangeability: within-subject label permutation
-- P-value: t-test on arcsine-transformed accuracy + Wilcoxon
-- Correction: Holm-Bonferroni family (3 tests)
-- Negative control: spatial scramble PASSED
+**Claim "negative correlation" is NOT confirmed.** It is a reported observation that may or may not hold under independent reanalysis.
+
+### Removed unsupported statements
+
+The following statements from the 2026-12-16 audit are WITHDRAWN:
+- ~~"results are internally consistent"~~ — cannot assess without scripts
+- ~~"methodologically sound as described"~~ — cannot verify methodology without scripts
+- ~~"negative control (spatial scramble) PASSED"~~ — cannot verify without scripts
+
+## New independent reconstruction (EXP-DS005684-IR1)
+
+A new pipeline is being built and executed:
+- Protocol: `experiments/protocols/ds005684-independent-reconstruction-IR1.md`
+- Script: `experiments/replication/ds005684_independent_reconstruction.py`
+- This is NOT a reproduction of the missing original analysis
+- Results will be labeled as IR1 (Independent Reconstruction 1)
+- Per-participant results, not just group averages
+- Documented preprocessing, CV design, chance level, permutations, correction
+
+**Status:** IN PROGRESS (running on all 35 participants)
 
 ## Reproduction status
 
-| Analysis | Reported | Independently Reproduced | Verdict |
-|----------|----------|--------------------------|---------|
-| A1 univariate | PASS (qualitative) | NO (script missing) | UNVERIFIED |
-| A2-R decoding | NULL (p=0.294) | NO (script missing) | UNVERIFIED |
-| A2-NR decoding | NULL (p=0.678) | NO (script missing) | UNVERIFIED |
-| A3-R RSA | NEGATIVE (p=0.0018) | NO (script missing) | UNVERIFIED |
-| A3-NR RSA | NULL (p=0.116) | NO (script missing) | UNVERIFIED |
-
-## Recommendation
-
-The neural analysis scripts MUST be committed to the repository before any result can be described as "reproduced" or "verified." The summary JSON alone is insufficient. Null results are preserved honestly but remain COMPUTED-UNVERIFIED.
+| Analysis | Historical report | Independent reproduction | Verdict |
+|----------|------------------|-------------------------|---------|
+| A1 univariate | 0.280 (qualitative) | IR1 in progress | HISTORICAL/UNVERIFIED |
+| A2-R decoding | 0.104 (p=0.294) | IR1 in progress | HISTORICAL/UNVERIFIED |
+| A2-NR decoding | 0.114 (p=0.678) | IR1 in progress | HISTORICAL/UNVERIFIED |
+| A3-R RSA | -0.073 (p=0.0018) | IR1 in progress | HISTORICAL/UNVERIFIED |
+| A3-NR RSA | 0.032 (p=0.116) | IR1 in progress | HISTORICAL/UNVERIFIED |
 
 ## No consciousness claims
 
-No result here establishes phenomenal consciousness. The hard problem remains UNRESOLVED. BZ-248 remains PROVISIONAL / NOT REPRODUCED.
+No result here, historical or new, establishes phenomenal consciousness, intrinsic qualitative character, or subject unity. The hard problem remains UNRESOLVED. BZ-248 remains PROVISIONAL / NOT REPRODUCED.

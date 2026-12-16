@@ -1,0 +1,78 @@
+[
+  {
+    "actual_size": 273735307,
+    "actual_sha256": "64fa0fadbad70f6cd16f2238534b20572d6a364246e13cae1e2961304fe6ad3c",
+    "size_ok": true,
+    "hash_ok": true,
+    "nifti_readable": true,
+    "shape": [
+      70,
+      70,
+      45,
+      862
+    ],
+    "shape_ok": true,
+    "download_s": 129.6,
+    "mbps": 16.9,
+    "participant": "07",
+    "session": "02",
+    "run": "02"
+  },
+  {
+    "actual_size": 280535126,
+    "actual_sha256": "558b1335385099cc9658879db4bbfd8a55dd550fd67c0e6f57e7292a52d3d55c",
+    "size_ok": true,
+    "hash_ok": true,
+    "nifti_readable": true,
+    "shape": [
+      70,
+      70,
+      45,
+      862
+    ],
+    "shape_ok": true,
+    "download_s": 128.8,
+    "mbps": 17.43,
+    "participant": "14",
+    "session": "03",
+    "run": "03"
+  },
+  {
+    "actual_size": 267748201,
+    "actual_sha256": "073a3432e7e8471e99b3ef697e9c8251e5a965235595dc1d58ce8352f0ed9e8f",
+    "size_ok": true,
+    "hash_ok": true,
+    "nifti_readable": true,
+    "shape": [
+      70,
+      70,
+      45,
+      862
+    ],
+    "shape_ok": true,
+    "download_s": 136.4,
+    "mbps": 15.71,
+    "participant": "21",
+    "session": "04",
+    "run": "04"
+  },
+  {
+    "actual_size": 288490034,
+    "actual_sha256": "43a7861eb7a8d1a88817f1f25d572ce64915372de728cf81694ca264f223ec00",
+    "size_ok": true,
+    "hash_ok": true,
+    "nifti_readable": true,
+    "shape": [
+      70,
+      70,
+      45,
+      862
+    ],
+    "shape_ok": true,
+    "download_s": 132.2,
+    "mbps": 17.45,
+    "participant": "28",
+    "session": "01",
+    "run": "01"
+  }
+]

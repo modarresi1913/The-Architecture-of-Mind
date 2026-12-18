@@ -145,3 +145,24 @@ It does NOT establish:
 - Any hypothesis in The Architecture of Mind
 
 A null result does NOT establish absence of information. It constrains only what this pipeline can extract from this dataset.
+
+---
+
+## ADDENDUM — execution-time deviations (appended 2026-12-18, AFTER run completion)
+
+**This addendum does NOT alter the prespecified sections above.** It documents,
+for transparency, three deviations between the frozen protocol text and the
+implementation as executed (2026-12-18T07:02Z – 14:51Z). None of these
+decisions were made based on interim or final results.
+
+| ID | Component | Protocol text | As executed | When decided | Effect |
+|----|-----------|---------------|-------------|--------------|--------|
+| D1 | Permutations | 200 per participant per condition | 50 | At launch, for compute feasibility (run took 7h49m at 50; 200 est. >24h, infeasible in sandbox) | Permutation p resolution floor = 1/50 = 0.02. Group-level t-tests unaffected. A p of 0 must be reported as p < 0.02. |
+| D2 | Behavioral DSM (RSA) | candidate behavioral reconstruction | circular hue distance proxy (implementation TODO placeholder) | At implementation time | RSA (A3) is exploratory with a proxy behavioral term. Decoding (A2) unaffected. |
+| D3 | Mask | per-run masks for ALL participants | common intersection mask per participant | At implementation time | Cross-run CV folds require a single shared feature space; per-run masks cannot support cross-run decoding. Intersection ≥ 92% of individual masks. For the 4 affine-mismatch participants (sub-02, sub-06, sub-13, sub-19) voxel-index correspondence across runs is assumed but not guaranteed; addressed by a labeled post-hoc sensitivity analysis in ir1.1-report.md, not by altering the primary analysis. |
+
+Full details: `experiments/replication/results/ds005684-independent-reconstruction-ir1_1/ir1.1-report.md` (Section 8).
+
+**Result registered:** NULL RESULT on all three prespecified decoding tests
+(Report p_holm = 0.3127, No_Report p_holm = 0.3127, Report − No_Report
+p_holm = 0.6714; n = 35; 0 exclusions).

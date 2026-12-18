@@ -15,3 +15,9 @@ hrf=canonical_double_gamma_spm
 mask_reuse=False
 conditions=Report_No_Report_separate
 holm_family_size=3
+# POST-AUDIT CORRECTION (2026-12-18, audit of commit 3db2bb5):
+# "mask_reuse=False" above refers to first-run-mask reuse. The EXECUTED
+# strategy was one common intersection mask per participant applied to all
+# 4 runs (protocol addendum D3). Evidence: analysis-log.txt 35x "Common mask:"
+# lines; ds005684_independent_reconstruction_ir1_1.py lines 359/372.
+mask_strategy=common_intersection_per_participant_D3

@@ -41,7 +41,7 @@ Protocol section 7 prescribes Spearman ρ between neural and behavioral DSMs (36
 | Report | 35 | -0.1048 | -6.996 | 4.52e-08 |
 | No_Report | 35 | 0.0076 | 0.462 | 6.47e-01 |
 
-The Report RSA is significantly **negative** (mean ρ = -0.105): neural dissimilarity slightly *decreases* with hue distance under this proxy. This is the opposite of the classical representation-similarity prediction and is most plausibly a low-level pipeline artifact (e.g., temporally adjacent same-run trials of nearby hues producing overlapping HRF responses and correlated beta noise). It must NOT be read as evidence for (or against) structured color representation, phenomenal or otherwise.
+The Report RSA is significantly **negative** (mean ρ = -0.105): neural dissimilarity slightly *decreases* with hue distance under this proxy. This is the opposite of the classical representation-similarity prediction. Candidate explanations include low-level pipeline properties (e.g., overlapping HRF responses of temporally adjacent trials of nearby hues), properties of the hue-distance proxy DSM itself (deviation D2), and genuine low-level stimulus structure; the present evidence does not distinguish between these candidates, and none is established. It must NOT be read as evidence for or against structured color representation, phenomenal or otherwise.
 
 ## 4. Sensitivity analysis — affine-mismatch participants (EXPLORATORY)
 
@@ -170,3 +170,15 @@ Unchanged from prior audit: structural checks and BIDS path-pattern checks PASS;
 - Outputs (this directory): event-audit.json, spatial-validation.json, input-manifest.csv, per-subject-results.csv, group-results.json, supplementary-stats.json/.md, analysis-log.txt, environment-lock.txt, interim-preliminary-18of35.md, SHA256SUMS
 - Group statistics were independently recomputed from per-subject CSV and matched group-results.json (verification check V8).
 - Execution command: `python3 experiments/replication/ds005684_independent_reconstruction_ir1_1.py` (single uninterrupted process, PID 1581, no manual editing of outputs).
+
+## 14. Post-audit corrections (2026-12-18, audit of commit 3db2bb5)
+
+An independent methodological audit of this commit found and corrected the following, with **zero changes to any numeric result**:
+
+1. **Mask metadata corrected.** `group-results.json` previously described the executed strategy as "per-run 40th percentile threshold" / "per-run mask" with `mask_reuse=false`. The executed strategy was: per-run 40th-percentile masks computed, then INTERSECTED; ONE common intersection mask per participant applied to all 4 runs (protocol addendum D3). Metadata fields now state this explicitly; original values preserved in `post_audit_corrections.original_values`.
+2. **Four participants' decoding results declared CONDITIONAL.** For sub-02, sub-06, sub-13, sub-19 the cross-run voxel-index correspondence is geometrically INVALID: measured displacement between run 1 and the mismatched runs averages 5.3–11.8 mm (1.6–3.7 voxels, voxel size 3.2 mm), with 82–100% of brain-region locations displaced by more than one voxel. Their per-participant accuracies are retained in the prespecified n=35 analysis but must be read as conditional; the prespecified sensitivity analysis excluding them is the robustness check (conclusion unchanged: null on all three tests).
+3. **Test-suite claim decomposed.** "21/21 tests pass" is true as stated, but decomposes into ~9 scientifically substantive tests, 2 weak-scientific tests, 2 tautological tests (one hardcoded-list check, one literal `assert True`), and 8 structural/presence checks. See `ir1.1-methodological-audit.md` Section 5.
+4. **STIM_DURATION finding.** All 11,340 Stim events carry duration=0 in the dataset; the implementation modeled stimuli as 3.5-s boxed events. This is an undocumented modeling assumption (uniform across colors and conditions; no documented source in dataset metadata).
+5. **Permutation p=0 floor.** sub-20 Report p=0.00 is reported as p < 0.02 (resolution 1/50).
+
+Full details: `ir1.1-methodological-audit.md` in this directory.

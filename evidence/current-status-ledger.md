@@ -120,3 +120,26 @@ This repository does not claim to have solved it. All three primary phenomenal t
 |---|---|---|
 | ds005684 event-file QA | COMPUTED-UNVERIFIED | 140/140 events TSVs audited in CI; 22,680 rows; 11,340 pairs; 11,200 behavioral trials after first-trial omission; 11,076 valid and 124 invalid Report trials; per-file SHA-256 manifest committed. BZ-248 correlations and neural analysis remain open. |
 | BZ-248 behavioral geometry | PROVISIONAL / NOT EXACTLY REPRODUCED | Candidate 36-pair reconstruction: group Spearman 0.8251, Pearson 0.8472; mean individual Spearman 0.7594; split-half Pearson 0.8942; bootstrap 95% CI [0.7988, 0.8395]. Original estimand/code unresolved; diagonal-inclusive sensitivity materially changes estimates. |
+
+
+---
+
+## Superseding empirical status update (2026-12-19)
+
+This section supersedes earlier dated statements in this ledger that ds005684 BOLD payloads were not acquired and that participant-level neural analysis was not done. Historical entries above are retained to preserve the audit trail.
+
+| Item | Current status | Scope and limitation |
+|---|---|---|
+| ds005684 BOLD payload integrity | **140/140 VERIFIED in recorded acquisition audit** | SHA-256, size, gzip, NIfTI header and shape checks recorded; payloads were on scratch storage, not committed to Git; independent full rerun not documented. |
+| ds005684 T1w payloads | **35 reported present** | Same scratch-storage and independent-rerun limitations. |
+| Canonical BIDS validation | **BLOCKED** | Custom structural checks and path-pattern checks do not substitute for canonical dataset-level validation. |
+| BZ-248 behavioral reconstruction | **PROVISIONAL / NOT EXACTLY REPRODUCED** | Candidate reconstruction exists; original estimand and complete original pipeline remain unresolved. |
+| IR1.0 / IR1.1 neural reconstruction | **COMPUTED — NOT SCIENTIFICALLY VALIDATED** | Limited native-space independent reconstruction; not a reproduction of the missing original neural analysis; no independent implementation/rerun. |
+| IR1.1 Report decoding | **NULL UNDER THIS PIPELINE** | Mean accuracy 0.1024; Holm-adjusted p=0.3127. |
+| IR1.1 No-Report decoding | **NULL UNDER THIS PIPELINE** | Mean accuracy 0.0976; Holm-adjusted p=0.3127. |
+| IR1.1 Report−No-Report difference | **NOT DISTINGUISHABLE FROM ZERO** | Mean difference 0.0048; Holm-adjusted p=0.6714. |
+| IR1.1 RSA | **EXPLORATORY ONLY** | Report rho=-0.105 uses a circular-hue proxy, not the reconstructed behavioral DSM; no representational or phenomenal claim is licensed. |
+
+The IR1.1 results do **not** establish that the brain lacks color information, that experience is absent, or that any phenomenal target is solved. Four participants have unresolved affine/voxel-index correspondence limitations; the common-mask method, 50-vs-200 permutation deviation, 3.5-second duration assumption, and absent motion regressors remain documented. See `experiments/replication/results/ds005684-independent-reconstruction-ir1_1/ir1.1-methodological-audit.md`.
+
+**E1, E2, E3 and the hard problem remain OPEN / UNRESOLVED.**

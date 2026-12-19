@@ -1,3 +1,6 @@
+> **ARCHIVED INITIAL-SETUP REPORT — NOT CURRENT STATE (2026-12-19).**  
+> This document records the repository's initial local setup and contains obsolete statements that GitHub did not exist, the repository had not been pushed, and CI had never run. Those statements are historical only. The live public repository is [modarresi1913/The-Architecture-of-Mind](https://github.com/modarresi1913/The-Architecture-of-Mind); the default branch is `main`. For current status, see [README.md](README.md), [the current status ledger](evidence/current-status-ledger.md), and [the 2026-12-19 main audit](experiments/replication/results/main-repository-audit-2026-12-19.md).
+
 # Final Report — The Architecture of Mind GitHub Repository
 
 ## Repository identity

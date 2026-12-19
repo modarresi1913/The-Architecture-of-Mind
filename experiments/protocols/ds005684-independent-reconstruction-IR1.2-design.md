@@ -1,0 +1,235 @@
+# IR1.2 — Independent Neural Reconstruction: Design and Preflight Protocol
+
+**Protocol ID:** `EXP-DS005684-IR1.2`  
+**Status:** DESIGN DRAFT — NOT PREREGISTERED; NO OUTCOME ANALYSIS AUTHORIZED  
+**Created:** 2026-12-19  
+**Dataset target:** OpenNeuro ds005684, snapshot v1.0.1, pinned source commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`  
+**Supersedes:** Nothing. IR1.0 and IR1.1 remain immutable historical analyses.  
+**Book changes:** None.
+
+> **Critical status:** This document is a design proposal. It is not a frozen preregistration, not evidence that preflight passed, and not authorization to run the primary analysis. No neural outcomes may be inspected to choose among the unresolved alternatives below.
+
+## 1. Purpose and inferential boundary
+
+IR1.2 is intended to test whether multivariate BOLD patterns in ds005684 carry information about the presented color category under a prespecified, cross-run decoding pipeline, separately for Report and No_Report trials.
+
+It is an independent reconstruction, not a reproduction of the paper's original neural pipeline. It cannot by itself establish phenomenal consciousness, the presence or absence of experience, qualitative character, subject unity, or any E1/E2/E3 claim in *The Architecture of Mind*.
+
+A null result means only that this specified pipeline did not detect the prespecified signal at its stated sensitivity. It does not show that the brain contains no color information.
+
+## 2. Primary estimands (proposed)
+
+For each participant and condition:
+
+- **A2-R:** balanced accuracy for decoding the 9 presented color categories from trial-level neural patterns on held-out runs, training on runs 1–2 and testing on runs 3–4, then reversing the split.
+- **A2-NR:** same estimand for No_Report trials.
+- **A2-Δ:** within-participant difference A2-R minus A2-NR.
+
+Group estimands are the mean participant-level balanced accuracies and mean paired difference. The participant, not the trial or voxel, is the unit of group inference.
+
+**Primary cohort proposal:** n=31 participants whose run-to-run functional image geometry passes the prespecified affine correspondence checks. Four participants (sub-02, sub-06, sub-13, sub-19) are excluded from the primary voxelwise analysis unless a separately validated spatial resampling procedure is demonstrated before outcome analysis. They may enter a clearly labelled secondary, resampled cohort only if every spatial gate passes. No participant may be excluded based on decoding accuracy.
+
+**Chance reference:** 1/9 only if the final test set is class-balanced and the metric is ordinary accuracy. Otherwise use balanced accuracy and derive its null distribution from the prespecified permutation procedure; do not casually label 1/9 as an exact chance threshold.
+
+## 3. Analysis target must be selected before freeze
+
+The existing IR1.1 approach produces one beta pattern per color per run and condition. Its event-count structure is sparse (approximately 4–5 trials per color per run per condition), and its implementation has unresolved event-duration and mask issues.
+
+**Proposed IR1.2 primary approach:** trial-level GLM with a prespecified least-squares-separate (LSS) model, producing one beta map per eligible Stim event. Cross-validation must hold out entire runs. The LSS design must include the target event regressor, other events as nuisance regressors, condition-specific event handling, and run-appropriate nuisance terms.
+
+Before freeze, a simulation and design-matrix audit must establish:
+- estimability/rank and condition number for every participant/run;
+- whether the trial-level model is computationally and statistically viable;
+- how overlapping events and condition transitions are handled;
+- exact mapping of trial events to BOLD volumes;
+- the number of usable trials per participant, run, condition, and color.
+
+If LSS is not viable, do not silently revert to the IR1.1 color-aggregated GLM. Submit a revised design with a justification and new review before examining outcomes.
+
+## 4. Event timing and duration — hard blocker
+
+IR1.1 hard-coded `STIM_DURATION=3.5` seconds without sufficient provenance. The source audit reports a 300-ms stimulus display duration in the task scripts, while the published fMRI analysis may use an impulse/event regressor. These are not interchangeable facts: display duration, event-file duration, and GLM model duration must be distinguished.
+
+Before freeze, create a source-backed timing table containing:
+1. exact task-source file, snapshot, hash, and line/field proving display duration;
+2. event TSV columns and exact semantics for onset/duration;
+3. published paper/supplement specification for the fMRI event regressor;
+4. upstream MATLAB GLM event construction and contrast definitions, if available;
+5. exact rule translating task time to BOLD acquisition time.
+
+**Primary model rule:** use the duration specified by the original analysis for a faithful reconstruction only if it is recoverable and unambiguous. If the original analysis uses an impulse regressor, use duration 0 for the primary reconstruction and treat 0.3 seconds as a sensitivity model only if the event semantics justify it. If source evidence remains contradictory, IR1.2 is BLOCKED; do not choose 0, 0.3, or 3.5 seconds by looking at which produces a stronger result.
+
+The initial 30 volumes are to be handled exactly once. Confirm whether event onsets are expressed relative to the original run clock and preserve the correct 30-second offset. Do not subtract 30 volumes twice.
+
+## 5. Spatial geometry and masking
+
+### 5.1 Primary cohort
+For the 31 participants with matching run geometry:
+- verify dimensions, voxel sizes, qform/sform codes and matrices, affine matrices, orientation, and coverage across all four runs;
+- reject silent array-index comparisons when voxel-to-world mappings differ;
+- retain per-run geometry and mask provenance in machine-readable outputs.
+
+### 5.2 Four geometry-affected participants
+For sub-02, sub-06, sub-13, sub-19:
+- primary analysis excludes them under the prespecified geometry rule;
+- secondary inclusion is permitted only after registration/resampling to a common reference grid;
+- record transform estimation, interpolation, reference image, coverage, mask overlap, QC thresholds, and failure criteria;
+- validate the full transform/resampling procedure using synthetic images with known translations and rotations;
+- report the four-participant sensitivity cohort separately, never pooled silently with the primary cohort.
+
+### 5.3 Mask leakage
+The mask must be independent of held-out test data. Preferred options, in order:
+1. independent anatomical mask defined without functional outcomes; or
+2. training-fold-only functional mask estimated using training runs only and then applied unchanged to held-out runs after verified spatial correspondence.
+
+A mask formed from all four runs is prohibited for the primary cross-validation analysis. Add adversarial tests in which test-run-only voxels carry artificial signal; the pipeline must not select them through mask construction.
+
+## 6. Preprocessing specification
+
+Before freeze, specify and lock:
+- motion correction and six motion parameters (or an explicit, justified alternative);
+- slice-timing correction status and source;
+- susceptibility distortion correction status and availability;
+- coregistration/normalization decision;
+- smoothing kernel (or explicit no-smoothing rationale);
+- high-pass filtering and nuisance regressors;
+- censoring/scrubbing criteria;
+- scaling/standardization fitted on training data only;
+- software versions, exact commands, container/environment digest, and deterministic seeds.
+
+The original pipeline's six nuisance regressors and preprocessing steps must be checked against the verified source files and paper. If required source assets (for example, external contrast workbook) are unavailable, record the missing dependency and do not claim a reproduction of the original pipeline.
+
+## 7. Decoding and validation
+
+- Trial-level patterns are labelled from the verified task event mapping, not inferred from filenames.
+- Train and test splits are by complete runs; no trial from a held-out run may influence feature selection, scaling, hyperparameter tuning, or model selection.
+- Hyperparameters are fixed in advance or tuned only within training data using nested run-aware validation.
+- Primary metric: balanced accuracy, with confusion matrix and per-class recall reported.
+- Include a simple baseline and a leakage-sensitive negative control.
+- Run end-to-end synthetic tests with known signal, pure null, class imbalance, run drift, spatial misalignment, and temporal overlap.
+- Test the full analysis pipeline, not merely output shape or file presence.
+
+## 8. Permutation inference
+
+IR1.1's test-label shuffle does not adequately establish exchangeability for the full trial/run design. IR1.2 must not reuse it without a new justification.
+
+Before freeze, specify a null-generating permutation that:
+- preserves participant, condition, run, and the relevant class counts;
+- respects the trial structure and any temporal/block dependencies;
+- reruns all data-dependent pipeline steps that would otherwise leak label information;
+- uses the same cross-validation and scoring pipeline as the observed statistic.
+
+**Proposed minimum:** 2,000 valid permutations per participant/condition, using a fixed seed schedule and the plus-one estimator (p=(1+#{T_b\geq T_{obs}})/(B+1)). This is a proposal, not yet validated. The exact exchangeability unit must be justified from the task randomization and design. If valid permutations cannot be defined, use a defensible alternative inferential method and revise this protocol before outcome analysis.
+
+Group inference:
+- primary tests: A2-R vs null, A2-NR vs null, and A2-Δ;
+- Holm-Bonferroni across exactly this three-test family;
+- report unadjusted and adjusted p-values, effect sizes, confidence intervals, participant-level distributions, and all exclusions;
+- use paired participant-level inference for A2-Δ;
+- prespecify missing-data and failed-run handling;
+- assess type-I error and power in simulations before running the real data.
+
+Do not infer a difference between conditions merely because one p-value is significant and the other is not.
+
+## 9. RSA and exploratory analyses
+
+RSA is **exploratory only** in IR1.2 unless the behavioral dissimilarity matrix is independently reconstructed and frozen before neural outcomes are accessed.
+
+The current circular-hue proxy is not a substitute for participant-derived behavioral dissimilarity. If the original behavioral DSM remains unresolved, report no confirmatory RSA. Do not describe a proxy correlation as evidence that the brain represents phenomenal similarity.
+
+Any other analyses (univariate contrasts, alternative classifiers, alternative masks, alternative durations, alternative smoothing) must be labelled exploratory or sensitivity analyses and separated from primary outcomes.
+
+## 10. Exclusions, missingness, and QC
+
+- Participant-level exclusions must be based on prespecified acquisition/QC criteria, not outcome values.
+- The four geometry-affected participants are excluded from primary voxel-index analysis unless spatial validation passes.
+- The paper's motion-based exclusions must be reconciled with the 35-person dataset and the target estimand; do not assume all 35 are valid for confirmatory inference.
+- Report all 35 participants in the flow diagram: included, excluded, reason, and analysis-specific availability.
+- Preserve failed runs and QC failures in the output manifest.
+- Never replace missing or failed data silently.
+
+## 11. Preflight gates — all required before primary execution
+
+| Gate | Required evidence | Failure action |
+|---|---|---|
+| G1 Dataset identity | Pinned v1.0.1 snapshot, immutable manifest, all input hashes reverified in clean environment | BLOCK |
+| G2 Source/timing | Task and GLM source files hash-verified; event timing semantics resolved; duration and 30-volume offset justified | BLOCK |
+| G3 Geometry | Full affine/qform/sform audit; primary cohort defined; resampling validated synthetically for secondary cohort | BLOCK affected cohort |
+| G4 Leakage | Train-only or independent mask; no test-run influence on feature selection/scaling/tuning | BLOCK |
+| G5 GLM design | Trial-level design rank/conditioning, event overlap and timing validated; no silent hard-coded assumptions | BLOCK |
+| G6 Confounds/preprocessing | Motion/nuisance/slice timing/normalization choices specified and justified; unavailable inputs documented | BLOCK or explicitly downgrade estimand |
+| G7 Statistics | Exchangeability justified; permutation calibration and type-I simulations pass; Holm family locked | BLOCK |
+| G8 Software/tests | Reproducible environment; meaningful end-to-end tests pass; no tautological tests; independent code review | BLOCK |
+| G9 Preregistration freeze | Protocol, code, config, seeds, environment, manifest, and checksums committed before outcomes | BLOCK |
+| G10 Independent rerun plan | Clean-checkout reproduction procedure and independent reviewer identified | Required before REPLICATED status |
+
+**No primary neural run until G1–G9 pass.** G10 is required before any claim of independent replication.
+
+## 12. Required test suite
+
+At minimum:
+1. synthetic event timing with known onsets/durations and 30-volume discard;
+2. HRF convolution and boundary handling;
+3. LSS design rank, conditioning and beta recovery;
+4. affine mismatch detection, synthetic rigid transform and resampling;
+5. mask independence from held-out runs;
+6. train-only standardization and feature selection;
+7. run-wise class balance and label mapping;
+8. permutation exchangeability and plus-one p-value calculation;
+9. null type-I error calibration and known-signal power;
+10. multiple-comparison correction against hand-calculated examples;
+11. missing/corrupt input behavior and manifest verification;
+12. full end-to-end synthetic pipeline with deliberately injected leakage.
+
+Tests must fail when the corresponding scientific property is deliberately violated. A test that only checks that a file exists, that output is nonempty, or that a literal assertion passes is not a scientific validity test.
+
+## 13. Immutable outputs required
+
+Before and after execution, preserve:
+- pinned dataset version and complete input manifest with SHA-256;
+- source-file hashes and line-specific timing evidence;
+- protocol and preregistration timestamp;
+- environment lock/container digest and exact command;
+- preflight report and all test outputs;
+- per-participant/run QC and exclusion ledger;
+- design matrices or compact reproducible design diagnostics;
+- per-trial beta manifest and cross-validation assignments;
+- observed statistics, all permutation distributions/seeds, and group inference;
+- complete logs, warnings, failures, and sensitivity analyses;
+- SHA256SUMS for all outputs.
+
+Raw dataset payloads must not be committed to Git. Store only manifests and permitted derived outputs.
+
+## 14. Stop rules
+
+Stop and do not inspect outcome results if:
+- source timing is unresolved;
+- geometry is not valid for the declared cohort;
+- any held-out run influences masking or feature selection;
+- design matrix is rank-deficient or numerically unstable under the prespecified criteria;
+- permutation calibration fails;
+- data manifest does not match the pinned dataset;
+- any primary analysis choice is changed after outcome access.
+
+Any post-freeze change requires a dated amendment, reason, and a new analysis version. If outcomes have already been inspected, the changed analysis is exploratory, not confirmatory.
+
+## 15. What IR1.2 may conclude
+
+A positive result may support only the narrow statement that the specified pipeline detects cross-run information about presented color category in BOLD patterns for the declared cohort and conditions.
+
+A null result may support only the narrow statement that the specified pipeline did not detect such information at its measured sensitivity.
+
+Neither result establishes phenomenal consciousness, the presence/absence of experience, qualitative character, subject unity, or a solution to the hard problem.
+
+## 16. Required review before freeze
+
+Independent reviewers must answer:
+1. Is the trial-level estimand identifiable from the available event and BOLD data?
+2. Is the primary cohort/exclusion rule defensible and outcome-independent?
+3. Is the event-duration choice supported by source evidence?
+4. Is the permutation null exchangeable under the actual task randomization?
+5. Are all data-dependent operations isolated from held-out runs?
+6. Do synthetic tests detect deliberately introduced leakage and spatial/timing errors?
+7. Are claims restricted to the estimand and sensitivity of the pipeline?
+
+Only after written review and all G1–G9 evidence exists may this draft be promoted to a frozen preregistration. Until then, status remains **DESIGN DRAFT — DO NOT RUN**.

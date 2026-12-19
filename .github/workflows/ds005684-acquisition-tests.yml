@@ -1,0 +1,26 @@
+name: ds005684 acquisition safety tests
+
+on:
+  pull_request:
+    paths:
+      - "experiments/replication/ds005684_nifti_acquisition.py"
+      - "experiments/replication/tests/test_ds005684_nifti_acquisition.py"
+      - ".github/workflows/ds005684-acquisition-tests.yml"
+  push:
+    branches: [main, research/ds005684-full-neural-validation]
+
+permissions:
+  contents: read
+
+jobs:
+  acquisition-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile acquisition script
+        run: python -m py_compile experiments/replication/ds005684_nifti_acquisition.py
+      - name: Run safety-critical unit tests
+        run: python -m unittest discover -s experiments/replication/tests -p "test_ds005684_nifti_acquisition.py" -v

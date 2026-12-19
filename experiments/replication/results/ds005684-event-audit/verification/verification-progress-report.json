@@ -1,0 +1,19 @@
+{
+  "dataset": "ds005684",
+  "snapshot": "1.0.1",
+  "report_timestamp": "2026-12-16T12:47:19.080565+00:00",
+  "total_files": 140,
+  "verified": 52,
+  "failed": 0,
+  "not_processed": 88,
+  "all_verified_pass": true,
+  "expected_shape": [
+    70,
+    70,
+    45,
+    862
+  ],
+  "method": "download-verify-delete: each file downloaded to /tmp, verified (size, SHA-256, gzip, NIfTI-1 header, shape), then payload deleted; only verification record retained",
+  "resumable": true,
+  "script": "scripts/ds005684_resumable_verify.py"
+}

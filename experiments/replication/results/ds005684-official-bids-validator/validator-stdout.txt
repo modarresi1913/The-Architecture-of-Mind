@@ -1,0 +1,2 @@
+bidsschematools issues: 7
+BIDSValidator valid: 639/644

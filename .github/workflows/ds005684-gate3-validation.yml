@@ -1,0 +1,56 @@
+name: ds005684 Gate 3 BIDS validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      bids_root:
+        description: Absolute path to the fully staged ds005684 v1.0.1 BIDS root on the self-hosted runner
+        required: true
+        type: string
+      validator_version:
+        description: Exact pinned official BIDS Validator version installed on the runner
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  gate3:
+    # Requires an explicitly provisioned self-hosted runner with >=50 GiB free disk.
+    runs-on: [self-hosted, linux, x64, ds005684-50gb]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/ds005684-full-neural-validation
+      - name: Check capacity and staged snapshot
+        env:
+          BIDS_ROOT: ${{ inputs.bids_root }}
+        run: |
+          set -euo pipefail
+          test -d "$BIDS_ROOT"
+          df -h "$BIDS_ROOT"
+          FREE=$(df -Pk "$BIDS_ROOT" | awk 'NR==2 {print $4}')
+          test "$FREE" -ge 52428800 || { echo "Need at least 50 GiB free"; exit 2; }
+          test -f "$BIDS_ROOT/dataset_description.json"
+          python --version
+          bids-validator --version
+      - name: Install pinned Python dependencies
+        run: python -m pip install 'nibabel==5.3.2' 'pandas==2.2.3'
+      - name: Execute Gate 3
+        env:
+          BIDS_ROOT: ${{ inputs.bids_root }}
+          VALIDATOR_VERSION: ${{ inputs.validator_version }}
+        run: |
+          python experiments/replication/ds005684_gate3_bids_validation.py \
+            --bids-root "$BIDS_ROOT" \
+            --out-dir "$GITHUB_WORKSPACE/experiments/replication/results/ds005684-bids-validation" \
+            --expected-count 140 \
+            --validator-version "$VALIDATOR_VERSION"
+      - name: Upload Gate 3 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-gate3-evidence
+          path: experiments/replication/results/ds005684-bids-validation/
+          if-no-files-found: warn

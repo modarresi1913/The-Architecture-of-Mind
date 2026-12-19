@@ -1,0 +1,39 @@
+{
+  "dataset": "ds005684",
+  "snapshot": "1.0.1",
+  "mirror_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+  "analysis_timestamp": "2026-12-16T05:23:46.245653+00:00",
+  "total_bold_files": 140,
+  "size_consistent_graphql_vs_key": 140,
+  "head_reachable": 140,
+  "head_size_matches": 140,
+  "total_size_bytes": 38868301044,
+  "total_size_gib": 36.2,
+  "avg_file_size_mb": 264,
+  "sample_file": "sub-01/ses-01/func/sub-01_ses-01_task-color_run-01_bold.nii.gz",
+  "sample_download": {
+    "downloaded": true,
+    "actual_size": 271385760,
+    "actual_sha256": "1808d342f55771b95643c67fe1db5bce52380fd8bc6b00991f1b3a95c4066abb",
+    "size_ok": true,
+    "hash_ok": true,
+    "download_time_s": 128.9,
+    "download_mbps": 16.85,
+    "nifti_readable": true,
+    "sizeof_hdr": 348,
+    "ndim": 4,
+    "shape": [
+      70,
+      70,
+      45,
+      862
+    ],
+    "tr_ms": 1.0,
+    "shape_ok": true
+  },
+  "feasibility_verdict": "FEASIBLE \u2014 all 140 reachable, 1/140 fully verified",
+  "disk_required_gib": 41.2,
+  "disk_available_gib": 5.3,
+  "disk_deficit_gib": 35.9,
+  "est_full_download_minutes": 308
+}

@@ -1,0 +1,95 @@
+{
+  "record_type": "ds005684 Phase B acquisition environment record",
+  "record_timestamp": "2026-12-15T09:40:00Z",
+  "recording_session": "Phase II master execution prompt, Phase B1 prerequisite check",
+  "dataset": {
+    "openneuro_id": "ds005684",
+    "target_snapshot": "1.0.1",
+    "doi": "https://doi.org/10.18112/openneuro.ds005684.v1.0.1",
+    "git_mirror": "https://github.com/OpenNeuroDatasets/ds005684",
+    "inspected_mirror_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+    "bids_version_declared": "1.9.0",
+    "license": "CC0",
+    "participants": 35,
+    "sessions_per_participant": 4,
+    "runs_per_participant": 4,
+    "bold_files_expected": 140,
+    "bold_files_acquired": 0,
+    "event_tsv_files_audited": 140,
+    "full_dataset_size_reported_by_mirror": "approximately 36.5 GB (635 files)",
+    "bold_only_subset_estimate": "approximately 36.2 GiB (140 files, each ~271 MB)"
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "kernel": "Linux (sandbox container)",
+    "python": "3.12.16",
+    "git": "2.47.3",
+    "git_annex": "NOT INSTALLED",
+    "datalad": "NOT INSTALLED",
+    "openneuro_cli": "NOT INSTALLED",
+    "gh_cli": "NOT INSTALLED",
+    "node": "v24.23.0",
+    "curl": "available (/usr/bin/curl)",
+    "wget": "available (/usr/bin/wget)"
+  },
+  "disk": {
+    "filesystem": "c-6b210a42-1463cd94-79355151f462-rootfs",
+    "total": "9.9 GiB",
+    "used": "3.1 GiB",
+    "available": "6.3 GiB",
+    "use_percent": 33,
+    "required_for_full_acquisition": ">= 40 GiB (recommended 50 GiB)",
+    "required_for_bold_only": "approximately 36.2 GiB",
+    "verdict": "BLOCKED: available 6.3 GiB is far below the 40 GiB minimum required for full BOLD acquisition. Per Phase B1 rules, full acquisition must NOT be attempted."
+  },
+  "network": {
+    "s3_openneuro_reachable": true,
+    "s3_endpoint_tested": "https://s3.amazonaws.com/openneuro.org/",
+    "s3_http_status": 200,
+    "openneuro_graphql_reachable": true,
+    "graphql_endpoint": "https://openneuro.org/crn/graphql"
+  },
+  "tooling_gaps": [
+    "git-annex is not installed — required for Route A (DataLad) and for reading annex keys from the git-annex branch to construct direct S3 URLs",
+    "datalad is not installed — required for Route A acquisition",
+    "gh CLI is not installed — required for PR creation and GitHub authentication",
+    "No unexposed GitHub credentials are available — both prior PATs were exposed in chat and are forbidden per Rule 10"
+  ],
+  "blockers": [
+    {
+      "id": "BLK-DISK-01",
+      "phase": "B",
+      "severity": "BLOCKING",
+      "description": "Available disk space (6.3 GiB) is far below the 40 GiB minimum required for full BOLD acquisition (140 files, ~36.2 GiB total).",
+      "mitigation": "Provision an environment with >= 50 GiB available disk, then re-run the acquisition script."
+    },
+    {
+      "id": "BLK-TOOLING-01",
+      "phase": "B",
+      "severity": "BLOCKING",
+      "description": "git-annex and datalad are not installed. Route A (DataLad) cannot execute. Direct S3 Route B requires either git-annex (to read annex keys from the git-annex branch) or the OpenNeuro GraphQL API (which returns file URLs but may include signed URLs that must not be committed).",
+      "mitigation": "Install git-annex and datalad, or use the OpenNeuro CLI with authenticated access."
+    }
+  ],
+  "what_was_completed_despite_blockers": [
+    "PR #12 review (Phase A1): all checks pass — head SHA 523267a, 12 files, no book files modified, BZ-248 remains PROVISIONAL/NOT REPRODUCED, sentinel stats match, 36/45 pair documentation correct",
+    "Expected 140-file BOLD manifest derived from the verified event TSV manifest (35 participants x 4 runs = 140 entries)",
+    "S3 reachability confirmed (HTTP 200)",
+    "OpenNeuro GraphQL API reachability confirmed",
+    "Eight-gate protocol read and understood",
+    "Existing acquisition protocol document reviewed (experiments/protocols/ds005684-nifti-acquisition.md)"
+  ],
+  "repository_update": {
+    "recorded_at": "2026-12-15",
+    "github_access": "Repository updates in this follow-up were performed through the authorized GitHub integration.",
+    "gh_cli_in_acquisition_environment": "NOT INSTALLED (unchanged)",
+    "personal_access_token_used": false,
+    "pr12": "MERGED into main at b94688f0b255c9a8148b5d7d92755e162d46a863",
+    "pr15": "OPEN_DRAFT; retargeted to main; mergeability requires conflict/status review",
+    "scientific_status": "UNCHANGED: 0/140 BOLD payloads acquired; no neural analysis performed."
+  },
+  "notes": [
+    "BLK-AUTH-01 removed from the current acquisition blockers: GitHub repository writes are available through the authorized integration, without using a PAT.",
+    "This does not install gh CLI in the acquisition sandbox and does not resolve disk-space or git-annex/DataLad blockers."
+  ]
+}

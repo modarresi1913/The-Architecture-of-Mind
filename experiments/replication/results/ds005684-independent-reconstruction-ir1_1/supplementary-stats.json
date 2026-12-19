@@ -1,0 +1,146 @@
+{
+  "analysis": "IR1.1 supplementary group statistics (post-run, post-verification)",
+  "primary": {
+    "A2_Report": {
+      "mean": 0.10238095238095238,
+      "sd": 0.03420127410081834,
+      "n": 35,
+      "t_stat": -1.5101284067515741,
+      "p_raw": 0.140249237905763,
+      "p_wilcoxon": 0.46594520097923486,
+      "cohens_d": -0.2552582896304977,
+      "cohens_d_se": 0.17176216090966714,
+      "ci95_low": 0.09063240367111021,
+      "ci95_high": 0.11412950109079455,
+      "p_holm": 0.31269571345976155
+    },
+    "A2_No_Report": {
+      "mean": 0.09761904761904762,
+      "sd": 0.04781511146409783,
+      "n": 35,
+      "t_stat": -1.6693493252154494,
+      "p_raw": 0.10423190448658719,
+      "p_wilcoxon": 0.13605558132630152,
+      "cohens_d": -0.28217153696680297,
+      "cohens_d_se": 0.17236260682784038,
+      "ci95_low": 0.08119398215375126,
+      "ci95_high": 0.11404411308434398,
+      "p_holm": 0.31269571345976155
+    },
+    "A2_Report_minus_No_Report": {
+      "mean": 0.004761904761904764,
+      "sd": 0.06583278669890892,
+      "n": 35,
+      "t_stat": 0.4279297581582928,
+      "p_raw": 0.6714007833913833,
+      "p_wilcoxon": 0.40292444581380127,
+      "cohens_d": 0.07233333116648524,
+      "cohens_d_se": 0.16925180356910488,
+      "ci95_low": -0.017852448696297984,
+      "ci95_high": 0.02737625822010751,
+      "p_holm": 0.6714007833913833
+    }
+  },
+  "permutation_p_resolution": {
+    "n_perm": 50,
+    "min_nonzero_p": 0.02,
+    "note": "Permutation p-values are multiples of 1/50=0.02. p=0 must be reported as p<0.02. This limits confirmatory resolution; documented limitation of deviation D1."
+  },
+  "rsa_group_exploratory": {
+    "Report": {
+      "n": 35,
+      "mean_rho": -0.10476663877966437,
+      "mean_raw_rho": -0.10407108695980465,
+      "t_stat_fisher_z": -6.996144674042257,
+      "p_raw_fisher_z": 4.519934192924312e-08,
+      "sd_fisher_z": 0.08891904827014947,
+      "note": "EXPLORATORY; behavioral DSM = circular hue distance proxy (deviation D2)"
+    },
+    "No_Report": {
+      "n": 35,
+      "mean_rho": 0.007616035755689706,
+      "mean_raw_rho": 0.0075166247968342145,
+      "t_stat_fisher_z": 0.4616932479497982,
+      "p_raw_fisher_z": 0.6472418200832938,
+      "sd_fisher_z": 0.0975928206781087,
+      "note": "EXPLORATORY; behavioral DSM = circular hue distance proxy (deviation D2)"
+    }
+  },
+  "sensitivity_excluding_affine_mismatch": {
+    "excluded": [
+      "sub-02",
+      "sub-06",
+      "sub-13",
+      "sub-19"
+    ],
+    "n_included": 31,
+    "A2_Report": {
+      "mean": 0.1039426523297491,
+      "sd": 0.030401752588745227,
+      "n": 31,
+      "t_stat": -1.3128285687733308,
+      "p_raw": 0.19919533088014743,
+      "p_wilcoxon": 0.6289376292519866,
+      "cohens_d": -0.2357909716039127,
+      "cohens_d_se": 0.18208458608170833,
+      "ci95_low": 0.09279119945042495,
+      "ci95_high": 0.11509410520907325
+    },
+    "A2_No_Report": {
+      "mean": 0.0931899641577061,
+      "sd": 0.04510412455976946,
+      "n": 31,
+      "t_stat": -2.212230573635996,
+      "p_raw": 0.034707111445387094,
+      "p_wilcoxon": 0.06312124660028134,
+      "cohens_d": -0.3973283403307586,
+      "cohens_d_se": 0.18655924467760193,
+      "ci95_low": 0.07664563770076234,
+      "ci95_high": 0.10973429061464986
+    },
+    "A2_Report_minus_No_Report": {
+      "mean": 0.010752688172043012,
+      "sd": 0.05856541985699993,
+      "n": 31,
+      "t_stat": 1.0222488655439785,
+      "p_raw": 0.31483619525213213,
+      "p_wilcoxon": 0.2606578938823375,
+      "cohens_d": 0.18360131624255427,
+      "cohens_d_se": 0.18111257608166104,
+      "ci95_low": -0.010729281263329081,
+      "ci95_high": 0.032234657607415104
+    },
+    "label": "EXPLORATORY SENSITIVITY \u2014 descriptive only, raw p-values, NOT confirmatory, NOT Holm-corrected"
+  },
+  "ir1_0_vs_ir1_1": {
+    "ir1_0": {
+      "n_subjects": 35,
+      "conditions": "all Stim conditions POOLED",
+      "n_permutations": 50,
+      "mean_accuracy": 0.10476190476190476,
+      "sd_accuracy": 0.034409186496699745,
+      "t_stat": -1.0916390401984666,
+      "p_ttest": 0.2826672922778941,
+      "p_wilcoxon": 0.8869368055689592,
+      "conclusion": "NULL"
+    },
+    "ir1_1": {
+      "n_subjects": 35,
+      "conditions": "Report / No_Report SEPARATE",
+      "n_permutations": 50,
+      "A2_Report_mean": 0.10238095238095238,
+      "A2_Report_p_holm": 0.31269571345976155,
+      "A2_No_Report_mean": 0.09761904761904762,
+      "A2_No_Report_p_holm": 0.31269571345976155,
+      "A2_Report_minus_No_Report_mean": 0.004761904761904764,
+      "A2_Report_minus_No_Report_p_holm": 0.6714007833913833,
+      "note": "NOT a reproduction of the missing original analysis; IR1.0/IR1.1 are both independent reconstructions with different pipelines."
+    }
+  },
+  "missing_data_register": [],
+  "deviations": {
+    "D1": "N_PERM=50 (protocol text said 200; reduction decided at launch for compute feasibility, NOT based on interim results)",
+    "D2": "behavioral DSM = circular hue distance proxy, not the candidate behavioral reconstruction (implementation TODO placeholder)",
+    "D3": "common intersection mask used for all participants (protocol text said per-run masks); intersection is required so CV folds share one feature space; per-run masks cannot support cross-run decoding"
+  }
+}

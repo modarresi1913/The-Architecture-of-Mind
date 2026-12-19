@@ -1,0 +1,120 @@
+{
+ "dataset": "ds005684",
+ "snapshot": "1.0.1",
+ "bids_version_declared": "1.9.0",
+ "validator": "python-structural-bids-validation (this repository; pinned stdlib + nibabel 5.5.0)",
+ "canonical_validator_limitation": "bids-validator (npm) could not be installed in the sandbox (registry transfers time out). Re-run on an unrestricted machine with: npx bids-validator@1.15.0 <dataset-root> ; treat this report as the structural subset of BIDS checks applicable to this dataset.",
+ "generated": "2026-12-15T07:13:29",
+ "n_checks": 21,
+ "n_errors": 0,
+ "n_warnings": 0,
+ "checks": [
+  {
+   "check": "inventory-completeness",
+   "status": "PASS",
+   "detail": "642 files on disk vs 642 in pinned inventory"
+  },
+  {
+   "check": "root-file:dataset_description.json",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "root-file:README",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "root-file:CHANGES",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "root-file:participants.tsv",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "dataset_description-fields",
+   "status": "PASS",
+   "detail": "BIDSVersion=1.9.0, Name='An fMRI dataset during sequential color qualia similarity judgments', License='CC0'"
+  },
+  {
+   "check": "participants-vs-dirs",
+   "status": "PASS",
+   "detail": "35 participants vs 35 subject dirs; equal=True"
+  },
+  {
+   "check": "participants-count-35",
+   "status": "PASS",
+   "detail": "n=35"
+  },
+  {
+   "check": "participants-tsv-columns",
+   "status": "PASS",
+   "detail": "columns: ['participant_id', 'sex', 'age', 'Edinburgh Handedness Inventory', 'Ishihara test', 'ND-100 hue test', 'STAI(State)', 'STAI(Trait)', 'BDI-2']"
+  },
+  {
+   "check": "bids-layout-per-subject",
+   "status": "PASS",
+   "detail": "0 issues (35 x [ses-01..04 func/anat], run-N in ses-N)"
+  },
+  {
+   "check": "bold-count-140",
+   "status": "PASS",
+   "detail": "n=140"
+  },
+  {
+   "check": "t1w-count-35",
+   "status": "PASS",
+   "detail": "n=35"
+  },
+  {
+   "check": "events-bold-1to1",
+   "status": "PASS",
+   "detail": "140 events vs 140 bold"
+  },
+  {
+   "check": "bold-json-valid-and-metadata",
+   "status": "PASS",
+   "detail": "140 sidecars valid JSON; TaskName present; RepetitionTime={1.0}"
+  },
+  {
+   "check": "repetition-time-uniform-1s",
+   "status": "PASS",
+   "detail": "values={1.0}"
+  },
+  {
+   "check": "sidecar-dedup-note",
+   "status": "PASS",
+   "detail": "140 unique bold.json contents across 140 runs (identical sidecars are expected and BIDS-permitted)"
+  },
+  {
+   "check": "bold-dims-uniform-70x70x45x862-TR1s",
+   "status": "PASS",
+   "detail": "all 140 BOLD: 70x70x45x862, TR=1.0 s"
+  },
+  {
+   "check": "events-structure-162rows-81stim-81eval",
+   "status": "PASS",
+   "detail": "all 140 files: 162 rows = 81 Stim + 81 Eval; onsets within run and after the 30-volume discard window"
+  },
+  {
+   "check": "event-onset-range-plausible",
+   "status": "PASS",
+   "detail": "onset range across dataset: 35.0..842.4 s (run = 862 s)"
+  },
+  {
+   "check": "events-reconciliation-vs-sentinel-audit",
+   "status": "PASS",
+   "detail": "140/140 events.tsv byte-identical to the previously blob-verified sentinel-audit copies"
+  },
+  {
+   "check": "no-unexpected-files",
+   "status": "PASS",
+   "detail": "0 unexpected; dataset also ships code/fmri_analysis source files and .datalad config (both part of the pinned snapshot inventory)"
+  }
+ ],
+ "errors": [],
+ "warnings": []
+}

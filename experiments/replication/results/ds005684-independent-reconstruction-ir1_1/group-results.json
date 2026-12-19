@@ -1,0 +1,64 @@
+{
+  "analysis": "A2_decoding_IR1.1",
+  "n_subjects": 35,
+  "chance_level": 0.1111111111111111,
+  "chance_justification": "9 balanced classes, 1/9 = 0.1111",
+  "n_permutations": 50,
+  "seed": 20261217,
+  "cv_design": "fold-local: train runs 1-2 / test 3-4, and reverse",
+  "classifier": "multinomial logistic regression, L2, C=1.0, lbfgs",
+  "hrf": "canonical double-gamma (SPM-style)",
+  "mask": "common intersection mask: per-run 40th-percentile masks computed then intersected; ONE shared mask per participant applied to all 4 runs (protocol addendum D3; audit of 3db2bb5)",
+  "motion_regressors": "absent (FSL unavailable, documented limitation)",
+  "conditions": "Report and No_Report analyzed separately",
+  "preprocessing": "native space, 30-volume discard, common intersection mask (D3), no smoothing, no normalization",
+  "A2_Report": {
+    "mean_accuracy": 0.10238095238095238,
+    "sd_accuracy": 0.03420127410081834,
+    "t_stat": -1.5101284067515741,
+    "p_raw": 0.140249237905763,
+    "p_holm": 0.31269571345976155,
+    "p_wilcoxon": 0.46594520097923486,
+    "significant_holm_0.05": false
+  },
+  "A2_No_Report": {
+    "mean_accuracy": 0.09761904761904762,
+    "sd_accuracy": 0.04781511146409783,
+    "t_stat": -1.6693493252154494,
+    "p_raw": 0.10423190448658719,
+    "p_holm": 0.31269571345976155,
+    "p_wilcoxon": 0.13605558132630152,
+    "significant_holm_0.05": false
+  },
+  "A2_Report_minus_No_Report": {
+    "mean_diff": 0.004761904761904764,
+    "sd_diff": 0.06583278669890892,
+    "t_stat": 0.4279297581582928,
+    "p_raw": 0.6714007833913833,
+    "p_holm": 0.6714007833913833,
+    "significant_holm_0.05": false
+  },
+  "holm_family_size": 3,
+  "holm_tests": [
+    "A2_Report",
+    "A2_No_Report",
+    "A2_Report_minus_No_Report"
+  ],
+  "interpretation": "NULL for all conditions",
+  "note": "This is IR1.1, NOT a reproduction of the missing original analysis.",
+  "mask_strategy": "common_intersection_per_participant",
+  "mask_shared_across_runs": true,
+  "first_run_mask_reuse": false,
+  "post_audit_corrections": {
+    "date": "2026-12-18",
+    "audited_commit": "3db2bb50412408e89599b4349e342a25cc28299e",
+    "reason": "metadata fields misdescribed the executed mask strategy as 'per-run mask'; code (compute_common_mask + run_glm_one_run) and log (35x 'Common mask:') prove one intersection mask per participant was applied to all runs",
+    "original_values": {
+      "mask": "per-run 40th percentile threshold",
+      "mask_reuse": false,
+      "preprocessing": "native space, 30-volume discard, per-run mask, no smoothing, no normalization"
+    },
+    "results_unchanged": "all numeric results (accuracies, t, p, Holm, d, CI, RSA) are byte-identical to the pre-audit values",
+    "audit_report": "ir1.1-methodological-audit.md"
+  }
+}

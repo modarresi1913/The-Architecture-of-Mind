@@ -1,0 +1,56 @@
+{
+  "audit_timestamp": "2026-12-16T19:02:49.995414+00:00",
+  "correction_notice": "Corrected 2026-12-17: removed 'internally consistent' and 'methodologically sound' claims. Results relabeled HISTORICAL/UNVERIFIED.",
+  "independent_reproduction_attempted": true,
+  "independent_reproduction_completed": false,
+  "blocker": "Analysis scripts not found in repository, all branches, all commits, or on disk. Exhaustive search performed.",
+  "historical_results_verified_from_json": true,
+  "historical_results_reproduced_from_scripts": false,
+  "overall_verdict": "HISTORICAL/UNVERIFIED",
+  "historical_results": {
+    "A1_univariate": {
+      "n": 35,
+      "mean_active_fraction": 0.28,
+      "status": "UNVERIFIED"
+    },
+    "A2_R": {
+      "n": 35,
+      "mean_accuracy": 0.104,
+      "p_holm": 0.294,
+      "significant": false,
+      "status": "UNVERIFIED \u2014 cannot interpret without class distribution verification"
+    },
+    "A2_NR": {
+      "n": 35,
+      "mean_accuracy": 0.114,
+      "p_holm": 0.678,
+      "significant": false,
+      "status": "UNVERIFIED \u2014 cannot interpret without class distribution verification"
+    },
+    "A3_R": {
+      "n": 34,
+      "mean_rho": -0.073,
+      "p_ttest": 0.0018,
+      "status": "UNVERIFIED \u2014 not a confirmed effect; test, sample size, permutation distribution, correction all unverifiable"
+    },
+    "A3_NR": {
+      "n": 34,
+      "mean_rho": 0.032,
+      "p_ttest": 0.116,
+      "status": "UNVERIFIED"
+    }
+  },
+  "chance_level": {
+    "n_classes": 9,
+    "theoretical_chance": 0.1111,
+    "verified_from_actual_class_distribution": false,
+    "note": "Cannot verify actual class distribution in test sets without scripts"
+  },
+  "new_independent_reconstruction": {
+    "protocol": "EXP-DS005684-IR1",
+    "status": "IN PROGRESS",
+    "script": "experiments/replication/ds005684_independent_reconstruction.py",
+    "not_a_reproduction": true,
+    "prespecified": true
+  }
+}

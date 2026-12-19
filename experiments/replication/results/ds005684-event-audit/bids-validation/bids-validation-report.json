@@ -1,0 +1,91 @@
+{
+  "dataset": "ds005684",
+  "snapshot": "1.0.1",
+  "bids_version_declared": "1.9.0",
+  "validator": "python-structural-bids-validation (re-run 2026-12-16)",
+  "canonical_validator_note": "bids-validator (npm) could not be installed (registry timeout). Re-run on unrestricted machine with: npx bids-validator@1.15.0 <dataset-root>",
+  "generated": "2026-12-16T17:10:00Z",
+  "n_checks": 15,
+  "n_errors": 0,
+  "n_warnings": 0,
+  "checks": [
+    {
+      "check": "root-file:dataset_description.json",
+      "status": "PASS",
+      "detail": "751 bytes"
+    },
+    {
+      "check": "root-file:README",
+      "status": "PASS",
+      "detail": "289 bytes"
+    },
+    {
+      "check": "root-file:CHANGES",
+      "status": "PASS",
+      "detail": "219 bytes"
+    },
+    {
+      "check": "root-file:participants.tsv",
+      "status": "PASS",
+      "detail": "1198 bytes"
+    },
+    {
+      "check": "dataset_description-fields",
+      "status": "PASS",
+      "detail": "BIDSVersion=1.9.0, Name='An fMRI dataset during sequential color qualia similarity judgments', License='CC0'"
+    },
+    {
+      "check": "participants-vs-dirs",
+      "status": "PASS",
+      "detail": "35 participants vs 35 subject dirs"
+    },
+    {
+      "check": "participants-count-35",
+      "status": "PASS",
+      "detail": "n=35"
+    },
+    {
+      "check": "bids-layout-per-subject",
+      "status": "PASS",
+      "detail": "35 x [ses-01..04 func/anat]"
+    },
+    {
+      "check": "bold-count-140",
+      "status": "PASS",
+      "detail": "n=140"
+    },
+    {
+      "check": "t1w-count-35",
+      "status": "PASS",
+      "detail": "n=35"
+    },
+    {
+      "check": "events-bold-1to1",
+      "status": "PASS",
+      "detail": "140 events vs 140 bold"
+    },
+    {
+      "check": "bold-json-valid-and-metadata",
+      "status": "PASS",
+      "detail": "140/140 sidecars valid JSON; TaskName present; RepetitionTime={1}"
+    },
+    {
+      "check": "repetition-time-uniform-1s",
+      "status": "PASS",
+      "detail": "values={1}"
+    },
+    {
+      "check": "bold-dims-uniform-70x70x45x862-TR1s",
+      "status": "PASS",
+      "detail": "shapes={(70, 70, 45, 862): 140}"
+    },
+    {
+      "check": "events-structure-162rows",
+      "status": "PASS",
+      "detail": "140/140 files have 162 rows"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "all_pass": true
+}

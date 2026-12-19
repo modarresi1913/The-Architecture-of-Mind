@@ -154,6 +154,7 @@ The repository holds structured records for 16 candidate bridge principles. Each
 | [`book/`](book/) | Current and previous editions of the integrated manuscript, with provenance |
 | [`research/`](research/) | Central problem, explananda (E1/E2/E3), hypotheses, countermodels, proofs, competing theories, unresolved problems |
 | [`experiments/`](experiments/) | Protocols, dataset references, analysis plans, replication reports, results |
+| [`benchmarks/`](benchmarks/) | Explicit comparisons with established computational and empirical consciousness research |
 | [`computational/`](computational/) | Models, simulations, notebooks, tests |
 | [`evidence/`](evidence/) | Status ledger, claim register, source register, replication status, integrity and evidence policies |
 | [`community/`](community/) | Open questions, collaboration areas, contributors, decision log |

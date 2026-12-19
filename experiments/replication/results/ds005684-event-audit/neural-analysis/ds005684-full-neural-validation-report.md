@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-15
 **Branch:** `research/ds005684-full-neural-validation` (stacked on `research/bz248-nifti-validation`, which stacks on PR #12's `review/sentinel-audit`)
-**Specification:** [`../../../../protocols/ds005684-eight-gate.md`](../protocols/ds005684-neural-execution-spec.md) (`EXP-DS005684-8G-N1`, frozen before any neural outcome was examined)
+**Specification reference:** [current eight-gate protocol](../../../../protocols/ds005684-eight-gate.md). The originally named `ds005684-neural-execution-spec.md` file is not present in the current repository; this report is retained as a historical execution record, not treated as an independently verified reproduction.
 **Governing rules:** empirical validity over impressive-looking results; negative results preserved; no post hoc substitution of the primary estimand.
 
 ---

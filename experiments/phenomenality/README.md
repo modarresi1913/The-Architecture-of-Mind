@@ -21,7 +21,8 @@ The result is negative for the simple monotonic conjecture: automorphism count h
 - `REPORT.md` — methods, results, limitations, and next test.
 - `group_summary.csv` — grouped descriptive results.
 - `sensitivity_summary.csv` — correlation summaries.
-- `all_192_conditions.csv` — full condition-level output.
+
+The script also generates `all_192_conditions.csv` locally when rerun; the full generated table is not currently tracked in this repository.
 
 ## Reproduction
 
@@ -31,7 +32,7 @@ Dependencies: Python 3, NumPy, pandas.
 python run_experiment.py
 ```
 
-The script writes the three CSV outputs into the same directory.
+The script writes the full condition-level table and two summaries into the same directory.
 
 ## Scientific boundary
 

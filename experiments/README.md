@@ -9,6 +9,7 @@ This directory holds experimental protocols, dataset references, analysis plans,
 - [`analysis/`](analysis/) — analysis plans, statistical procedures, code references.
 - [`replication/`](replication/) — replication reports.
 - [`results/`](results/) — results of executed experiments.
+- [`phenomenality/`](phenomenality/) — computational tests of symmetry, symmetry breaking, causal structure, and candidate physical constraints.
 
 ## Status discipline
 
@@ -17,7 +18,7 @@ Every experiment carries a status:
 - **RESEARCH PROGRAM** — protocol specified; not executed.
 - **NOT DONE (explicit)** — proposed but not executed.
 - **IN PROGRESS** — execution underway.
-- **COMPLETED** — execution complete; results in `results/`.
+- **COMPLETED** — execution complete; results in `results/` or the experiment's own directory.
 
 No proposed experiment is presented as completed. No participant-level result is claimed without preserved artifacts.
 

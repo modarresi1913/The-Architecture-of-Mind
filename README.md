@@ -47,7 +47,7 @@ This is the **hard problem of consciousness**. The repository does not defend a 
 | **ORCID** | [0009-0002-4434-2072](https://orcid.org/0009-0002-4434-2072) |
 | **License** | CC BY 4.0 (text) + MIT (code) — see [LICENSE](LICENSE) |
 | **Version** | 1.0.0 (December 2026) |
-| **Files** | 149 (139 Markdown, 3 CSV, 4 YAML workflows, 1 CFF, 1 LICENSE, 1 .gitignore) |
+| **Files** | 270 tracked files (recursive Git tree count at 2026-12-19; includes all tracked file types) |
 | **Hypothesis records** | 16 candidate bridge principles |
 | **Formal results** | 33 (theorem-status register) |
 | **Open research Issues** | 10 (see [Issues](https://github.com/modarresi1913/The-Architecture-of-Mind/issues)) |

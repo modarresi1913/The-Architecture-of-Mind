@@ -59,6 +59,7 @@ jobs:
           python experiments/replication/split_ds005684_sub01_for_spm.py \
             --bids-root ds005684 \
             --work-root work
+          chmod -R u+w ds005684
           rm -rf ds005684
           df -h .
 

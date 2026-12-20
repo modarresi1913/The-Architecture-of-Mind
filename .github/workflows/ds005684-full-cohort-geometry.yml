@@ -83,8 +83,11 @@ jobs:
           SUBJECT: ${{ matrix.subject }}
         run: |
           set -euo pipefail
+          mkdir -p audit-bids-root
+          cp ds005684/dataset_description.json audit-bids-root/
+          cp -a "ds005684/sub-${SUBJECT}" audit-bids-root/
           python experiments/replication/ds005684_ir1_2_geometry_audit.py \
-            --bids-root ds005684 \
+            --bids-root audit-bids-root \
             --out-dir "cohort-evidence/sub-${SUBJECT}/geometry" \
             --expected-runs 4 \
             --expected-subjects 1 \

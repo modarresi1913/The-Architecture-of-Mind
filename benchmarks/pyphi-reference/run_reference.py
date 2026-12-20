@@ -48,6 +48,10 @@ def main() -> None:
             subset=subset,
             formalism=formalism,
         )
+        if analysis.formalism != formalism:
+            raise RuntimeError(
+                f"Requested {formalism}, received {analysis.formalism}"
+            )
         rows.append({
             "pyphi_version": getattr(pyphi, "__version__", "unknown"),
             "formalism": formalism,

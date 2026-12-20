@@ -243,3 +243,11 @@ Current `main` head at this snapshot: `551186d15fb713f22ea364cbc5e443a5669aecc6`
 - T6's dedicated finite neighborhood-construction regression passed (run [50621549331](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621549331)).
 
 These checks validate repository/process structure and the finite construction regression. They do not constitute full scientific review of all 65 internal artifacts, independent reproduction of BZ-014/BZ-253/BZ-293/BZ-298/BZ-301, COGITATE decoder reproduction, or a phenomenal bridge.
+
+## IR1.2 outcome-blind event/design audit — 2026-12-20
+
+- Pinned ds005684 v1.0.1 event files: 140/140; 22,680 rows; 11,340 Stim and 11,340 Eval; Report and No_Report each 5,670 Stim.
+- Every Stim TSV duration is 0. This does not resolve physical display duration or original GLM event duration; G2 remains BLOCKED.
+- Preliminary five-column candidate LSS design: 11,340 target-trial matrices, zero rank failures, maximum normalized condition number 3.34677. This is a feasibility screen only; G5 remains PARTIAL until the final nuisance model and all intended design choices are validated.
+- Run: [GitHub Actions 50623107673](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50623107673). Full report: [IR1.2 Event Design Audit](../experiments/replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md). Machine-readable aggregate: [event-design-summary.json](../experiments/replication/results/ir1_2_event_design_audit/event-design-summary.json).
+- No BOLD data or neural outcomes were analyzed. IR1.2 primary analysis remains BLOCKED.

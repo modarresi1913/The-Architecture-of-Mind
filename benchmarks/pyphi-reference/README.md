@@ -1,0 +1,42 @@
+# PyPhi reference benchmark — execution record
+
+**Purpose:** establish a reproducible IIT computational baseline before matched-system comparisons.  
+**Status:** implementation committed; execution is delegated to GitHub Actions. No numerical result is claimed until the workflow artifact exists.
+
+## Fixed benchmark
+
+- PyPhi example: `pyphi.examples.iit4_2023_fig1a_substrate()`
+- State: `(0, 1, 1)`
+- Candidate subset: `(0, 1)`
+- Formalisms: `IIT_4_0_2023` and `IIT_4_0_2026`
+- Outputs recorded separately: system integrated information `phi`, structure integrated information `big_phi`, number of distinctions, number of relations, PyPhi version.
+- Structural descriptor: automorphism count of the example's documented three-unit connectivity matrix. The matrix and convention are stored in the script.
+
+The two formalism runs use the same substrate, state, and subset. This isolates formalism-version effects; it does not isolate a causal effect of symmetry.
+
+## Why this baseline matters
+
+PyPhi documentation distinguishes the 2023 IIT 4.0 formalism from its 2026 update. The two can produce different values on the same system. The benchmark must not silently pool them or label a 2026 result as a 2023 result.
+
+The documented example is intentionally small and tractable. It is a software/reference check, not a representative sample of brains, not a test of E1/E2/E3, and not an independent validation of IIT's psychophysical postulates.
+
+## Reproduction
+
+The GitHub Actions workflow installs PyPhi 2.x (release candidate or later compatible version), records the resolved version, executes:
+
+```bash
+python benchmarks/pyphi-reference/run_reference.py
+```
+
+It uploads CSV and JSON outputs as the `pyphi-reference-results` artifact.
+
+## Acceptance checks
+
+- Both formalism labels must be present in the output.
+- Both rows must share the same state, subset, and PyPhi version.
+- All numeric outputs must be finite.
+- The artifact must be attached to a successful workflow run before any result is quoted in a report.
+
+## Next stage
+
+Only after this baseline executes successfully should the project construct a small TPM family and search for matched pairs under explicit tolerances. Candidate symmetry descriptors must be computed from a physically justified transformation group, not automatically equated with graph automorphism. The next stage must compare full causal models and report all search constraints and failed matches.

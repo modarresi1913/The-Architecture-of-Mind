@@ -39,7 +39,7 @@ This ledger records the enforced epistemic status of every major research item i
 | BZ-282 (conditional no-uniqueness) | PROVED-IN-FRAMEWORK | — |
 | BZ-411 (symmetry-underdetermination dilemma) | PROVED-IN-FRAMEWORK (conditional) | — |
 | BZ-413 (twin-mapping underdetermination) | PROVED-IN-FRAMEWORK (conditional) | — |
-| BZ-022V.2 / Theorem T6 | PROVED-IN-FRAMEWORK (conditional on Hanf locality) | External theorem; bibliographic version to verify. |
+| BZ-022V.2 / Theorem T6 | **OPEN / NOT AUDITABLE FROM REPOSITORY** | The statement is present, but the canonical structures, operational property R, full reduction/proof, and exact external Hanf theorem pinpoint are absent. General background reference located; exact application not checked. |
 | BZ-014 interval correction | COMPUTED-UNVERIFIED | Recomputed by an in-edition script; independent rerun not documented. |
 | BZ-253 GLM design feasibility | COMPUTED-UNVERIFIED | BIDS events files; rank and condition computed in this edition; independent rerun and full reproducibility package not documented. |
 | Binding tetralemma (Cor 8.11) | CONDITIONAL | Depends on Theorem 8.9, L′, and phenomenal datum. |
@@ -174,3 +174,19 @@ P.10 CI is a mathematical consistency test, not independent replication, empiric
 - **Markdown link check:** PASS on the formal-review and canonical-status documentation commits.
 
 These results validate only the repository checks and the coded finite mathematical identities. They are not independent replication, empirical evidence, or validation of ISRI as a consciousness theory.
+
+---
+
+## Formal audit round 2 (2026-12-20)
+
+| Item | Audit result | Required interpretation/action |
+|---|---|---|
+| P.13 | **Proof retained; notation corrected** | The former $C^+$/$C^-$ labels called an entering cut "outgoing" and vice versa. They are now explicitly $C^{in}$ and $C^{out}$. The finite-graph equivalence remains valid. |
+| $J_{cut}$ definition | **Domain assumptions made explicit** | Finite nonempty coordinate alphabets, finite vertex set, and finite nonempty intervention family; counterfactual coordinate kernels must be defined for every state. |
+| P.14 | **Proof retained with scope fence** | The uniform TV perturbation assumption is on coordinate-marginal conditional kernels over common finite alphabets and interventions; it is not a bound on full joint kernels. |
+| H.1 and P.9 | **Full repository proofs exposed** | Both are free-predicate expansion arguments. They establish model-theoretic non-entailment only. |
+| T6 / BZ-022V.2 | **OPEN / NOT AUDITABLE FROM REPOSITORY** | Only the conclusion was present. Canonical structures, property $R$, proof/reduction, and exact Hanf locality theorem application were not. A general finite-model-theory reference was located but does not close these gaps. |
+| Theorem 8.9 | **OPEN / NOT PROVED** | BZ-048 defeats an attempted exhaustiveness step; it does not refute the unrestricted theorem itself. The contrary sentence in `epistemic-status.md` has been corrected. |
+| BZ-014 and BZ-253 | **COMPUTED-UNVERIFIED** | Internal computation is not independent replication. The theorem register no longer promotes them to REPLICATED. |
+
+No book files were changed. These corrections concern proof visibility, formal scope, and evidence/status consistency only.

@@ -268,3 +268,6 @@ A rigorous account of an unresolved problem is more valuable than an unsupported
 The current computational validation track is documented in [the IIT 4.0 / COGITATE benchmark](benchmarks/IIT4_COGITATE_BENCHMARK.md). The PyPhi reference runner and the exhaustive three-node matched-pair search are in [`benchmarks/pyphi-reference/`](benchmarks/pyphi-reference/README.md). Experiment 003's matching rules and limitations are specified in [its protocol](experiments/phenomenality/EXPERIMENT_003_MATCHED_PAIRS.md).
 
 **Important status:** code is committed, but numerical findings are not reported until a successful GitHub Actions run produces and verifies the raw CSV/JSON artifacts. The hard problem remains unresolved.
+
+
+The state-robustness companion is documented in [Experiment 004](experiments/phenomenality/EXPERIMENT_004_NONZERO_STATE.md). The benchmark environment now pins PyPhi 2.0.0rc4 and NumPy 2.5.5; the workflow also records the full installed package set.

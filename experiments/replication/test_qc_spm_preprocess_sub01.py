@@ -1,0 +1,56 @@
+"""Regression tests for full-series preprocessing QC helpers."""
+from __future__ import annotations
+
+import numpy as np
+import nibabel as nib
+import pytest
+
+from qc_spm_preprocess_sub01 import (
+    EXPECTED_SHAPE,
+    power_framewise_displacement,
+    validate_image_header,
+)
+
+
+def test_power_fd_uses_translation_and_rotation_radius():
+    motion = np.zeros((3, 6), dtype=float)
+    motion[1, 0] = 1.0
+    motion[2, 3] = 0.01
+    fd = power_framewise_displacement(motion)
+    assert fd.tolist() == pytest.approx([1.0, 0.5])
+
+
+def test_power_fd_rejects_nonfinite_motion():
+    motion = np.zeros((4, 6), dtype=float)
+    motion[2, 4] = np.nan
+    with pytest.raises(ValueError, match="NaN or infinite"):
+        power_framewise_displacement(motion)
+
+
+def test_power_fd_rejects_wrong_shape():
+    with pytest.raises(ValueError, match="6 columns"):
+        power_framewise_displacement(np.zeros((10, 5)))
+
+
+def test_header_validator_accepts_expected_grid(tmp_path):
+    path = tmp_path / "volume.nii"
+    affine = np.diag([2.0, 2.0, 2.0, 1.0])
+    nib.save(nib.Nifti1Image(np.zeros(EXPECTED_SHAPE, dtype=np.int16), affine), path)
+    found_affine, record = validate_image_header(path)
+    assert np.allclose(found_affine, affine)
+    assert record["shape"] == list(EXPECTED_SHAPE)
+
+
+def test_header_validator_rejects_wrong_shape(tmp_path):
+    path = tmp_path / "wrong.nii"
+    nib.save(nib.Nifti1Image(np.zeros((10, 10, 10), dtype=np.int16), np.eye(4)), path)
+    with pytest.raises(ValueError, match="expected shape"):
+        validate_image_header(path)
+
+
+def test_header_validator_rejects_wrong_voxel_size(tmp_path):
+    path = tmp_path / "wrong-zooms.nii"
+    affine = np.diag([3.0, 2.0, 2.0, 1.0])
+    nib.save(nib.Nifti1Image(np.zeros(EXPECTED_SHAPE, dtype=np.int16), affine), path)
+    with pytest.raises(ValueError, match="2-mm voxels"):
+        validate_image_header(path)

@@ -101,7 +101,7 @@ When importing or referencing source material:
 
 ## 5. Source register
 
-The full source register is at [`source-register.csv`](source-register.csv). The external-source bibliography audit is recorded in [`SOURCE_AUDIT_2026-12-20.md`](SOURCE_AUDIT_2026-12-20.md): all 36 external entries have bibliographic-identity and access-level statuses, while claim-support assessment remains partial. Each source has three current verification dimensions; `legacy_status_label` is retained only as a historical mixed-status field. It may contain values such as VERIFIED, RECOVERED, SUMMARY-ONLY, or MISSING, and must not be read as a current source-verification verdict.
+The full source register is at [`source-register.csv`](source-register.csv). The external-source bibliography audit is recorded in [`SOURCE_AUDIT_2026-12-20.md`](SOURCE_AUDIT_2026-12-20.md): all 38 external entries have bibliographic-identity and access-level statuses, while claim-support assessment remains partial. Each source has three current verification dimensions; `legacy_status_label` is retained only as a historical mixed-status field. It may contain values such as VERIFIED, RECOVERED, SUMMARY-ONLY, or MISSING, and must not be read as a current source-verification verdict.
 
 - `bibliographic_identity_status`: `CONFIRMED`, `MISMATCH`, or `NOT_ASSESSED`; checks author/title/publication/year/DOI against authoritative metadata.
 - `primary_source_access_status`: `FULL_TEXT_ACCESSED`, `ABSTRACT_OR_METADATA_ONLY`, `METADATA_ONLY`, `NOT_ACCESSED`, or `MISSING`.

@@ -1,0 +1,576 @@
+{
+  "dataset": "OpenNeuro ds005684 v1.0.1",
+  "pinned_source_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+  "participants_expected": 35,
+  "participants_with_audit": 35,
+  "participants_passed": 31,
+  "participants_geometry_blocked": 4,
+  "critical_gate_failures": [],
+  "runs_expected": 140,
+  "runs_audited": 140,
+  "all_subject_audits_pass": false,
+  "cohort_status": "PASS_WITH_GEOMETRY_EXCLUSIONS",
+  "participants": [
+    {
+      "artifact": "ds005684-v1.0.1-sub-01-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-02-geometry",
+      "status": "BLOCKED",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": false,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-03-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-04-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-05-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-06-geometry",
+      "status": "BLOCKED",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": false,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-07-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-08-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-09-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-10-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-11-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-12-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-13-geometry",
+      "status": "BLOCKED",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": false,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-14-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-15-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-16-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-17-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-18-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-19-geometry",
+      "status": "BLOCKED",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": false,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-20-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-21-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-22-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-23-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-24-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-25-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-26-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-27-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-28-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-29-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-30-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-31-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-32-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-33-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-34-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    },
+    {
+      "artifact": "ds005684-v1.0.1-sub-35-geometry",
+      "status": "PASS",
+      "observed_runs": 4,
+      "subjects_observed": 1,
+      "checks": {
+        "pinned_dataset_identity": true,
+        "complete_run_inventory": true,
+        "expected_subject_count": true,
+        "exact_session_run_inventory": true,
+        "all_headers_pass": true,
+        "within_subject_grid_consistency": true,
+        "across_subject_affine_identity_required": false
+      },
+      "errors": []
+    }
+  ],
+  "interpretation": "Outcome-blind NIfTI header/geometry audit only. Geometry-blocked participants are excluded from direct voxelwise cross-run analysis pending validated registration/resampling. This is not neural decoding and does not establish consciousness."
+}

@@ -1,0 +1,4 @@
+0db3af8cb8fec4b26bcb4cf5c1c9c5760261cd4f1a01737f018302887808f5b7  sub-21/ses-01/func/sub-21_ses-01_task-color_run-01_bold.nii.gz
+d2314d69352a0dfd0b3b92473477c422487141c6661d29d5ec601ac1dcf0f870  sub-21/ses-02/func/sub-21_ses-02_task-color_run-02_bold.nii.gz
+7aa78705184c899f2236b6acde1ccd0efc49c4dc4d10a8064c8255c14b653b71  sub-21/ses-03/func/sub-21_ses-03_task-color_run-03_bold.nii.gz
+073a3432e7e8471e99b3ef697e9c8251e5a965235595dc1d58ce8352f0ed9e8f  sub-21/ses-04/func/sub-21_ses-04_task-color_run-04_bold.nii.gz

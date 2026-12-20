@@ -1,0 +1,30 @@
+[
+  {
+    "subject": "sub-26",
+    "runs_checked": 4,
+    "expected_runs": 4,
+    "observed_session_run_pairs": [
+      [
+        "01",
+        "01"
+      ],
+      [
+        "02",
+        "02"
+      ],
+      [
+        "03",
+        "03"
+      ],
+      [
+        "04",
+        "04"
+      ]
+    ],
+    "missing_session_run_pairs": [],
+    "unexpected_session_run_pairs": [],
+    "within_subject_grid_consistent": true,
+    "reference_run": "01",
+    "mismatches": []
+  }
+]

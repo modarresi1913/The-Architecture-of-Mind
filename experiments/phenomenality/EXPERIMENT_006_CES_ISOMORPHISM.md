@@ -31,3 +31,6 @@ These are stronger than Experiment 003's summary-only matches. They still do not
 The group is a permutation automorphism group of a TPM and wiring matrix. It is not automatically a physical or gauge symmetry. PyPhi structure outputs are not independent phenomenal measurements.
 
 Outputs: `results/experiment_006_ces_rows.csv`, `results/experiment_006_ces_pairs.csv`, and `results/experiment_006_ces_isomorphism.json`.
+
+
+The custom TPM permutation-group count is also cross-checked against PyPhi's `substrate_automorphisms()`; any disagreement fails the run. This independently validates the symmetry-group counting implementation against PyPhi's behavior-aware substrate automorphism routine.

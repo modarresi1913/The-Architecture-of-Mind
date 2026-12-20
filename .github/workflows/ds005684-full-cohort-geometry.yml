@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: ds005684-full-cohort-geometry-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   subject-audit:

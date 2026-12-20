@@ -1,0 +1,32 @@
+name: ds005684 IR1.2 synthetic preflight
+
+on:
+  push:
+    paths:
+      - "experiments/replication/ds005684_ir1_2_preflight.py"
+      - "experiments/replication/test_ds005684_ir1_2_preflight.py"
+      - ".github/workflows/ds005684-ir1.2-synthetic-preflight.yml"
+  pull_request:
+    paths:
+      - "experiments/replication/ds005684_ir1_2_preflight.py"
+      - "experiments/replication/test_ds005684_ir1_2_preflight.py"
+      - ".github/workflows/ds005684-ir1.2-synthetic-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip numpy pytest
+      - name: Run outcome-blind synthetic preflight tests
+        working-directory: experiments/replication
+        run: python -m pytest -q test_ds005684_ir1_2_preflight.py

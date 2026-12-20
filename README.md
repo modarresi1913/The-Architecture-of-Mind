@@ -116,6 +116,7 @@ The following statuses are enforced throughout the repository. See [`evidence/cu
 | Tetralemma | **CONDITIONAL** |
 | ISRI, CDG/CBG, SIP, ACR, PR, RIEI, URP, PII, CTI, H-ID, H-CON, H-LAW | **CONJECTURAL** |
 | Intrinsic-nature alternatives (H1–H5) | **OPEN** (SYNTHESIS analysis delivered) |
+| ds005684 IR1.2 | **PREFLIGHT IN PROGRESS; G2 TIMING PASS; PRIMARY OUTCOME ANALYSIS BLOCKED** |
 | Empirical values 0.835, 0.854 (BZ-248) | **PROVISIONAL / NOT INDEPENDENTLY REPRODUCED** |
 | 16×16 boundary computation | **COMPUTED-UNVERIFIED** |
 | Hard problem of consciousness | **UNRESOLVED** |

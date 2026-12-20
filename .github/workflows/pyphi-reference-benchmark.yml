@@ -1,0 +1,33 @@
+name: PyPhi IIT 4.0 reference benchmark
+
+on:
+  push:
+    paths:
+      - "benchmarks/pyphi-reference/**"
+      - ".github/workflows/pyphi-reference-benchmark.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pyphi-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install pinned API baseline
+        run: python -m pip install -r benchmarks/pyphi-reference/requirements.txt
+      - name: Record PyPhi version
+        run: python -c "import pyphi; print('PyPhi', pyphi.__version__)"
+      - name: Run both IIT formalisms on identical substrate
+        run: python benchmarks/pyphi-reference/run_reference.py
+      - name: Upload raw results
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyphi-reference-results
+          path: benchmarks/pyphi-reference/results/
+          if-no-files-found: error

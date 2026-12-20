@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This audit covers the full external-source subset of `source-register.csv`: all 38 external records were checked for bibliographic identity and assigned an explicit primary-source access level. Thirteen full texts were accessed. Eleven have a checked supporting claim; one (Russell 1927) is recorded as full-text-accessed but its attached claim support remains NOT_ASSESSED. This is not a full claim-by-claim support audit, nor does it audit all 65 internal/recovered research-artifact records. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This audit covers the full external-source subset of `source-register.csv`: all 38 external records were checked for bibliographic identity and assigned an explicit primary-source access level. Thirteen full texts were accessed. Eleven have a checked supporting claim; one (Russell 1927) is recorded as full-text-accessed but its attached claim support remains NOT_ASSESSED. This is not a full claim-by-claim support audit. The 65 internal/recovered records have a separate identity/presence/content-class audit in [INTERNAL_ARTIFACT_AUDIT_2026-12-20.md](INTERNAL_ARTIFACT_AUDIT_2026-12-20.md); that separate audit is not a full scientific claim audit or byte-level source verification. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;
@@ -202,7 +202,7 @@ The following records complete the bibliographic identity review of the external
 
 The source register contains 103 records: 38 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **38 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 38 records, 13 have accessible full texts, seven are abstract/metadata-only, and 18 are metadata-only. Claim-support assessment is narrower: 12 are marked `CHECKED_SUPPORTS`, one `CHECKED_PARTIAL`, seven `ABSTRACT_LEVEL_ONLY`, and 18 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
 
-This completes the **bibliographic identity and access-level pass** over the external-source subset. It does not complete claim-by-claim verification, and it does not audit all 65 internal/recovered research-artifact records.
+This completes the **bibliographic identity and access-level pass** over the external-source subset. It does not complete claim-by-claim verification. The separate internal-artifact audit completes identity/presence classification for 65/65 internal records, but not scientific claim validation.
 
 
 ## Register policy after this audit
@@ -217,7 +217,7 @@ This completes the **bibliographic identity and access-level pass** over the ext
 
 1. Check the exact cited passage for the 18 external records whose claim-support status remains `NOT_ASSESSED`.
 2. For abstract-only records, keep claims strictly within the abstract's scope.
-3. Audit the 65 internal/recovered research-artifact records for primary provenance and version identity.
+3. Recover the original Expanded Archive S001–S003 source PDFs and compare them byte-for-byte or text-block-by-text-block against the derivative v1.5 reconstruction; the current package does not contain those original source PDFs.
 4. Keep source identity, source access, and claim support as separate audit dimensions.
 
 ## External records consulted

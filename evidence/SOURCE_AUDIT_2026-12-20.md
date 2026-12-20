@@ -200,7 +200,7 @@ The following records complete the bibliographic identity review of the external
 
 ## Complete external-source identity coverage
 
-The source register contains 101 records: 36 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **36 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 36 records, 12 have accessible full texts, seven are abstract/metadata-only, and 17 are metadata-only. Claim-support assessment is narrower: 12 are marked `CHECKED_SUPPORTS`, seven `ABSTRACT_LEVEL_ONLY`, and 17 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
+The source register contains 101 records: 36 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **36 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 36 records, 12 have accessible full texts, seven are abstract/metadata-only, and 17 are metadata-only. Claim-support assessment is narrower: 11 are marked `CHECKED_SUPPORTS`, one `CHECKED_PARTIAL`, seven `ABSTRACT_LEVEL_ONLY`, and 17 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
 
 This completes the **bibliographic identity and access-level pass** over the external-source subset. It does not complete claim-by-claim verification, and it does not audit all 65 internal/recovered research-artifact records.
 

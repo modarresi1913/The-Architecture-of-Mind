@@ -53,11 +53,11 @@ Publisher/PubMed records confirm the bibliographic identity and DOI for both ent
 
 For both, this audit accessed publisher/PubMed metadata and abstracts, not the complete primary text. Their current claim-support level is therefore `ABSTRACT_LEVEL_ONLY`.
 
-### SRC-LIBKIN2004 — general reference added; T6 not thereby proved
+### SRC-LIBKIN2004 — full text and exact theorem checked for T6
 
-The Springer publisher record confirms Leonid Libkin's *Elements of Finite Model Theory* (2004), DOI 10.1007/978-3-662-07003-1. Chapter 4 is titled “Locality and Winning Games” (pages 45–65). This is a relevant general reference for finite-model-theoretic locality.
+The author-hosted full text of Libkin's *Elements of Finite Model Theory* (2004), DOI 10.1007/978-3-662-07003-1, was accessed. Chapter 4, §4.5, Theorem 4.24, pp.58–59, gives the bounded-degree threshold-equivalence result used by T6. The proof text in the v1.5 PDF was inspected; its finite relational encoding has Gaifman degree at most three, and its neighborhood-type counts are equal or both above the selected threshold. The complete proof is now repository-visible in `research/proofs-and-propositions/BZ-022V.2-definability.md`, with a finite-grid regression verifier.
 
-However, this does **not** identify the exact bounded-degree Hanf theorem variant used by T6, establish that the T6 structures satisfy its hypotheses, or prove the reduction from the operational cycle property to a first-order definability contradiction. T6 remains **OPEN / NOT AUDITABLE FROM THE REPOSITORY** until those steps are supplied.
+T6 is therefore now **PROVED-IN-FRAMEWORK, conditional on Theorem 4.24**. The regression checks a finite parameter grid and is not independent formal verification. The result is a finite-model-theoretic expressibility limit, not a result about consciousness.
 
 
 ### SRC-CHALMERS1995 — author-hosted full text checked
@@ -200,7 +200,7 @@ The following records complete the bibliographic identity review of the external
 
 ## Complete external-source identity coverage
 
-The source register contains 103 records: 38 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **38 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 38 records, 12 have accessible full texts, seven are abstract/metadata-only, and 19 are metadata-only. Claim-support assessment is narrower: 12 are marked `CHECKED_SUPPORTS`, one `CHECKED_PARTIAL`, seven `ABSTRACT_LEVEL_ONLY`, and 18 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
+The source register contains 103 records: 38 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **38 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 38 records, 13 have accessible full texts, seven are abstract/metadata-only, and 18 are metadata-only. Claim-support assessment is narrower: 12 are marked `CHECKED_SUPPORTS`, one `CHECKED_PARTIAL`, seven `ABSTRACT_LEVEL_ONLY`, and 18 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
 
 This completes the **bibliographic identity and access-level pass** over the external-source subset. It does not complete claim-by-claim verification, and it does not audit all 65 internal/recovered research-artifact records.
 
@@ -215,10 +215,9 @@ This completes the **bibliographic identity and access-level pass** over the ext
 
 ## Remaining work
 
-1. Check the exact cited passage for the 17 external records whose claim-support status remains `NOT_ASSESSED`.
+1. Check the exact cited passage for the 18 external records whose claim-support status remains `NOT_ASSESSED`.
 2. For abstract-only records, keep claims strictly within the abstract's scope.
 3. Audit the 65 internal/recovered research-artifact records for primary provenance and version identity.
-4. For T6, supply the canonical structure definition, the cycle property, the exact Hanf locality theorem statement and hypotheses, and a complete reduction.
 4. Keep source identity, source access, and claim support as separate audit dimensions.
 
 ## External records consulted

@@ -1,0 +1,62 @@
+name: ds005684 task timing reconciliation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ds005684-task-timing-reconciliation.yml"
+      - "experiments/replication/ds005684_task_timing_reconciliation.py"
+      - "experiments/replication/test_ds005684_task_timing_reconciliation.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reconcile-events:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run adversarial synthetic tests
+        working-directory: experiments/replication
+        run: python -m unittest -v test_ds005684_task_timing_reconciliation.py
+
+      - name: Retrieve exact pinned BIDS event files
+        run: |
+          set -euo pipefail
+          git clone --quiet https://github.com/OpenNeuroDatasets/ds005684.git ds005684
+          git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
+          test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("ds005684/dataset_description.json").read_text())
+          assert d.get("DatasetDOI") == "doi:10.18112/openneuro.ds005684.v1.0.1", d
+          assert d.get("BIDSVersion") == "1.9.0", d
+          PY
+
+      - name: Reconcile all 140 event files against task timing
+        run: |
+          python experiments/replication/ds005684_task_timing_reconciliation.py \
+            --bids-root ds005684 \
+            --out-dir timing-evidence \
+            --expected-subjects 35
+
+      - name: Upload timing reconciliation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-v1.0.1-task-timing-reconciliation
+          path: timing-evidence/
+          if-no-files-found: warn
+          retention-days: 90

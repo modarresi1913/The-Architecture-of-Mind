@@ -164,3 +164,13 @@ For the current, reconciled ds005684 acquisition, IR1.1, IR1.2 preflight, and CI
 | P.9 / H.1 | **Scope restriction explicit** | Formal non-entailment only; no metaphysical zombie or impossibility conclusion. |
 
 P.10 CI is a mathematical consistency test, not independent replication, empirical validation, or evidence that ISRI explains phenomenal experience. E1, E2, E3 and the hard problem remain OPEN.
+
+
+## Verification outcome for formal-claim corrections
+
+- **P.10 finite-model verifier:** PASS — [GitHub Actions run #4](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50618519646), including the `Verify finite two-bit kernel` step.
+- **Repository consistency:** PASS on the verifier and final documentation commits.
+- **CSV structure validation:** PASS on the claim-register and source-register revisions.
+- **Markdown link check:** PASS on the formal-review and canonical-status documentation commits.
+
+These results validate only the repository checks and the coded finite mathematical identities. They are not independent replication, empirical evidence, or validation of ISRI as a consciousness theory.

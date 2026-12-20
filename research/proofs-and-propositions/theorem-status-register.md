@@ -8,7 +8,7 @@ This register records the epistemic status, assumptions, proof location, and unr
 
 | ID | Name | Status | Assumptions | Proof location | Unresolved obligations |
 |---|---|---|---|---|---|
-| H.1 | Free-predicate underdetermination | PROVED-IN-FRAMEWORK | Satisfiable L-theory + fresh predicate E | App. A.1 | — |
+| H.1 | Free-predicate underdetermination | PROVED-IN-FRAMEWORK | Satisfiable physical-language theory + fresh predicate E; nonempty domain | `H.1-conservative-extension.md` | Model-theoretic only; not a metaphysical zombie result |
 | P.17 | Label permutation | PROVED-IN-FRAMEWORK | Permutation-invariant constraints | App. A.2 | — |
 | Thm 3.1 | Invariance theorem | PROVED-IN-FRAMEWORK | Non-rigid relational structure | App. A.3 | — |
 | Thm 4.1 | Bounded self-model non-rigidity | PROVED-IN-FRAMEWORK (conditional on equivariance) | Pigeonhole + quotient equivariance | App. A.3 | Equivariance assumption for specified monitor |
@@ -20,7 +20,7 @@ This register records the epistemic status, assumptions, proof location, and unr
 | P.13 / 8.4R | Positive cut influence | PROVED-IN-FRAMEWORK | Finite vertex set; finite nonempty intervention family; nonnegative directed weights | `P.13-cut-influence.md` | Graph-theoretic only; cut-direction notation aligned to edge convention |
 | P.14 / 8.5R | Finite-kernel perturbation bound | PROVED-IN-FRAMEWORK | Uniform TV bound δ on coordinate-marginal conditional kernels; common finite state alphabets and intervention set | `P.14-perturbation-bound.md` | Does not apply from a bound on full joint kernels without an additional argument |
 | P.10 / 8.3R | Vanishing-coupling witness (audited finite model) | PROVED-IN-FRAMEWORK | $0<\\varepsilon<1/2$; singleton intervention family; conditionally independent symmetric noisy-copy kernel; coordinate-marginal TV influence | `P.10-vanishing-coupling.md`; executable verifier + CI | Mathematical construction checked in CI; not independent replication and does not support a phenomenal bridge |
-| P.9 | ISRI non-entailment | PROVED-IN-FRAMEWORK | ISRI physical conditions + unconstrained E | App. A.10 | — |
+| P.9 | ISRI non-entailment | PROVED-IN-FRAMEWORK | Nonempty physical model class; ISRI physical conditions; fresh unconstrained E | `P.9-ISRI-non-entailment.md` | Does not rule out a separately motivated bridge axiom |
 | 8.9R | Unrestricted law mimicry | PROVED-IN-FRAMEWORK | Identical observable kernels | App. A.13 | — |
 | 8.10R | Bridge non-identifiability | PROVED-IN-FRAMEWORK (conditional) | Physical interventions + screening-off | App. A.13 | — |
 | 8.11R | Realization-exclusion countermodel | PROVED-IN-FRAMEWORK (countermodel) | CC + SUP + NOD | App. A.14 | — |

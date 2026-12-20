@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This audit covers the full external-source subset of `source-register.csv`: all 36 external records were checked for bibliographic identity and assigned an explicit primary-source access level. Twelve full texts were accessed. Eleven have a checked supporting claim; one (Russell 1927) is recorded as full-text-accessed but its attached claim support remains NOT_ASSESSED. This is not a full claim-by-claim support audit, nor does it audit all 65 internal/recovered research-artifact records. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This audit covers the full external-source subset of `source-register.csv`: all 38 external records were checked for bibliographic identity and assigned an explicit primary-source access level. Twelve full texts were accessed. Eleven have a checked supporting claim; one (Russell 1927) is recorded as full-text-accessed but its attached claim support remains NOT_ASSESSED. This is not a full claim-by-claim support audit, nor does it audit all 65 internal/recovered research-artifact records. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;
@@ -156,7 +156,7 @@ The ARC-Cogitate data-bundles page identifies:
 - DOI 10.17617/1.nnma-zh62 as the Experiment 2 fMRI BIDS data bundle (sample and all-data access).
 - DOI 10.17617/1.2hd2-sa80 as the Experiment 2 raw fMRI + behavior + eye-tracking bundle.
 
-These are dataset DOIs, not software-repository DOIs. The source register's previous entry incorrectly combined the BIDS data DOI with a description of a code repository. The row has been corrected, and the raw-data DOI is now a separate record.
+These are dataset DOIs, not software-repository DOIs. The source register's previous entry incorrectly combined the BIDS data DOI with a description of a code repository. The row has been corrected, and the raw-data DOI is now a separate record. The same official page also lists Experiment 2 MEEG BIDS data DOI 10.17617/1.3xq4-kr38 (32 GB sample; 794 GB all data) and MEEG raw data DOI 10.17617/1.9hss-a260 (891 GB all data); both are now separate metadata-only records.
 
 - Bibliographic identity: `CONFIRMED` from the official ARC-Cogitate data-bundles page.
 - Primary-source access: `METADATA_ONLY`; neither archive was downloaded in this audit.
@@ -200,7 +200,7 @@ The following records complete the bibliographic identity review of the external
 
 ## Complete external-source identity coverage
 
-The source register contains 101 records: 36 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **36 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 36 records, 12 have accessible full texts, seven are abstract/metadata-only, and 17 are metadata-only. Claim-support assessment is narrower: 11 are marked `CHECKED_SUPPORTS`, one `CHECKED_PARTIAL`, seven `ABSTRACT_LEVEL_ONLY`, and 17 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
+The source register contains 103 records: 38 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **38 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 38 records, 12 have accessible full texts, seven are abstract/metadata-only, and 19 are metadata-only. Claim-support assessment is narrower: 11 are marked `CHECKED_SUPPORTS`, one `CHECKED_PARTIAL`, seven `ABSTRACT_LEVEL_ONLY`, and 19 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
 
 This completes the **bibliographic identity and access-level pass** over the external-source subset. It does not complete claim-by-claim verification, and it does not audit all 65 internal/recovered research-artifact records.
 

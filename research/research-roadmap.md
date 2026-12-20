@@ -108,7 +108,7 @@ Produce the reproducibility package: exact 4-bit state space definition; transit
 Verify the bounded-degree Hanf locality theorem's bibliographic version and assumptions. The 120 finite-case symbolic checks corroborate but do not establish the universal theorem.
 
 - **Status:** PROVED-IN-FRAMEWORK (conditional on external theorem)
-- **Destination:** `research/proofs-and-propositions/BZ-022V.2.md`
+- **Destination:** `research/proofs-and-propositions/BZ-022V.2-definability.md`; finite regression: `verify_t6_hanf_construction.py`
 
 ### R-3.3 Synthetic benchmark reproduction
 

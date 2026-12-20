@@ -90,6 +90,14 @@ The mask must be independent of held-out test data. Preferred options, in order:
 
 A mask formed from all four runs is prohibited for the primary cross-validation analysis. Add adversarial tests in which test-run-only voxels carry artificial signal; the pipeline must not select them through mask construction.
 
+### 5.4 Outcome-blind header audit implementation (2026-12-20)
+
+An executable header-only audit is now available at [`ds005684_ir1_2_geometry_audit.py`](../replication/ds005684_ir1_2_geometry_audit.py), with synthetic adversarial tests and a GitHub Actions workflow. It records per-run shape, voxel sizes, datatype, selected affine, orientation, qform/sform matrices and codes, qform–sform disagreement, spatial world-coordinate bounds, TR (with explicit temporal-unit conversion), file size, and SHA-256. It also checks within-participant run-grid consistency and complete 140-run / 35-subject inventory.
+
+**Important correction:** equality of affine matrices *across participants* is not required for the proposed participant-level decoding followed by group inference on scalar metrics. The necessary condition for direct voxelwise comparisons is consistency of the run grids *within each participant*, unless a separately validated within-participant transform is applied. Therefore, the earlier statement that four participants should be excluded merely because their affines differ from the other participants is not a valid exclusion rule. The historical IR1.1 summary reports four within-participant inconsistencies, but the current-snapshot all-run qform/sform audit must be rerun before the IR1.2 cohort is frozen.
+
+The synthetic suite tests that (i) consistent grids pass even when two participants have different affines, (ii) a within-participant affine mismatch blocks direct voxelwise analysis, (iii) coded qform/sform disagreement is flagged, and (iv) an incomplete run inventory is blocked. These tests validate audit behavior only; they do not establish the actual dataset's geometry. G3 remains BLOCKED until all 140 real NIfTI payload headers are inspected on the pinned snapshot and the resulting artifacts are independently reviewed.
+
 ## 6. Preprocessing specification
 
 Before freeze, specify and lock:

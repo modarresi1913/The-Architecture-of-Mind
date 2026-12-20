@@ -174,3 +174,18 @@ The executable reference baseline now lives in [`benchmarks/pyphi-reference/`](p
 **Version precision:** current PyPhi documentation distinguishes `IIT_4_0_2023` from `IIT_4_0_2026`. The latter incorporates a subsequent formalism update, including the intrinsic-information requirement for system integrated information. These are not interchangeable labels. The benchmark therefore runs both formalisms on the exact same published example, state, and candidate subset, and records the resolved PyPhi version.
 
 The repository does not yet claim numerical outputs from this run. Those claims require a successful Actions run and its uploaded raw-results artifact. The executable baseline is a software/reproducibility check; it is not yet the matched-system test described in Sections 4B–4D.
+
+
+## 10. Executable PyPhi and matched-pair implementation
+
+The reference runner and the first finite matched-pair search are now implemented under [`benchmarks/pyphi-reference/`](pyphi-reference/README.md).
+
+- The reference runner analyzes the documented three-unit IIT 4.0 example under the 2023 and 2026 formalisms on the same substrate, state, and subset.
+- Experiment 003 enumerates all 27 assignments of AND/OR/XOR update rules to a fixed three-node, off-diagonal complete directed topology and analyzes each under both formalisms (54 planned analyses).
+- B1 is explicitly a match on rounded `phi_system`, `big_phi_structure`, distinction count, and relation count—not full CES identity.
+- B2 matches symmetry-group order while requiring different TPM fingerprints and different IIT summaries.
+- The full TPM permutation group, raw per-network outputs, and limitations are retained in the JSON/CSV outputs.
+
+**Execution status:** implementation is committed, but no successful workflow run or result artifact has yet been verified. Therefore no numerical result from either PyPhi runner is claimed. See [Experiment 003 protocol](../experiments/phenomenality/EXPERIMENT_003_MATCHED_PAIRS.md).
+
+This small family is a software and counterexample search, not a phenomenal measurement, not a validation of H-SYM, and not a solution to E1/E2/E3.

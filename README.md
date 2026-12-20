@@ -274,3 +274,6 @@ The state-robustness companion is documented in [Experiment 004](experiments/phe
 
 
 The stochastic robustness stage is specified in [Experiment 005](experiments/phenomenality/EXPERIMENT_005_STOCHASTIC_ROBUSTNESS.md). It tests noisy TPMs at two levels and a shared reachable state, addressing the deterministic fixed-point limitation in Experiments 003–004.
+
+
+Verified numerical results from the PyPhi reference and matched-pair experiments are summarized in [PYPHI_IIT4_RESULTS.md](experiments/phenomenality/PYPHI_IIT4_RESULTS.md), with raw artifacts linked to the successful workflow.

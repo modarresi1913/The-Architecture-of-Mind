@@ -92,7 +92,12 @@ jobs:
           set -euo pipefail
           mkdir -p audit-bids-root
           cp ds005684/dataset_description.json audit-bids-root/
-          cp -a "ds005684/sub-${SUBJECT}" audit-bids-root/
+          for src in ds005684/sub-${SUBJECT}/ses-*/func/*_bold.nii.gz; do
+            rel="${src#ds005684/}"
+            dst="audit-bids-root/${rel}"
+            mkdir -p "$(dirname "$dst")"
+            cp -L "$src" "$dst"
+          done
           python experiments/replication/ds005684_ir1_2_geometry_audit.py \
             --bids-root audit-bids-root \
             --out-dir "cohort-evidence/sub-${SUBJECT}/geometry" \

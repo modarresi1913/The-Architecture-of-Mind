@@ -74,7 +74,6 @@ The following source limitations are recorded and must be respected:
 - **BZ-409–BZ-411:** Full theoretical drafts are present in the historical 947-page consolidation, not established chapters of the v1.5 master; proposed tests were not executed.
 - **BZ-412–BZ-413:** Complete conversation-recovery reconstructions, not primary-source originals.
 - **BZ-414:** Partial recovery only; subsequent completion is synthesis, not recovered original text.
-- **BZ-415:** No completed chapter text recovered.
 
 ### BZ-263R version reconciliation
 

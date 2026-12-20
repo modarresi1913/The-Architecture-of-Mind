@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ds005684-full-cohort-geometry-${{ github.ref }}
+  group: ds005684-full-cohort-geometry-v2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

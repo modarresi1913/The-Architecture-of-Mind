@@ -197,6 +197,12 @@ def audit(root: Path, expected_subjects: int = EXPECTED_SUBJECTS) -> dict:
                 "Not present in the BIDS events.tsv; exact response-selection timing "
                 "cannot be reconstructed from these files."
             ),
+            "timing_deviation": (
+                "Offsets outside the nominal 7.3 +/- 0.25 s window but within 7.0-8.5 s "
+                "are retained as delayed reminders. Their cause cannot be resolved from "
+                "BIDS events.tsv alone. Use the observed per-trial Eval timestamp, not "
+                "a fixed 7.3-s generated onset."
+            ),
             "consequence": (
                 "Do not model BIDS timing_type=Eval as the Judge/rating-screen onset. "
                 "It is a reminder event. The prior five-column Stim-only LSS screen is "
@@ -234,7 +240,8 @@ def main() -> int:
             f.write(f"- **{key}:** {value}\n")
     print(json.dumps({k: result[k] for k in (
         "status", "runs_audited", "runs_passed", "runs_blocked",
-        "paired_trials_total", "all_pair_offsets"
+        "paired_trials_total", "nominal_reminder_event_count",
+        "delayed_reminder_event_count", "delayed_reminder_examples", "all_pair_offsets"
     )}, indent=2))
     return 0 if result["status"] == "PASS" else 2
 

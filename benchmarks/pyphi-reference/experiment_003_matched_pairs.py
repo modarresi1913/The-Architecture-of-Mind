@@ -68,9 +68,6 @@ def symmetry_group(tpm: np.ndarray) -> list[tuple[int, ...]]:
             old_state = tuple((old_state_index >> i) & 1 for i in range(3))
             new_state_index = state_index(permute_state(old_state, p))
             for old_node in range(3):
-                if CM[old_node, :] .tolist() != CM[p[old_node], :].tolist():
-                    # This row-only check is completed below by the full conjugation.
-                    pass
                 for other in range(3):
                     if CM[old_node, other] != CM[p[old_node], p[other]]:
                         valid = False

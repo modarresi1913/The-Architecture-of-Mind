@@ -72,12 +72,14 @@ jobs:
           patch -p3 -d spm12-r7771 < spm12_r7771.patch
           make -C spm12-r7771/src PLATFORM=octave
           make -C spm12-r7771/src PLATFORM=octave install
-          octave --no-gui --quiet --eval "addpath('spm12-r7771'); spm_check_installation('basic'); spm('defaults','fmri'); spm_jobman('initcfg'); disp(spm('Ver'));"
+          SPM_DIR="$(pwd)/spm12-r7771"
+          octave --no-gui --quiet --eval "addpath('$SPM_DIR'); spm_check_installation('basic'); spm('defaults','fmri'); spm_jobman('initcfg'); disp(spm('Ver'));"
 
       - name: Run source-matched SPM12 preprocessing (outcome-blind)
         run: |
           set -euo pipefail
-          octave --no-gui --quiet --eval "addpath('experiments/replication'); spm_preprocess_sub01_octave('work','spm12-r7771');"
+          SPM_DIR="$(pwd)/spm12-r7771"
+          octave --no-gui --quiet --eval "addpath('experiments/replication'); spm_preprocess_sub01_octave('work','$SPM_DIR');"
 
       - name: Validate preprocessing outputs and motion QC
         run: |

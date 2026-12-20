@@ -33,13 +33,14 @@ The historical IR1.1 summary reports four participants with within-participant a
 
 ## 3. Synthetic adversarial verification
 
-GitHub Actions run 50625658566 completed successfully. The synthetic test job passed all five tests:
+GitHub Actions run 50625658566 completed successfully. The synthetic test job passed all six tests:
 
 1. Consistent within-participant grids pass even when two participants have different affines.
 2. A within-participant affine mismatch blocks direct voxelwise analysis.
 3. Coded qform/sform disagreement is flagged.
 4. An incomplete expected run inventory is blocked.
 5. An uneven per-subject run inventory is blocked even when the total run count is correct.
+6. A within-participant TR mismatch is blocked.
 
 These tests verify the audit implementation's behavior under controlled synthetic fixtures. They do not establish the geometry status of the real dataset.
 

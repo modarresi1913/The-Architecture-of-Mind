@@ -67,6 +67,12 @@ The pinned v1.0.1 event-file audit inspected all 140 `events.tsv` files: 22,680 
 
 A preliminary five-column candidate LSS screen (target event, pooled other same-condition events, pooled opposite-condition events, intercept, linear drift) used an SPM-like double-gamma impulse HRF at TR=1 s, nearest-TR onset rounding, convolution on the original clock and one 30-volume discard. It evaluated 11,340 candidate target-trial designs: zero rank failures; maximum normalized condition number 3.34677. This is a design-only feasibility screen, not validation of the final LSS/nuisance model. Full details and provenance are in [IR1.2 Event Design Audit](../replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md); the machine-readable summary is [event-design-summary.json](../replication/results/ir1_2_event_design_audit/event-design-summary.json).
 
+### 4.2 Task-event semantic correction (2026-12-20)
+
+**Mandatory correction before any outcome analysis:** the BIDS `timing_type=Eval` timestamp is the post-evaluation reminder-color event, not the onset of the rating screen. The task source and the dataset-wide 140-run reconciliation establish this mapping. The actual rating-screen onset is inferred at `Stim + 1.3 s`; exact response-selection onset is absent from the deposited BIDS events.tsv files. One reminder event (sub-15, run-03, pair 28) is delayed by approximately 1.02 s relative to the nominal offset and must retain its observed timestamp.
+
+The original five-column Stim-only LSS feasibility screen is not a sufficient final nuisance model. The final model must include the reminder events, explicitly specify the inferred rating-screen regressor and its duration convention, and state how the unavailable response-selection onset is handled. See the [IR1.2 Task-Timing Reconciliation addendum](ds005684-IR1.2-task-timing-reconciliation-2026-12-20.md) for source hashes, dataset-wide statistics, and the anomaly record.
+
 ## 5. Spatial geometry and masking
 
 ### 5.1 Primary cohort

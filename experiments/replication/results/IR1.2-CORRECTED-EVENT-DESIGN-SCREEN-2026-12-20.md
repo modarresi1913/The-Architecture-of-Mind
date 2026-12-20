@@ -5,7 +5,8 @@
 **Pinned source commit:** `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`  
 **Workflow:** [GitHub Actions run 50629824769](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50629824769)  
 **Code:** [`ds005684_ir1_2_corrected_design_audit.py`](../ds005684_ir1_2_corrected_design_audit.py)  
-**Tests:** [`test_ds005684_ir1_2_corrected_design_audit.py`](../test_ds005684_ir1_2_corrected_design_audit.py)
+**Tests:** [`test_ds005684_ir1_2_corrected_design_audit.py`](../test_ds005684_ir1_2_corrected_design_audit.py)  
+**Permanent evidence:** [committed timing/design artifacts](ds005684_ir1_2_evidence_2026-12-20/timing/)
 
 ## 1. Result
 

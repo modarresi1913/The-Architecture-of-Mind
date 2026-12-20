@@ -13,12 +13,14 @@ The repository is an active research program, not a settled or fully independent
 
 | Item | Current defensible status | Boundary |
 |---|---|---|
-| Dataset identity | OpenNeuro ds005684 v1.0.1 pinned to source commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`; DOI and BIDSVersion verified in the full-payload workflow | BIDS metadata identity is verified; complete T1w provenance for every analysis participant and a durable in-repository BOLD hash manifest remain pending |
+| Dataset identity | OpenNeuro ds005684 v1.0.1 pinned to source commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`; DOI/BIDSVersion, all 140 BOLD files, 140 event files, and 35 session-01 T1w inputs have provenance records | **PASS FOR PINNED INPUTS**; the original contrast workbook is unavailable, so exact reproduction of the original contrast matrix is not claimed |
 | Event TSV files | 140/140 audited; 11,340 Stim/Eval pairs reconciled; source task and preprocessing scripts retrieved and hashed | BIDS `Eval` is the post-evaluation reminder, not the rating-screen onset; one delayed reminder event is retained. Original `regressors.xlsm` contrast workbook is unavailable |
 | BOLD NIfTI payloads | 140/140 retrieved and SHA-256 hashed in clean GitHub-hosted jobs; 36.20 GiB; [full-cohort run 50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010) | Per-run hashes and geometry JSON/CSV are now committed under [ds005684 IR1.2 evidence](../experiments/replication/results/ds005684_ir1_2_evidence_2026-12-20/). Raw payloads are not committed to Git |
-| T1w payloads | Session-01 T1w for sub-01 retrieved for the preprocessing pilot | Full T1w acquisition/hash manifest for all 35 subjects (or the final n=31 primary cohort) is not yet complete; source v1.0.1 must be used |
+| T1w payloads | 35/35 session-01 run-01 T1w files retrieved, hashed and header-audited; all are 3-D 176×240×256 at 1-mm isotropic; [T1w provenance report](../experiments/replication/results/IR1.2-T1W-PROVENANCE-2026-12-20.md) | The session-01 selection is an independent, consistent input policy; it is not claimed to reproduce the investigators' undocumented exact T1 selection |
 | Canonical BIDS validation | **BLOCKED** | Custom structural checks and path-pattern checks do not substitute for canonical dataset-level validation |
 | BZ-248 behavioral statistics | **PROVISIONAL / NOT EXACTLY REPRODUCED** | Candidate reconstruction differs from target values; original estimand, pair set, aggregation, hue metric, split-half and bootstrap definitions remain unresolved |
+
+\n\nThe session-01 T1w provenance audit [50630776866](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630776866) passed 35/35. Its JSON, CSV and SHA-256 manifest are committed under [the evidence directory](../experiments/replication/results/ds005684_ir1_2_evidence_2026-12-20/t1w/). This closes G1 for the pinned BOLD/event/T1w inputs used by the independent reconstruction; it does not close G6 preprocessing or G9 preregistration freeze.
 
 ## Superseding task-timing and event-design update — 2026-12-20
 
@@ -55,7 +57,7 @@ The complete implementation-level findings and test-quality audit are preserved 
 
 | Gate | Required preflight evidence | Current status |
 |---|---|---|
-| G1 — Dataset/source identity | Pinned v1.0.1 snapshot, immutable BOLD/event/source manifests, and all input hashes (including T1w) verified | OPEN — 140 BOLD hashes and event/source evidence committed; full primary-cohort T1w hashes still pending |
+| G1 — Dataset/source identity | Pinned v1.0.1 snapshot; immutable BOLD, event/source, and T1w manifests; all declared input hashes verified | **PASS FOR PINNED INPUTS** — BOLD, event/source, and 35 session-01 T1w hashes are committed; exact original contrast workbook unavailable and not claimed |
 | G2 — Source/timing | Physical display, GLM impulse duration, BIDS event timing, TR, single discard, and Stim/Eval semantics reconciled | **PASS WITH SEMANTIC CORRECTION**; exact response-selection onset and original contrast workbook unavailable |
 | G3 — Geometry | All 140 current-snapshot BOLD headers audited; primary within-participant run-grid cohort fixed | **PASS FOR PRIMARY n=31; FOUR SECONDARY PARTICIPANTS BLOCKED** pending validated resampling |
 | G4 — Leakage | Masking and all feature selection fit inside training folds, or an independently justified anatomical mask is frozen; adversarial leakage tests pass | OPEN |

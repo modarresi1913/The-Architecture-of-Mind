@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -55,6 +56,9 @@ def main() -> int:
         if motion.shape != (N_SCANS, 6):
             errors.append(f"run-{run:02d}: motion shape {motion.shape}, expected {(N_SCANS, 6)}")
             continue
+        if not np.isfinite(motion).all():
+            errors.append(f"run-{run:02d}: motion file contains non-finite values")
+            continue
 
         for microtime_bin in MICROTIME_BINS:
             event_X, event_names, event_metrics = build_design(stim, reminder, microtime_bin)
@@ -72,7 +76,7 @@ def main() -> int:
                 "zero_motion_or_design_columns": ";".join(str(i) for i in metrics["zero_column_indices"]),
                 "event_only_condition_number": event_metrics["condition_number"],
                 "motion_file": str(motion_path),
-                "motion_sha256": __import__("hashlib").sha256(motion_path.read_bytes()).hexdigest(),
+                "motion_sha256": hashlib.sha256(motion_path.read_bytes()).hexdigest(),
                 "max_abs_translation_mm": [float(x) for x in np.max(np.abs(motion[:, :3]), axis=0)],
                 "max_abs_rotation_radians": [float(x) for x in np.max(np.abs(motion[:, 3:]), axis=0)],
                 "mean_sum_abs_translation_step_mm": float(np.mean(np.sum(np.abs(np.diff(motion[:, :3], axis=0)), axis=1))),

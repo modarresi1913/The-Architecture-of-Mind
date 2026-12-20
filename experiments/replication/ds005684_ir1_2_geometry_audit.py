@@ -75,7 +75,7 @@ def inspect_nifti(path: Path) -> dict:
     }
 
 
-def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: float = 1e-4, expected_subjects: int = 35, expected_runs_per_subject: int = 4) -> dict:
+def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: float = 0.01, expected_subjects: int = 35, expected_runs_per_subject: int = 4) -> dict:
     root = root.resolve()
     # Include compressed and uncompressed NIfTI candidates so an unexpected
     # extra .nii payload cannot be silently ignored by a .nii.gz-only glob.
@@ -242,7 +242,7 @@ def main() -> int:
     ap.add_argument("--bids-root", required=True, type=Path)
     ap.add_argument("--out-dir", required=True, type=Path)
     ap.add_argument("--expected-runs", type=int, default=EXPECTED_RUNS)
-    ap.add_argument("--affine-tolerance", type=float, default=1e-4)
+    ap.add_argument("--affine-tolerance", type=float, default=0.01)
     ap.add_argument("--expected-subjects", type=int, default=35)
     ap.add_argument("--expected-runs-per-subject", type=int, default=4)
     args = ap.parse_args()

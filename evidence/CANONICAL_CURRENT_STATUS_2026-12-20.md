@@ -125,7 +125,7 @@ The OpenNeuro mirror's `CHANGES` file states that v1.0.1 (2026-04-14) replaced T
 
 ### External sources and datasets
 - The source register contains 103 records: 38 external bibliographic/data/software sources and 65 internal/recovered research artifacts.
-- All 38 external records have current bibliographic-identity and access-level statuses. Twelve full texts were accessed; 26 are abstract/metadata-only. Claim-support assessment is explicitly narrower: 11 checked-supports, one checked-partial, seven abstract-only, and 19 not assessed.
+- All 38 external records have current bibliographic-identity and access-level statuses. Twelve full texts were accessed; 26 are abstract/metadata-only. Claim-support assessment is explicitly narrower: 12 checked-supports, one checked-partial, seven abstract-only, and 18 not assessed.
 - The source register corrects the Frankish (2016) and Tsuchiya & van Boxtel (2010) titles, adds missing DOIs, separates source identity/access/support, and distinguishes COGITATE Experiment 2 fMRI BIDS, fMRI raw, MEEG BIDS, MEEG raw, analysis-repository, and acquisition-code sources. No COGITATE archive download or decoder rerun is claimed.
 - OpenNeuro ds005684 v1.0.1 is the current pinned source. Its 2026-04-14 change log says T1w images for all 35 participants were replaced because v1.0.0 files were corrupted. Do not use v1.0.0 T1w payloads. The current acquisition record pins v1.0.1. The dataset has four BIDS sessions per participant with corresponding run labels.
 

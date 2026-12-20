@@ -294,6 +294,8 @@ The single superseding record for ds005684 acquisition, BZ-248, IR1.1, IR1.2 pre
 
 The latest adversarial review is recorded in [Formal Claims Self-Review — 2026-12-20](research/reviews/SELF_REVIEW_2026-12-20_FORMAL_CLAIMS.md), with the external-source bibliography audit in [Source Audit — 2026-12-20](evidence/SOURCE_AUDIT_2026-12-20.md) and the 65-record internal artifact reconciliation in [Internal Artifact Audit — 2026-12-20](evidence/INTERNAL_ARTIFACT_AUDIT_2026-12-20.md). T6 (BZ-022V.2) is **PROVED-IN-FRAMEWORK, conditional on Libkin (2004), Theorem 4.24**, with a finite construction regression; BZ-014 and BZ-253 remain **COMPUTED-UNVERIFIED**, not independently replicated. These audits do not change the unresolved status of E1, E2, E3, unrestricted Theorem 8.9, or the hard problem.
 
+Machine-readable 65-record audit: [internal-artifact-audit.csv](evidence/internal-artifact-audit.csv).
+
 **IR1.1 is a limited computational reconstruction, not a reproduction of the original neural analysis and not an independent replication.** Its decoding null is specific to its pipeline and does not establish absence of neural information or experience. The hard problem and E1/E2/E3 remain unresolved.
 
 

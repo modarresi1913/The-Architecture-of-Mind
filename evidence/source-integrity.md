@@ -101,16 +101,13 @@ When importing or referencing source material:
 
 ## 5. Source register
 
-The full source register is at [`source-register.csv`](source-register.csv). Each source has:
+The full source register is at [`source-register.csv`](source-register.csv). Each source has the bibliographic and provenance fields plus four distinct verification fields. The historical `legacy_verification_label` preserves the old mixed-status value for audit continuity; it is not a current verification conclusion.
 
-- Source ID
-- Full bibliographic reference
-- DOI or stable URL (if verified)
-- Publication year
-- Source type
-- Relevant claims
-- Verification status (VERIFIED or UNVERIFIED)
-- Notes
+- `bibliographic_identity_status`: whether author/title/publication/year/DOI identity has been checked against authoritative metadata.
+- `primary_source_access_status`: whether the primary source itself was accessed, not merely a citation or abstract.
+- `claim_support_status`: whether the cited material was checked against the exact attached claim.
+
+New or migrated rows default to `NOT_ASSESSED` until each dimension is actually checked. A DOI lookup alone does not establish claim support. `VERIFIED` in the legacy field must not be interpreted as current primary-source or claim-level verification.
 
 ---
 

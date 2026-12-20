@@ -71,7 +71,9 @@ def audit_run(path: Path, subject: str, run: str) -> dict:
             if s.get(field) != e.get(field):
                 pair_metadata_mismatches += 1
                 errors.append(f"pair_{i+1}_{field}_mismatch")
-        if s.get("duration") != "0" or e.get("duration") != "0":
+        if s.get("duration") != "0":
+            nonzero_durations += 1
+        if e.get("duration") != "0":
             nonzero_durations += 1
 
     in_window = [

@@ -95,4 +95,4 @@ SRC-BZ412,"BZ-412: determination/explanation distinction.",—,2026,research cha
 SRC-BZ413,"BZ-413: identity-warrant criteria.",—,2026,research chapter,CLM-BZ413,RECOVERED,—,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ414,"BZ-414: intrinsic-nature test (partial).",—,2026,research chapter,CLM-INTNAT,RECOVERED (partial),Incomplete; SYNTHESIS analysis in App. G,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ415,"BZ-415.",—,2026,research chapter,—,MISSING,Full text missing,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
-SRC-LIBKIN2004,"Libkin, L. (2004). Elements of Finite Model Theory. Springer, Berlin, Heidelberg.",https://doi.org/10.1007/978-3-662-07003-1,2004,book,CLM-T6,ADDED-2026-12-20,Publisher metadata checked; Chapter 4 covers locality and winning games; exact T6 theorem/application not checked,CONFIRMED,METADATA_ONLY,NOT_ASSESSED
+SRC-LIBKIN2004,"Libkin, L. (2004). Elements of Finite Model Theory. Springer, Berlin, Heidelberg.",https://doi.org/10.1007/978-3-662-07003-1,2004,book,CLM-T6,—,Publisher metadata checked; Chapter 4 covers locality and winning games; exact T6 theorem/application not checked,CONFIRMED,METADATA_ONLY,NOT_ASSESSED

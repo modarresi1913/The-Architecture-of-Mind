@@ -132,11 +132,14 @@ Every source in [`source-register.csv`](source-register.csv) records:
 
 - Source ID
 - Full bibliographic reference
-- DOI or stable URL (if verified)
+- DOI or stable URL
 - Publication year
 - Source type
 - Relevant claims
-- Verification status
+- `legacy_status_label` (historical only; not a current verification verdict)
+- Bibliographic identity status (`CONFIRMED`, `MISMATCH`, `NOT_ASSESSED`)
+- Primary-source access status (`FULL_TEXT_ACCESSED`, `ABSTRACT_OR_METADATA_ONLY`, `METADATA_ONLY`, `NOT_ACCESSED`, `MISSING`)
+- Claim-support status (`CHECKED_SUPPORTS`, `CHECKED_PARTIAL`, `CHECKED_CONTRADICTS`, `ABSTRACT_LEVEL_ONLY`, `NOT_ASSESSED`)
 - Notes
 
 Every replication in [`replication-status.csv`](replication-status.csv) records:

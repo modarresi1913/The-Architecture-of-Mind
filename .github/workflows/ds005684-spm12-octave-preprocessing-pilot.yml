@@ -8,6 +8,8 @@ on:
       - "experiments/replication/split_ds005684_sub01_for_spm.py"
       - "experiments/replication/spm_preprocess_sub01_octave.m"
       - "experiments/replication/qc_spm_preprocess_sub01.py"
+      - "experiments/replication/audit_ds005684_design_with_motion_sub01.py"
+      - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
   workflow_dispatch:
 
 permissions:
@@ -89,6 +91,15 @@ jobs:
             --out work/preprocessing-qc.json
           cat work/preprocessing-qc.json
 
+      - name: Screen corrected event design with actual SPM motion regressors
+        run: |
+          set -euo pipefail
+          python experiments/replication/audit_ds005684_design_with_motion_sub01.py \
+            --dataset-root work/bids-events \
+            --motion-root work \
+            --output-dir work/design-with-motion
+          cat work/design-with-motion/sub01-design-with-motion-summary.json
+
       - name: Upload outcome-blind preprocessing evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -97,6 +108,8 @@ jobs:
           path: |
             work/input-manifest.json
             work/preprocessing-qc.json
+            work/design-with-motion/*
+            work/input-manifest.json
             work/spm-preprocessing.log
             work/3D/wBrainmask.nii
             work/EPIs/1/rp_*.txt

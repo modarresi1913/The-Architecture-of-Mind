@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 import pyphi
-from pyphi.automorphism import are_structures_isomorphic, structure_signature
+from pyphi.automorphism import are_structures_isomorphic, structure_signature, substrate_automorphisms
 
 OUT = Path(__file__).resolve().parent / "results"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -92,9 +92,13 @@ def main() -> None:
         tpm = make_tpm(gates)
         group_order, group = symmetry_group_order(tpm)
         substrate = pyphi.Substrate(tpm=tpm, cm=CM, node_labels=("A", "B", "C"))
+        pyphi_group = substrate_automorphisms(substrate)
+        if len(pyphi_group) != group_order:
+            raise RuntimeError(f"Manual/PyPhi automorphism mismatch for {model_id}: {group_order} vs {len(pyphi_group)}")
         models[model_id] = {
             "gates": ",".join(gates),
             "group_order": group_order,
+            "pyphi_group_order": len(pyphi_group),
             "group": group,
             "tpm_sha256": hashlib.sha256(np.asarray(tpm, dtype="<f8").tobytes()).hexdigest(),
         }
@@ -117,6 +121,7 @@ def main() -> None:
                 "distinctions": sig[2],
                 "relations": sig[3],
                 "symmetry_group_order": group_order,
+                "pyphi_substrate_automorphism_order": len(pyphi_group),
                 "symmetry_group": ";".join("".join(map(str, p)) for p in group),
                 "tpm_sha256": models[model_id]["tpm_sha256"],
                 "structure_signature_sha256": signature_hash(analysis.ces),

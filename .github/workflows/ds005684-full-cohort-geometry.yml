@@ -9,7 +9,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 concurrency:
   group: ds005684-full-cohort-geometry-v2-${{ github.ref }}
@@ -50,6 +51,7 @@ jobs:
           git config --global user.name "Research Automation"
           git config --global user.email "research-automation@example.invalid"
           datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
+          git -C ds005684 fetch --tags --force
           git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
           test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
           python - <<'PY'
@@ -142,6 +144,11 @@ jobs:
     needs: [subject-audit]
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
       - name: Download all participant evidence
         uses: actions/download-artifact@v4
         with:
@@ -191,6 +198,14 @@ jobs:
               "interpretation":"Outcome-blind NIfTI header/geometry audit only. Geometry-blocked participants are excluded from direct voxelwise cross-run analysis pending validated registration/resampling. This is not neural decoding and does not establish consciousness."
           }
           Path("cohort-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          all_runs=[]
+          for p in sorted(root.rglob("geometry/geometry-run-audit.csv")):
+              with p.open(newline="") as f:
+                  all_runs.extend(list(csv.DictReader(f)))
+          if all_runs:
+              fields=sorted({k for row in all_runs for k in row})
+              with Path("cohort-run-audit.csv").open("w",newline="") as f:
+                  w=csv.DictWriter(f,fieldnames=fields); w.writeheader(); w.writerows(all_runs)
           print(json.dumps({k:v for k,v in summary.items() if k!="participants"},indent=2))
           if len(rows)!=expected:
               raise SystemExit("BLOCKED: not all 35 participant audit artifacts are present")
@@ -199,6 +214,31 @@ jobs:
           if passed+geometry_blocked!=expected:
               raise SystemExit("BLOCKED: participant statuses are not fully accounted for")
           PY
+
+      - name: Assemble durable repository evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          DEST="experiments/replication/results/ir1_2_geometry"
+          mkdir -p "$DEST"
+          cp cohort-summary.json "$DEST/" 2>/dev/null || true
+          cp cohort-run-audit.csv "$DEST/" 2>/dev/null || true
+          cp -a cohort-evidence "$DEST/" 2>/dev/null || true
+          find "$DEST" -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > "$DEST/SHA256SUMS"
+
+      - name: Commit complete cohort evidence to main
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/replication/results/ir1_2_geometry/
+          if git diff --cached --quiet; then
+            echo "No evidence changes to commit."
+          else
+            git commit -m "Publish ds005684 IR1.2 full-cohort geometry evidence"
+            git push origin HEAD:main
+          fi
 
       - name: Upload cohort summary
         if: always()

@@ -39,7 +39,7 @@ This ledger records the enforced epistemic status of every major research item i
 | BZ-282 (conditional no-uniqueness) | PROVED-IN-FRAMEWORK | — |
 | BZ-411 (symmetry-underdetermination dilemma) | PROVED-IN-FRAMEWORK (conditional) | — |
 | BZ-413 (twin-mapping underdetermination) | PROVED-IN-FRAMEWORK (conditional) | — |
-| BZ-022V.2 / Theorem T6 | **OPEN / NOT AUDITABLE FROM REPOSITORY** | The statement is present, but the canonical structures, operational property R, full reduction/proof, and exact external Hanf theorem pinpoint are absent. General background reference located; exact application not checked. |
+| BZ-022V.2 / Theorem T6 | **PROVED-IN-FRAMEWORK (conditional on threshold-Hanf Theorem 4.24)** | Full proof is now repository-visible; the exact bounded-degree threshold-equivalence result in Libkin (2004), Theorem 4.24, pp.58–59, is pinned. The finite construction regression is added; no phenomenal implication follows. |
 | BZ-014 interval correction | COMPUTED-UNVERIFIED | Recomputed by an in-edition script; independent rerun not documented. |
 | BZ-253 GLM design feasibility | COMPUTED-UNVERIFIED | BIDS events files; rank and condition computed in this edition; independent rerun and full reproducibility package not documented. |
 | Binding tetralemma (Cor 8.11) | CONDITIONAL | Depends on Theorem 8.9, L′, and phenomenal datum. |
@@ -185,7 +185,7 @@ These results validate only the repository checks and the coded finite mathemati
 | $J_{cut}$ definition | **Domain assumptions made explicit** | Finite nonempty coordinate alphabets, finite vertex set, and finite nonempty intervention family; counterfactual coordinate kernels must be defined for every state. |
 | P.14 | **Proof retained with scope fence** | The uniform TV perturbation assumption is on coordinate-marginal conditional kernels over common finite alphabets and interventions; it is not a bound on full joint kernels. |
 | H.1 and P.9 | **Full repository proofs exposed** | Both are free-predicate expansion arguments. They establish model-theoretic non-entailment only. |
-| T6 / BZ-022V.2 | **OPEN / NOT AUDITABLE FROM REPOSITORY** | Only the conclusion was present. Canonical structures, property $R$, proof/reduction, and exact Hanf locality theorem application were not. A general finite-model-theory reference was located but does not close these gaps. |
+| T6 / BZ-022V.2 | **PROVED-IN-FRAMEWORK (conditional on threshold-Hanf Theorem 4.24)** | The v1.5 PDF contained a full proof text that was not previously mirrored into the repository. The proof is now exposed, uses Libkin's bounded-degree threshold-equivalence theorem, and has a finite-grid neighborhood-multiplicity regression. It remains a finite-model-theoretic result only. |
 | Theorem 8.9 | **OPEN / NOT PROVED** | BZ-048 defeats an attempted exhaustiveness step; it does not refute the unrestricted theorem itself. The contrary sentence in `epistemic-status.md` has been corrected. |
 | BZ-014 and BZ-253 | **COMPUTED-UNVERIFIED** | Internal computation is not independent replication. The theorem register no longer promotes them to REPLICATED. |
 
@@ -199,7 +199,7 @@ No book files were changed. These corrections concern proof visibility, formal s
 - Markdown Link Check: **PASS** on current main head, run [50619278210](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50619278210).
 - ds005684 acquisition-safety tests: **PASS** on current main head, run [50619278167](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50619278167).
 
-These runs verify repository structure, internal links, and the existing acquisition-safety test suite. They do not independently verify sources, prove T6, reproduce BZ-014/BZ-253 independently, or validate a phenomenal bridge.
+These runs verify repository structure, internal links, and the existing acquisition-safety test suite. They do not independently verify all sources, reproduce BZ-014/BZ-253 independently, or validate a phenomenal bridge. T6 now has a conditional proof text and a dedicated finite-construction CI check; neither establishes a phenomenal bridge.
 
 
 ## Source and dataset provenance audit round 3 (2026-12-20)

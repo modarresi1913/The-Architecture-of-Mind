@@ -31,7 +31,7 @@ SRC-CHALMERS2018,"Chalmers, D. J. (2018). The meta-problem of consciousness. Jou
 SRC-ARC-COGITATE,"ARC-COGITATE consortium. Experiment 2 materials and pipeline repository Cogitate-consortium/cogitate-msp2.",https://doi.org/10.17617/1.nnma-zh62,2022,dataset+code,CLM-COGITATE-EXP2,VERIFIED,Sample DOI; full-data DOI 10.17617/1.2hd2-sa80; repository commit ff0a7dc6,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-OPENNEURO-DS005684,"OpenNeuro. Dataset ds005684 (color-similarity task; 35 participants; 4 runs; 9 colors).",https://openneuro.org/datasets/ds005684,2022,dataset,CLM-BZ248-BEHAVIORAL;CLM-DS005684-NIFTI;CLM-BZ253,VERIFIED,Versions v1.0.0 (journal citation) and v1.0.1 (project record); manifest of 140 BOLD files approximately 38.9 GB,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ012,"BZ-012: Audits (coreference and identification).",—,2026,research chapter,CLM-HID,RECOVERED,Expanded archive S002,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
-SRC-BZ014,"BZ-014: Partial Identification of a Latent Target.",—,2026,research chapter,CLM-BZ014,RECOVERED,Interval correction replicated,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
+SRC-BZ014,"BZ-014: Partial Identification of a Latent Target.",—,2026,research chapter,CLM-BZ014,RECOVERED,Interval correction recomputed internally; independent rerun not documented,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ018,"BZ-018: The Phenomenal Determination Principle.",—,2026,research chapter,CLM-CDG;CLM-RIEI,RECOVERED,Expanded archive S002,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ022,"BZ-022: Immanent Physical Realization and the Identity Challenge.",—,2026,research chapter,CLM-PR,RECOVERED,Expanded archive S002,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ022V2,"BZ-022V.2: Finite-State Observability and First-Order Definability Limit.",—,2026,research chapter,CLM-T6,RECOVERED,Theorem T6 conditional on Hanf locality,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
@@ -70,7 +70,7 @@ SRC-BZ235,"BZ-235: editorial stop-rule note.",—,2026,research chapter,—,RECO
 SRC-BZ237,"BZ-237: Cumulative integration gate.",—,2026,research chapter,—,RECOVERED,—,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ248,"BZ-248: Behavioral reconstruction statistics.",—,2026,research chapter,CLM-BZ248-BEHAVIORAL,RECOVERED,Spearman ~0.835; Pearson ~0.854; split-half ~0.891,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ252,"BZ-252: 40-regressor GLM specification.",—,2026,research chapter,—,RECOVERED,—,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
-SRC-BZ253,"BZ-253: GLM design feasibility.",—,2026,research chapter,CLM-BZ253,RECOVERED,Full-rank 140/140; median condition 4.39,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
+SRC-BZ253,"BZ-253: GLM design feasibility.",—,2026,research chapter,CLM-BZ253,RECOVERED,Internal rank/condition computation; independent rerun and full reproducibility package not documented,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ260,"BZ-260: COGITATE EXP2 audit (part 1).",—,2026,research chapter,CLM-COGITATE-EXP2,RECOVERED,—,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ263R,"BZ-263R: Rewritten Integrated Edition (corrected).",—,2026,research chapter,—,RECOVERED,Three versions; reconciliation open,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED
 SRC-BZ266_350,"BZ-266 through BZ-350 (76 identifiers).",—,2026,research chapters,—,MISSING,Not located; not reconstructed,NOT_ASSESSED,NOT_ASSESSED,NOT_ASSESSED

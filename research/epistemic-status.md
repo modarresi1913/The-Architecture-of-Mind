@@ -22,7 +22,7 @@ A result that has been independently reproduced from preserved artifacts (code, 
 - **What it establishes:** the result is reproducible under the documented procedure.
 - **What it does NOT establish:** that the result is correct in any deeper metaphysical sense, or that the procedure itself is sound.
 - **Promotion requirement:** independent rerun with preserved artifacts and hash verification.
-- **Example:** the BZ-014 cross-condition interval correction ($\pi_1 - \pi_2 \in [0.3333, 0.4286]$) was recomputed by script and is REPLICATED.
+- **Example:** No result is currently labelled REPLICATED in the formal/computational register. BZ-014 and BZ-253 have internal computations but no documented independent rerun, so they remain COMPUTED-UNVERIFIED.
 
 ### SUPPORTED
 

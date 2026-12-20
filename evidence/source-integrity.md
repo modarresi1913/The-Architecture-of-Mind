@@ -31,9 +31,9 @@ The following source limitations are recorded and must be respected:
 
 ### BZ-281–BZ-286
 
-- **Status:** Full original text not available in the current documented source inventory.
-- **Implication:** Do not reconstruct from titles or summaries.
-- **Current handling:** Listed in the source register as MISSING; recorded in crosswalk with `audit_status = unresolved-source`.
+- **Status:** Historical original source texts are not located. The v1.5 derivative PDF contains full reconstructed text for BZ-281 and a newly authored one-page formal supplement for BZ-282; BZ-283–BZ-286 appear only as summaries in the v1.5 integration register.
+- **Implication:** Do not treat the BZ-281/282 derivative text as byte-verified historical originals; do not promote BZ-283–286 summaries into full chapters.
+- **Current handling:** The aggregate source-register row is `MIXED`; see `internal-artifact-audit.csv`.
 
 ### BZ-415
 
@@ -57,18 +57,24 @@ The following source limitations are recorded and must be respected:
 
 ### BZ-266–BZ-350 (block, 76 identifiers)
 
-- **Status:** Not located in supplied corpus.
-- **Implication:** Recorded as MISSING; not reconstructed.
+- **Status:** Mixed. The v1.5 derivative PDF includes BZ-281/282 text, summaries for BZ-283–286 and BZ-290–306, full BZ-307, recovered BZ-313 and BZ-349 transcripts, and only the title/opening for BZ-350. Most historical full source chapters in this range remain unavailable.
+- **Implication:** Do not describe the entire range as uniformly missing, and do not treat summaries as recovered chapters.
+- **Current handling:** `MIXED` in the source register; all known exceptions are listed in `internal-artifact-audit.csv`.
 
 ### BZ-362–BZ-400 (block, 39 identifiers)
 
-- **Status:** Not located in supplied corpus.
-- **Implication:** Recorded as MISSING; not reconstructed.
+- **Status:** Mixed unresolved recovery. BZ-365/366 are reported in conversation history but verbatim bodies were not materialized; BZ-367R is partial design material; BZ-393 is cross-reference only; BZ-399 has conflicting retrieval evidence; BZ-400 is partial; remaining identifiers were not retrieved.
+- **Implication:** Do not treat the entire range as 39 verified missing chapters, and do not infer nonexistence from non-retrieval.
+- **Current handling:** `MIXED-RECOVERY` in the source register; see `internal-artifact-audit.csv`.
 
-### BZ-407
+### BZ-406–BZ-415 recovery notes
 
-- **Status:** Reported but not retrieved.
-- **Implication:** No content attributed.
+- **BZ-406:** Full recovered text is present in the v1.6 addendum and historical 947-page consolidation; it is absent from the v1.5 master. Its proposals are not completed validation.
+- **BZ-407:** Only a next-step/title reference was found; full body not retrieved.
+- **BZ-409–BZ-411:** Full theoretical drafts are present in the historical 947-page consolidation, not established chapters of the v1.5 master; proposed tests were not executed.
+- **BZ-412–BZ-413:** Complete conversation-recovery reconstructions, not primary-source originals.
+- **BZ-414:** Partial recovery only; subsequent completion is synthesis, not recovered original text.
+- **BZ-415:** No completed chapter text recovered.
 
 ### BZ-263R version reconciliation
 
@@ -101,10 +107,10 @@ When importing or referencing source material:
 
 ## 5. Source register
 
-The full source register is at [`source-register.csv`](source-register.csv). The external-source bibliography audit is recorded in [`SOURCE_AUDIT_2026-12-20.md`](SOURCE_AUDIT_2026-12-20.md): all 38 external entries have bibliographic-identity and access-level statuses, while claim-support assessment remains partial. Each source has three current verification dimensions; `legacy_status_label` is retained only as a historical mixed-status field. It may contain values such as VERIFIED, RECOVERED, SUMMARY-ONLY, or MISSING, and must not be read as a current source-verification verdict.
+The full source register is at [`source-register.csv`](source-register.csv). The external-source bibliography audit is recorded in [`SOURCE_AUDIT_2026-12-20.md`](SOURCE_AUDIT_2026-12-20.md): all 38 external entries have bibliographic-identity and access-level statuses, while claim-support assessment remains partial. The 65 internal/recovered artifact rows have a separate identity/presence/content-class audit in [`INTERNAL_ARTIFACT_AUDIT_2026-12-20.md`](INTERNAL_ARTIFACT_AUDIT_2026-12-20.md) and [`internal-artifact-audit.csv`](internal-artifact-audit.csv); that is not a full scientific claim audit or byte-level source verification. Each source has three current verification dimensions; `legacy_status_label` is retained only as a historical mixed-status field. It may contain values such as VERIFIED, RECOVERED, SUMMARY-ONLY, or MISSING, and must not be read as a current source-verification verdict.
 
 - `bibliographic_identity_status`: `CONFIRMED`, `MISMATCH`, or `NOT_ASSESSED`; checks author/title/publication/year/DOI against authoritative metadata.
-- `primary_source_access_status`: `FULL_TEXT_ACCESSED`, `ABSTRACT_OR_METADATA_ONLY`, `METADATA_ONLY`, `NOT_ACCESSED`, or `MISSING`.
+- `primary_source_access_status`: for external sources, `FULL_TEXT_ACCESSED`, `ABSTRACT_OR_METADATA_ONLY`, `METADATA_ONLY`, `NOT_ACCESSED`, or `MISSING`; for internal BZ artifacts, the field records the inspected content class (for example `FULL_TEXT_IN_RECONSTRUCTED_V1_5`, `SUMMARY_ONLY_IN_V1_5`, `RECOVERED_FULL_TRANSCRIPT`, `PARTIAL_RECOVERY_IN_HISTORICAL_947PDF`, `MIXED_RANGE_WITH_PARTIAL_AND_SUMMARY_EXCEPTIONS`, or `NOT_RECOVERED`). These internal labels describe the available derivative/recovery material, not proof that the original primary source was obtained.
 - `claim_support_status`: `CHECKED_SUPPORTS`, `CHECKED_PARTIAL`, `CHECKED_CONTRADICTS`, `ABSTRACT_LEVEL_ONLY`, or `NOT_ASSESSED`.
 
 New or migrated rows default to `NOT_ASSESSED` until each dimension is actually checked. A DOI lookup alone does not establish claim support. `ABSTRACT_LEVEL_ONLY` licenses only claims directly supported by the abstract, not details found only in the full text. A row is not fully source-verified unless its identity, access level, and claim-support status are all explicitly assessed at the level required by the attached claim.

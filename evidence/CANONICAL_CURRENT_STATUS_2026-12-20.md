@@ -111,3 +111,33 @@ The dedicated P.10 GitHub Actions run completed successfully: [run #4](https://g
 ## ds005684 version-integrity clarification (2026-12-20)
 
 The OpenNeuro mirror's `CHANGES` file states that v1.0.1 (2026-04-14) replaced T1w images for all 35 participants because the earlier files were corrupted. The current dataset record and acquisition register pin v1.0.1. Do not mix v1.0.0 T1w with v1.0.1 BOLD/events, and do not accept a T1w payload unless its source version ID is pinned to v1.0.1. The dataset mirror README describes four BIDS sessions per participant; the file paths carry corresponding `run-01` through `run-04` labels (one run per session). These labels should not be collapsed into a single ambiguous "four runs" metadata field.
+
+
+## Final formal, source, and provenance audit addendum (2026-12-20)
+
+### Formal claims
+- P.10's absorbing-state witness is retired. The symmetric noisy-copy finite witness is recorded with its exact matrix, stationary distribution, eigenvalues, absolute spectral gap, directed influences, and $J_{\mathrm{cut}}=2\varepsilon$. Its executable finite-model verifier passed in [GitHub Actions run #4](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50618519646). This is a mathematical consistency test, not independent replication or phenomenal evidence.
+- P.13 cut-direction notation is corrected; $J_{\mathrm{cut}}$ now states finite alphabets, finite vertex set, and finite nonempty intervention family. P.14 explicitly requires a common finite nonempty intervention family and a uniform TV bound on coordinate-marginal conditional kernels.
+- H.1 and P.9 now include full repository-visible model-theoretic proofs. They do not establish metaphysical zombie possibility or rule out an independently defended psychophysical bridge.
+- T6 / BZ-022V.2 is **OPEN / NOT AUDITABLE FROM THE REPOSITORY** until the canonical structures, operational property $R$, exact Hanf-locality theorem application, and complete reduction are supplied.
+- The unrestricted Theorem 8.9 remains **OPEN / NOT PROVED**. BZ-048 refutes an attempted exhaustiveness step, not the theorem itself.
+- BZ-014 and BZ-253 are **COMPUTED-UNVERIFIED**, not independently replicated.
+
+### External sources and datasets
+- The source register contains 103 records: 38 external bibliographic/data/software sources and 65 internal/recovered research artifacts.
+- All 38 external records have current bibliographic-identity and access-level statuses. Twelve full texts were accessed; 26 are abstract/metadata-only. Claim-support assessment is explicitly narrower: 11 checked-supports, one checked-partial, seven abstract-only, and 19 not assessed.
+- The source register corrects the Frankish (2016) and Tsuchiya & van Boxtel (2010) titles, adds missing DOIs, separates source identity/access/support, and distinguishes COGITATE Experiment 2 fMRI BIDS, fMRI raw, MEEG BIDS, MEEG raw, analysis-repository, and acquisition-code sources. No COGITATE archive download or decoder rerun is claimed.
+- OpenNeuro ds005684 v1.0.1 is the current pinned source. Its 2026-04-14 change log says T1w images for all 35 participants were replaced because v1.0.0 files were corrupted. Do not use v1.0.0 T1w payloads. The current acquisition record pins v1.0.1. The dataset has four BIDS sessions per participant with corresponding run labels.
+
+### CI snapshot
+Current main snapshot at this audit: `ac6378868a251f197b72ad04b48067c27011bcf2`.
+
+- P.10 finite-model verifier: PASS — [run #4](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50618519646).
+- CSV Structure Validation: PASS on the latest CSV-bearing commits — [source-register/COGITATE data rows](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620467388), [claim register](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620496908), and [replication register](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620501337).
+- Repository Consistency Check: PASS on current main — [run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620589058).
+- Markdown Link Check: PASS on current main — [run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620588895).
+- ds005684 acquisition-safety tests: PASS on current main — [run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620588925).
+
+These CI results verify code execution for the finite P.10 witness and repository structure, links, CSV shape, and acquisition-safety tests. They do not independently verify every source claim, close T6, reproduce the COGITATE decoder, validate IR1.1 independently, or establish E1, E2, E3, or a physical-to-phenomenal bridge.
+
+No book or chapter files were changed. The hard problem remains **UNRESOLVED**.

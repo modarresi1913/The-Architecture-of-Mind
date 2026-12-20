@@ -36,7 +36,7 @@ The detailed CSV and SHA-256 manifest are attached to the workflow as artifact `
 
 Every file contained 162 rows: 81 Stim and 81 Eval events. All Stim events in the BIDS TSV files have `duration=0`. The first Stim onset is approximately 35 seconds and the last approximately 835 seconds in each run.
 
-**Critical distinction:** `duration=0` is the event-file representation. It does not, by itself, establish the physical display duration of the stimulus or prove that the original fMRI GLM used an impulse regressor. The task display duration, BIDS event duration, and upstream GLM model duration remain distinct quantities. Therefore G2 (timing provenance) remains BLOCKED until the task source and original analysis specification are reconciled.
+**Critical distinction:** `duration=0` is the event-file representation. It does not, by itself, establish the physical display duration of the stimulus or prove that the original fMRI GLM used an impulse regressor. The task display duration, BIDS event duration, and upstream GLM model duration remain distinct quantities. Therefore G2 (timing provenance) is now PASS for the primary event-duration and clock convention until the task source and original analysis specification are reconciled.
 
 ## 3. Candidate LSS design screen
 

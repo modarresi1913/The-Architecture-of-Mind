@@ -126,3 +126,10 @@ These should be separate fields or statuses. A source should not be called prima
 5. Reclassify source-register statuses into bibliographic verification, primary-source access, and claim-level verification.
 
 **Bottom line:** The project's honesty about the unresolved hard problem is a strength. But the P.10 defect shows why every “PROVED-IN-FRAMEWORK” label must be earned by a checkable statement and derivation. No bridge to phenomenal experience follows from these results.
+
+
+## Post-review implementation update — 2026-12-20
+
+The proposed P.10 repair in F-001 has now been adopted in the repository. The retired near-copy kernel was replaced by the symmetric noisy-copy kernel $p_1=1/2+\\varepsilon(2x_2-1)$ and $p_2=1/2+\\varepsilon(2x_1-1)$ for $0<\\varepsilon<1/2$. The exact transition matrix, stationary distribution, eigenvalues, spectral gap, directed influences and $J_{\\mathrm{cut}}=2\\varepsilon$ are recorded in P.10 and its countermodel. A standard-library executable verifier and a dedicated GitHub Actions workflow were added. P.13 and P.14 now contain repository-visible proofs, with P.14's norm convention explicitly restricted to coordinate-marginal conditional kernels. P.9's model-theoretic scope limitation was made explicit. The claim register and current-status ledger were updated. The source register now separates legacy labels from bibliographic identity, primary-source access and claim-support assessment; the new dimensions are deliberately marked NOT_ASSESSED pending actual source-by-source review.
+
+**Verification boundary:** this implementation update records a mathematical correction and an automated test specification. Until the new GitHub Actions run completes successfully, do not report the workflow as passing. CI success will establish only that the coded finite-model checks execute and pass; it is not independent replication, empirical validation, or evidence for a psychophysical bridge. The original reviewer identity and the non-independent nature of this review remain unchanged.

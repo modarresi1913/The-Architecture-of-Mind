@@ -251,3 +251,8 @@ These checks validate repository/process structure and the finite construction r
 - Preliminary five-column candidate LSS design: 11,340 target-trial matrices, zero rank failures, maximum normalized condition number 3.34677. This is a feasibility screen only; G5 remains PARTIAL until the final nuisance model and all intended design choices are validated.
 - Run: [GitHub Actions 50623107673](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50623107673). Full report: [IR1.2 Event Design Audit](../experiments/replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md). Machine-readable aggregate: [event-design-summary.json](../experiments/replication/results/ir1_2_event_design_audit/event-design-summary.json).
 - No BOLD data or neural outcomes were analyzed. IR1.2 primary analysis remains BLOCKED.
+
+
+## IR1.2 timing provenance resolution — 2026-12-20
+
+G2 is **PASS for the primary timing convention**. Hirao et al. (2025), *Scientific Data* 12:389 ([DOI 10.1038/s41597-025-04511-0](https://doi.org/10.1038/s41597-025-04511-0)), specifies a 300-ms physical target display and 0-s duration for each of the 40 original fMRI GLM regressors. All 11,340 Stim rows in the pinned event TSVs also have duration 0. The acquisition configuration specifies TR=1 s and 30 initial volumes discarded; event onsets remain on the original run clock. IR1.2's primary model uses zero-duration impulses and applies the 30-volume discard once after convolution. The missing `regressors.xlsm` workbook prevents exact reproduction of the original contrast matrix, not resolution of the event duration. IR1.2 remains blocked by other gates.

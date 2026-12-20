@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Outcome-blind QC summary for the sub-01 SPM preprocessing pilot."""
+"""Outcome-blind, full-series QC for the sub-01 SPM preprocessing pilot.
+
+Every smoothed NIfTI header is opened and checked. This is a header/grid audit,
+not a voxelwise finite-value audit of all 3,328 image payloads.
+"""
 from __future__ import annotations
 
 import argparse
@@ -11,10 +15,10 @@ import nibabel as nib
 import numpy as np
 
 EXPECTED_VOLUMES = 832
-# SPM12 writes the requested MNI bounding box on a 2-mm grid. The z extent
-# [-70, 85] spans 155 mm, so SPM's inclusive grid contains 79 samples.
 EXPECTED_SHAPE = (79, 95, 79)
 EXPECTED_VOXELS = (2.0, 2.0, 2.0)
+AFFINE_ATOL = 1e-4
+FD_ROTATION_RADIUS_MM = 50.0
 
 
 def sha256(path: Path) -> str:
@@ -25,45 +29,101 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def validate_image_header(path: Path) -> tuple[np.ndarray, dict]:
+    """Open one image and validate its complete spatial header/grid."""
+    img = nib.load(str(path))
+    shape = tuple(int(x) for x in img.shape)
+    zooms = tuple(float(x) for x in img.header.get_zooms()[:3])
+    affine = np.asarray(img.affine, dtype=float)
+    if shape != EXPECTED_SHAPE:
+        raise ValueError(f"{path}: expected shape {EXPECTED_SHAPE}, found {shape}")
+    if len(zooms) != 3 or not np.all(np.isfinite(zooms)):
+        raise ValueError(f"{path}: invalid voxel sizes {zooms}")
+    if not np.allclose(zooms, EXPECTED_VOXELS, rtol=0, atol=1e-6):
+        raise ValueError(f"{path}: expected 2-mm voxels, found {zooms}")
+    if affine.shape != (4, 4) or not np.all(np.isfinite(affine)):
+        raise ValueError(f"{path}: invalid/non-finite affine")
+    if abs(float(np.linalg.det(affine[:3, :3]))) < 1e-8:
+        raise ValueError(f"{path}: singular spatial affine")
+    return affine, {
+        "file": path.name,
+        "shape": list(shape),
+        "voxel_sizes_mm": list(zooms),
+        "affine": affine.tolist(),
+        "bytes": path.stat().st_size,
+    }
+
+
+def power_framewise_displacement(motion: np.ndarray) -> np.ndarray:
+    """Power FD (mm): translation differences + 50-mm radius * rotation diffs."""
+    motion = np.asarray(motion, dtype=float)
+    if motion.ndim != 2 or motion.shape[1] != 6:
+        raise ValueError(f"Expected motion matrix with 6 columns, found {motion.shape}")
+    if motion.shape[0] < 2:
+        raise ValueError("At least two motion rows are required for FD")
+    if not np.all(np.isfinite(motion)):
+        raise ValueError("Motion parameters contain NaN or infinite values")
+    delta = np.abs(np.diff(motion, axis=0))
+    return np.sum(delta[:, :3], axis=1) + FD_ROTATION_RADIUS_MM * np.sum(delta[:, 3:], axis=1)
+
+
 def inspect_run(run_dir: Path, run: int) -> dict:
     images = sorted(run_dir.glob("swar*.nii"))
     if len(images) != EXPECTED_VOLUMES:
         raise ValueError(f"Run {run}: expected {EXPECTED_VOLUMES} smoothed volumes, found {len(images)}")
-    sample_paths = [images[0], images[-1]]
-    sample = []
-    for p in sample_paths:
-        img = nib.load(str(p))
-        shape = tuple(int(x) for x in img.shape)
-        zooms = tuple(float(x) for x in img.header.get_zooms()[:3])
-        if shape != EXPECTED_SHAPE:
-            raise ValueError(f"{p}: expected shape {EXPECTED_SHAPE}, found {shape}")
-        if any(abs(a - b) > 1e-6 for a, b in zip(zooms, EXPECTED_VOXELS)):
-            raise ValueError(f"{p}: expected 2-mm voxels, found {zooms}")
-        sample.append({
-            "file": p.name,
-            "shape": list(shape),
-            "voxel_sizes_mm": list(zooms),
-            "affine": np.asarray(img.affine, dtype=float).tolist(),
-            "bytes": p.stat().st_size,
-            "sha256": sha256(p),
-        })
+
+    reference_affine = None
+    first_record = last_record = None
+    max_affine_delta = 0.0
+    # Inspect every header, not just the first and last image. nib.load validates
+    # the NIfTI header and file mapping; image voxel payloads are not fully read.
+    for index, path in enumerate(images):
+        affine, record = validate_image_header(path)
+        if reference_affine is None:
+            reference_affine = affine
+            first_record = record
+        else:
+            delta = float(np.max(np.abs(affine - reference_affine)))
+            max_affine_delta = max(max_affine_delta, delta)
+            if delta > AFFINE_ATOL:
+                raise ValueError(f"{path}: affine differs from run reference by {delta}")
+        if index == len(images) - 1:
+            last_record = record
+
     rp_files = sorted(run_dir.glob("rp_*.txt"))
     if len(rp_files) != 1:
         raise ValueError(f"Run {run}: expected one motion file, found {[p.name for p in rp_files]}")
-    motion = np.loadtxt(rp_files[0])
+    motion = np.loadtxt(rp_files[0], dtype=float, ndmin=2)
     if motion.shape != (EXPECTED_VOLUMES, 6):
         raise ValueError(f"{rp_files[0]}: expected {(EXPECTED_VOLUMES, 6)}, found {motion.shape}")
+    if not np.all(np.isfinite(motion)):
+        raise ValueError(f"{rp_files[0]}: motion parameters contain NaN or infinite values")
+    fd = power_framewise_displacement(motion)
     return {
         "run": run,
         "smoothed_volumes": len(images),
-        "sample_images": sample,
+        "image_header_validation": "all 832 headers opened and checked",
+        "voxel_payload_validation": "not performed; this is a header/grid audit",
+        "first_image": first_record,
+        "last_image": last_record,
+        "max_within_run_affine_delta": max_affine_delta,
         "motion_file": rp_files[0].name,
         "motion_sha256": sha256(rp_files[0]),
         "motion_rows": int(motion.shape[0]),
         "motion_columns": int(motion.shape[1]),
+        "motion_all_finite": True,
         "max_abs_translation_mm": [float(x) for x in np.max(np.abs(motion[:, :3]), axis=0)],
         "max_abs_rotation_radians": [float(x) for x in np.max(np.abs(motion[:, 3:]), axis=0)],
-        "mean_framewise_translation_mm": float(np.mean(np.sum(np.abs(np.diff(motion[:, :3], axis=0)), axis=1))),
+        "framewise_displacement": {
+            "definition": "Power FD = sum(abs(delta translations)) + 50 mm * sum(abs(delta rotations in radians))",
+            "rotation_radius_mm": FD_ROTATION_RADIUS_MM,
+            "n_frames": int(fd.size),
+            "mean_mm": float(np.mean(fd)),
+            "median_mm": float(np.median(fd)),
+            "max_mm": float(np.max(fd)),
+            "n_gt_0_5mm": int(np.count_nonzero(fd > 0.5)),
+            "n_gt_1mm": int(np.count_nonzero(fd > 1.0)),
+        },
     }
 
 
@@ -73,20 +133,33 @@ def main() -> int:
     ap.add_argument("--out", required=True, type=Path)
     args = ap.parse_args()
     runs = [inspect_run(args.work_root / "EPIs" / str(r), r) for r in range(1, 5)]
+
+    affines = [np.asarray(r["first_image"]["affine"], dtype=float) for r in runs]
+    cross_run_affine_delta = max(
+        float(np.max(np.abs(a - affines[0]))) for a in affines[1:]
+    )
+    if cross_run_affine_delta > AFFINE_ATOL:
+        raise ValueError(f"Normalized run grids differ: max affine delta {cross_run_affine_delta}")
+
+    # The anatomical mask is produced at 1-mm resolution, whereas normalized
+    # EPI volumes are 2-mm. Validate it independently; do not compare grids.
     mask_path = args.work_root / "3D" / "wBrainmask.nii"
     if not mask_path.is_file():
         raise FileNotFoundError(mask_path)
     mask_img = nib.load(str(mask_path))
+    mask_affine = np.asarray(mask_img.affine, dtype=float)
+    mask_zooms = tuple(float(x) for x in mask_img.header.get_zooms()[:3])
+    if len(mask_img.shape) != 3 or not np.all(np.isfinite(mask_affine)):
+        raise ValueError("Anatomical mask has invalid dimensionality or affine")
+    if not np.all(np.isfinite(mask_zooms)) or not np.allclose(mask_zooms, (1, 1, 1), atol=1e-6, rtol=0):
+        raise ValueError(f"Expected 1-mm anatomical mask, found voxel sizes {mask_zooms}")
     mask = np.asanyarray(mask_img.dataobj)
+    if not np.all(np.isfinite(mask)):
+        raise ValueError("Anatomical mask contains NaN or infinite values")
     mask_voxels = int(np.count_nonzero(mask))
     if mask_voxels < 1000:
         raise ValueError(f"Anatomical mask unexpectedly small: {mask_voxels} voxels")
-    affines = [np.asarray(r["sample_images"][0]["affine"], dtype=float) for r in runs]
-    cross_run_affine_delta = max(
-        float(np.max(np.abs(a - affines[0]))) for a in affines[1:]
-    )
-    if cross_run_affine_delta > 1e-4:
-        raise ValueError(f"Normalized run grids differ: max affine delta {cross_run_affine_delta}")
+
     result = {
         "status": "PASS",
         "subject": "sub-01",
@@ -96,11 +169,13 @@ def main() -> int:
         "anatomical_mask": {
             "file": str(mask_path),
             "shape": list(mask_img.shape),
-            "voxel_sizes_mm": [float(x) for x in mask_img.header.get_zooms()[:3]],
+            "voxel_sizes_mm": list(mask_zooms),
             "nonzero_voxels": mask_voxels,
             "sha256": sha256(mask_path),
+            "grid_note": "1-mm anatomical grid; intentionally validated separately from 2-mm EPI grid",
         },
-        "normalized_cross_run_grid_max_affine_delta_mm": cross_run_affine_delta,
+        "normalized_cross_run_grid_max_affine_delta": cross_run_affine_delta,
+        "qc_scope": "All 3,328 smoothed-volume headers and all 4 motion matrices; image voxel payloads not exhaustively scanned.",
         "outcome_blind": True,
         "interpretation": "Preprocessing and QC only. No GLM, decoding, RSA, or neural outcome analysis was run.",
     }
@@ -110,8 +185,10 @@ def main() -> int:
         "status": result["status"],
         "runs": len(runs),
         "volumes_per_run": EXPECTED_VOLUMES,
+        "total_image_headers_checked": len(runs) * EXPECTED_VOLUMES,
         "mask_voxels": mask_voxels,
-        "cross_run_affine_delta_mm": cross_run_affine_delta,
+        "cross_run_affine_delta": cross_run_affine_delta,
+        "mean_fd_mm_by_run": [r["framewise_displacement"]["mean_mm"] for r in runs],
     }, indent=2))
     return 0
 

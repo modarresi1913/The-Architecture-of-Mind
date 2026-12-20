@@ -9,7 +9,9 @@ This directory holds formal results with their theorem-status register. Each res
 - [`H.1-conservative-extension.md`](H.1-conservative-extension.md) — Proposition H.1.
 - [`P.17-label-permutation.md`](P.17-label-permutation.md) — Proposition P.17.
 - [`P.9-ISRI-non-entailment.md`](P.9-ISRI-non-entailment.md) — Proposition P.9.
-- [`P.10-vanishing-coupling.md`](P.10-vanishing-coupling.md) — Proposition P.10 (corrected).
+- [`P.10-vanishing-coupling.md`](P.10-vanishing-coupling.md) — Proposition P.10 (audited finite-model correction).
+- [`verify_p10_vanishing_coupling.py`](verify_p10_vanishing_coupling.py) — standard-library executable checks for the P.10 kernel, stationary distribution, characteristic polynomial, influences and cut value.
+- [P.10 GitHub Actions workflow](../../.github/workflows/p10-vanishing-coupling.yml) — automated execution of the finite-model checks.
 - [`P.13-cut-influence.md`](P.13-cut-influence.md) — Proposition P.13.
 - [`P.14-perturbation-bound.md`](P.14-perturbation-bound.md) — Proposition P.14.
 - [`J.2-observational-equivalence.md`](J.2-observational-equivalence.md) — Proposition J.2.

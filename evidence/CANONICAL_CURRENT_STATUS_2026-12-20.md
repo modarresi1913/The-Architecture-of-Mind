@@ -13,10 +13,10 @@ The repository is an active research and audit infrastructure. It is not a settl
 
 | Item | Current defensible status | Boundary |
 |---|---|---|
-| Dataset identity | OpenNeuro ds005684 v1.0.1; source mirror commit and event-file manifest are recorded in the dataset record | Metadata identity is not analysis validation |
+| Dataset identity | OpenNeuro ds005684 v1.0.1; source mirror commit and event-file manifest are recorded in the dataset record | v1.0.0 T1w files were reported corrupted upstream; v1.0.1 replaces T1w for all 35 subjects. Current T1w payloads must be version-pinned to v1.0.1. Metadata identity is not analysis validation |
 | Event TSV files | 140/140 acquired and audited; per-file hashes and summaries are committed | Event QA is not a reproduction of published behavioral statistics |
 | BOLD NIfTI payloads | 140/140 recorded as SHA-256 verified against git-annex keys; 36.20 GiB | Verified on scratch storage; payloads are not committed to this repository; a clean independent rerun of the full acquisition/hash audit is not documented |
-| T1w payloads | 35 reported present in the acquisition audit | Same scratch-storage and independent-rerun limitations |
+| T1w payloads | 35 reported present in the acquisition audit; current source version is v1.0.1 | v1.0.1 contains the upstream replacement T1w files; v1.0.0 T1w payloads are invalidated. Same scratch-storage and independent-rerun limitations |
 | Canonical BIDS validation | **BLOCKED** | Custom structural checks and path-pattern checks do not substitute for canonical dataset-level validation |
 | BZ-248 behavioral statistics | **PROVISIONAL / NOT EXACTLY REPRODUCED** | Candidate reconstruction differs from target values; original estimand, pair set, aggregation, hue metric, split-half and bootstrap definitions remain unresolved |
 
@@ -107,3 +107,7 @@ The P.10 workflow's result must be read from its actual GitHub Actions run; no s
 ## Verification result update
 
 The dedicated P.10 GitHub Actions run completed successfully: [run #4](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50618519646). The job completed its `Verify finite two-bit kernel` step successfully. The related repository consistency check and acquisition-safety test also passed for the same source commit; CSV validation passed for the claim-register update, and Markdown link checks passed for the documentation updates. These are repository/infrastructure and finite-mathematical checks only. They are not independent replication, empirical validation, or evidence that ISRI is a correct theory of phenomenal consciousness.
+
+## ds005684 version-integrity clarification (2026-12-20)
+
+The OpenNeuro mirror's `CHANGES` file states that v1.0.1 (2026-04-14) replaced T1w images for all 35 participants because the earlier files were corrupted. The current dataset record and acquisition register pin v1.0.1. Do not mix v1.0.0 T1w with v1.0.1 BOLD/events, and do not accept a T1w payload unless its source version ID is pinned to v1.0.1. The dataset mirror README describes four BIDS sessions per participant; the file paths carry corresponding `run-01` through `run-04` labels (one run per session). These labels should not be collapsed into a single ambiguous "four runs" metadata field.

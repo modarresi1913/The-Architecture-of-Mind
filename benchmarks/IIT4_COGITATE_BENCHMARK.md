@@ -204,3 +204,8 @@ Experiment 005 adds independent symmetric output noise (`epsilon = 0.05` and `0.
 ### Verified numerical outputs
 
 The first completed numerical results, including the reference formalism comparison, deterministic matched-pair searches, and stochastic robustness search, are summarized in [the PyPhi results report](../experiments/phenomenality/PYPHI_IIT4_RESULTS.md). Raw CSV/JSON outputs are attached to the linked successful GitHub Actions run in that report.
+
+
+### Structure-level matching (Experiment 006)
+
+Experiment 006 compares PyPhi cause-effect structures up to node relabeling using `pyphi.automorphism.are_structures_isomorphic()`. It searches for B1-CES (isomorphic structures with different TPM symmetry-group orders) and B2-CES (same symmetry order with non-isomorphic structures). This is stronger than matching only scalar/count summaries, but PyPhi's documented `structure_signature` omits full repertoires and partitions; the protocol does not overstate it as unrestricted causal-object identity. [Protocol](../experiments/phenomenality/EXPERIMENT_006_CES_ISOMORPHISM.md).

@@ -132,6 +132,31 @@ Before freeze, specify and lock:
 
 The original pipeline's six nuisance regressors and preprocessing steps must be checked against the verified source files and paper. If required source assets (for example, external contrast workbook) are unavailable, record the missing dependency and do not claim a reproduction of the original pipeline.
 
+### 6.1 Source-parameter preprocessing implementation (pilot)
+
+An outcome-blind SPM12/Octave implementation has been added for a real-data sub-01 pilot:
+
+- [Volume split and multiband timing validation](../replication/split_ds005684_sub01_for_spm.py)
+- [SPM12 preprocessing batch](../replication/spm_preprocess_sub01_octave.m)
+- [Preprocessing/motion QC](../replication/qc_spm_preprocess_sub01.py)
+- [GitHub Actions workflow](../../.github/workflows/ds005684-spm12-octave-preprocessing-pilot.yml)
+- [Current pilot run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646)
+
+The candidate settings are taken from the pinned upstream preprocessing script:
+
+1. Retain volumes 31–862 after a single discard of volumes 1–30 (832 volumes/run).
+2. Realign all four runs together (SPM realign: quality 0.9, separation 4 mm, estimation FWHM 5 mm, register-to-mean, second-order estimation interpolation; reslice interpolation 4).
+3. Slice-time correct 45 slices at TR=1.0 s, TA=0.9777778 s, multiband-3 slice order, reference slice 1.
+4. Coregister the session-01 T1w to the run-01 mean EPI using normalized mutual information.
+5. Segment T1w with the SPM TPM six-tissue model and estimate deformation fields.
+6. Normalize T1/tissue maps to 1-mm MNI space and functional volumes to 2-mm MNI space using bounding box [-78, -112, -70] to [78, 76, 85].
+7. Smooth normalized functional images at 4-mm FWHM.
+8. Preserve the six realignment parameters per run for the GLM nuisance model; derive an anatomical mask from normalized GM+WM probability >0.1.
+
+The implementation currently normalizes the T1 and tissue maps and the functional runs; it omits the original script's additional normalized mean-EPI output because that image is not used by the proposed voxelwise GLM. This deviation is explicit and must remain documented.
+
+SPM12 r7771 and the official Octave compatibility patch have installed and compiled successfully. The real sub-01 preprocessing stage is currently running; **no preprocessing QC pass is claimed until the workflow completes and the output checks pass**. This is a one-subject pilot, not full-cohort preprocessing. The six motion regressors have not yet been added to the 56-column event-design screen.
+
 ## 7. Decoding and validation
 
 - Run-level condition beta patterns are labelled from the verified BIDS Stim color/report mapping, not inferred from filenames.

@@ -60,3 +60,16 @@ def test_missing_run_inventory_is_blocked(tmp_path):
     result = audit(tmp_path, expected_runs=4, expected_subjects=1)
     assert result["status"] == "BLOCKED"
     assert result["checks"]["complete_run_inventory"] is False
+
+
+def test_uneven_run_counts_across_subjects_are_blocked_even_if_total_is_correct(tmp_path):
+    for run in range(1, 4):
+        write_run(tmp_path, "sub-01", run)
+    for run in range(1, 6):
+        write_run(tmp_path, "sub-02", run)
+    result = audit(tmp_path, expected_runs=8, expected_subjects=2, expected_runs_per_subject=4)
+    assert result["status"] == "BLOCKED"
+    assert {x["subject"]: x["within_subject_grid_consistent"] for x in result["subjects"]} == {
+        "sub-01": False,
+        "sub-02": False,
+    }

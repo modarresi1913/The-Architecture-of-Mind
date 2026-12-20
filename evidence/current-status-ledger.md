@@ -190,3 +190,13 @@ These results validate only the repository checks and the coded finite mathemati
 | BZ-014 and BZ-253 | **COMPUTED-UNVERIFIED** | Internal computation is not independent replication. The theorem register no longer promotes them to REPLICATED. |
 
 No book files were changed. These corrections concern proof visibility, formal scope, and evidence/status consistency only.
+
+
+## CI outcome after formal/source audit round 2
+
+- CSV Structure Validation: **PASS** on the latest CSV-bearing commit (`bfe22d2a47c351a8e9c10d95914d6abbddd783ae`).
+- Repository Consistency Check: **PASS** on current main head (`3166dc914234b7275ac56e445616ad021a7ab4be`), run [50619278175](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50619278175).
+- Markdown Link Check: **PASS** on current main head, run [50619278210](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50619278210).
+- ds005684 acquisition-safety tests: **PASS** on current main head, run [50619278167](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50619278167).
+
+These runs verify repository structure, internal links, and the existing acquisition-safety test suite. They do not independently verify sources, prove T6, reproduce BZ-014/BZ-253 independently, or validate a phenomenal bridge.

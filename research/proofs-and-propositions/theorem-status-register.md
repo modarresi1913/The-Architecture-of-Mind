@@ -19,7 +19,7 @@ This register records the epistemic status, assumptions, proof location, and unr
 | 5.7R | Definability obstruction | PROVED-IN-FRAMEWORK | Automorphism of complete physical structure | App. A.6 | Non-converse for infinite structures |
 | P.13 / 8.4R | Positive cut influence | PROVED-IN-FRAMEWORK | Finite A, finite U | App. A.7 | — |
 | P.14 / 8.5R | Finite-kernel perturbation bound | PROVED-IN-FRAMEWORK | sup-norm kernel difference δ | App. A.8 | — |
-| P.10 / 8.3R | Vanishing-coupling witness (corrected) | PROVED-IN-FRAMEWORK | Two-bit ε-coupled family | App. A.9 | — |
+| P.10 / 8.3R | Vanishing-coupling witness (audited finite model) | PROVED-IN-FRAMEWORK | $0<\\varepsilon<1/2$; conditionally independent symmetric noisy-copy kernel; coordinate-marginal TV influence | `P.10-vanishing-coupling.md`; executable verifier + CI | Mathematical construction verified in CI; does not support a phenomenal bridge |
 | P.9 | ISRI non-entailment | PROVED-IN-FRAMEWORK | ISRI physical conditions + unconstrained E | App. A.10 | — |
 | 8.9R | Unrestricted law mimicry | PROVED-IN-FRAMEWORK | Identical observable kernels | App. A.13 | — |
 | 8.10R | Bridge non-identifiability | PROVED-IN-FRAMEWORK (conditional) | Physical interventions + screening-off | App. A.13 | — |
@@ -37,7 +37,7 @@ This register records the epistemic status, assumptions, proof location, and unr
 |---|---|---|---|---|
 | BZ-014 | Cross-condition interval correction | REPLICATED | Python script recompute | App. B.1 |
 | BZ-253 | GLM design feasibility | REPLICATED | BIDS events files; rank and condition computed | App. D.2 |
-| Two-bit family | Closed-form kernel analysis | REPLICATED | Analytic recomputation | App. B.2 |
+| Two-bit family | Closed-form kernel analysis | RECOMPUTED / CI-TESTED (not independent replication) | Executable finite-state verification in repository | `verify_p10_vanishing_coupling.py` |
 
 ## Open theorems
 

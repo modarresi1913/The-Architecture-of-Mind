@@ -17,9 +17,9 @@ This register records the epistemic status, assumptions, proof location, and unr
 | 5.6R | Orbit selector criterion | PROVED-IN-FRAMEWORK | Group action on H and X | App. A.4 | — |
 | BZ-048 | Dynamic counterexample | PROVED-IN-FRAMEWORK (counterexample) | C2 acting on X={0,1} | App. A.5 | — |
 | 5.7R | Definability obstruction | PROVED-IN-FRAMEWORK | Automorphism of complete physical structure | App. A.6 | Non-converse for infinite structures |
-| P.13 / 8.4R | Positive cut influence | PROVED-IN-FRAMEWORK | Finite A, finite U | App. A.7 | — |
-| P.14 / 8.5R | Finite-kernel perturbation bound | PROVED-IN-FRAMEWORK | sup-norm kernel difference δ | App. A.8 | — |
-| P.10 / 8.3R | Vanishing-coupling witness (audited finite model) | PROVED-IN-FRAMEWORK | $0<\\varepsilon<1/2$; conditionally independent symmetric noisy-copy kernel; coordinate-marginal TV influence | `P.10-vanishing-coupling.md`; executable verifier + CI | Mathematical construction verified in CI; does not support a phenomenal bridge |
+| P.13 / 8.4R | Positive cut influence | PROVED-IN-FRAMEWORK | Finite vertex set; finite nonempty intervention family; nonnegative directed weights | `P.13-cut-influence.md` | Graph-theoretic only; cut-direction notation aligned to edge convention |
+| P.14 / 8.5R | Finite-kernel perturbation bound | PROVED-IN-FRAMEWORK | Uniform TV bound δ on coordinate-marginal conditional kernels; common finite state alphabets and intervention set | `P.14-perturbation-bound.md` | Does not apply from a bound on full joint kernels without an additional argument |
+| P.10 / 8.3R | Vanishing-coupling witness (audited finite model) | PROVED-IN-FRAMEWORK | $0<\\varepsilon<1/2$; singleton intervention family; conditionally independent symmetric noisy-copy kernel; coordinate-marginal TV influence | `P.10-vanishing-coupling.md`; executable verifier + CI | Mathematical construction checked in CI; not independent replication and does not support a phenomenal bridge |
 | P.9 | ISRI non-entailment | PROVED-IN-FRAMEWORK | ISRI physical conditions + unconstrained E | App. A.10 | — |
 | 8.9R | Unrestricted law mimicry | PROVED-IN-FRAMEWORK | Identical observable kernels | App. A.13 | — |
 | 8.10R | Bridge non-identifiability | PROVED-IN-FRAMEWORK (conditional) | Physical interventions + screening-off | App. A.13 | — |
@@ -29,20 +29,21 @@ This register records the epistemic status, assumptions, proof location, and unr
 | BZ-282 | Conditional no-uniqueness | PROVED-IN-FRAMEWORK | Identical physical kernels + label symmetry | App. A.15 | — |
 | BZ-411 | Symmetry-underdetermination dilemma | PROVED-IN-FRAMEWORK (conditional) | Symmetry group G | App. A.16 | — |
 | BZ-413 | Twin-mapping underdetermination | PROVED-IN-FRAMEWORK (conditional) | Twin-mapping transformation | App. A.17 | — |
-| T6 (BZ-022V.2) | Finite-state observability | PROVED-IN-FRAMEWORK (conditional on Hanf locality) | Bounded-degree Hanf locality theorem | App. A.18 | External theorem's bibliographic version to verify |
 
-## Replicated results
+
+## Internal recomputations and automated checks (not independent replication)
 
 | ID | Name | Status | Verification | Location |
 |---|---|---|---|---|
-| BZ-014 | Cross-condition interval correction | REPLICATED | Python script recompute | App. B.1 |
-| BZ-253 | GLM design feasibility | REPLICATED | BIDS events files; rank and condition computed | App. D.2 |
-| Two-bit family | Closed-form kernel analysis | RECOMPUTED / CI-TESTED (not independent replication) | Executable finite-state verification in repository | `verify_p10_vanishing_coupling.py` |
+| BZ-014 | Cross-condition interval correction | COMPUTED-UNVERIFIED | Recomputed by an in-edition script; no independent rerun documented | App. B.1 |
+| BZ-253 | GLM design feasibility | COMPUTED-UNVERIFIED | BIDS events and internal rank/condition computation; no independent rerun documented | App. D.2 |
+| P.10 | Two-bit finite Markov witness | PROVED-IN-FRAMEWORK (finite mathematical construction) | Automated mathematical consistency checks; not empirical replication | `verify_p10_vanishing_coupling.py` |
 
-## Open theorems
+## Open or unauditable formal claims
 
 | ID | Name | Status | Required for resolution |
 |---|---|---|---|
+| T6 (BZ-022V.2) | Finite-state observability | **OPEN / NOT AUDITABLE FROM REPOSITORY** | Define the canonical structures and cycle property; state the exact bounded-degree and Hanf threshold/radius assumptions; cite the precise external theorem; expose and check the full reduction/proof. |
 | Thm 8.9 (unrestricted) | Conditional negative theorem | **OPEN / NOT PROVED** | (1) Proof covering dynamic selectors; OR (2) principled permanent narrowing; OR (3) counterexample to narrowed wording. |
 
 ## Conditional results

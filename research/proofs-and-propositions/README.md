@@ -34,7 +34,7 @@ This directory holds formal results with their theorem-status register. Each res
 | Theorem T6 (BZ-022V.2) | OPEN / NOT AUDITABLE FROM REPOSITORY |
 | Theorem 3.1 (invariance) | PROVED-IN-FRAMEWORK |
 | Theorem 4.1 (bounded self-model) | PROVED-IN-FRAMEWORK (conditional on equivariance) |
-| BZ-014 interval correction | REPLICATED (recomputed by script) |
-| BZ-253 GLM design feasibility | REPLICATED |
+| BZ-014 interval correction | COMPUTED-UNVERIFIED (internal recomputation; no independent rerun) |
+| BZ-253 GLM design feasibility | COMPUTED-UNVERIFIED (internal computation; no independent rerun) |
 | Theorem 8.9 (unrestricted) | **OPEN / NOT PROVED** |
 | 16×16 boundary computation | **COMPUTED-UNVERIFIED** |

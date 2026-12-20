@@ -139,6 +139,7 @@ An outcome-blind SPM12/Octave implementation has been added for a real-data sub-
 - [Volume split and multiband timing validation](../replication/split_ds005684_sub01_for_spm.py)
 - [SPM12 preprocessing batch](../replication/spm_preprocess_sub01_octave.m)
 - [Preprocessing/motion QC](../replication/qc_spm_preprocess_sub01.py)
+- [Outcome-blind design-with-motion screen](../replication/audit_ds005684_design_with_motion_sub01.py) (awaits the pilot's real motion files)
 - [GitHub Actions workflow](../../.github/workflows/ds005684-spm12-octave-preprocessing-pilot.yml)
 - [Current pilot run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646)
 

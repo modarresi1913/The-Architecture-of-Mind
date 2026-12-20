@@ -198,3 +198,12 @@ The primary paper (Hirao et al., 2025, *Scientific Data* 12:389, [DOI 10.1038/s4
 Therefore **G2 timing provenance is PASS for IR1.2's primary convention**: use zero-duration impulse regressors, preserve original event onsets, convolve on the original run clock, and discard the first 30 BOLD samples exactly once. The former IR1.1 hard-coded 3.5-s duration is retired. The external `regressors.xlsm` contrast workbook is not deposited, so exact reproduction of original contrast definitions remains unavailable; IR1.2 remains an independent reconstruction, not an exact reproduction.
 
 This closes G2 only. G1, G3, G4, final G5 design validation, G6, G7, full-pipeline G8, G9 and G10 remain open/partial. No primary neural outcome analysis is authorized.
+
+
+## IR1.2 geometry report reconciliation — 2026-12-20
+
+The implementation report was corrected on main at commit `331920edd64f9f83783cd0ea299c23d7021f9e23`. Its authoritative synthetic verification reference is GitHub Actions run [50625786393](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625786393), with 6/6 synthetic tests passing. The report's stale 4/4 count and earlier workflow reference are superseded by the correction.
+
+The following checks completed successfully on the preceding main snapshot `9044965602403d234935e88a67ce53b764695825`: Markdown Link Check [50625863258](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625863258), Repository Consistency Check [50625863274](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625863274), and ds005684 acquisition safety tests [50625863357](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625863357). These are prior-snapshot CI results; they are not represented as checks on the documentation-only correction commit.
+
+The full 140-run current-snapshot NIfTI header audit remains NOT RUN. G3 remains BLOCKED, participant inclusion/exclusion is not newly confirmed, and primary neural outcome analysis remains NOT AUTHORIZED. The geometry workflow still requires manual dispatch on the designated self-hosted runner with the pinned v1.0.1 BIDS payloads staged. No such dispatch capability is exposed by the currently available GitHub actions here.

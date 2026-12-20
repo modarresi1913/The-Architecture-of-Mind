@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Sixteen external records were checked against publisher, author, JSTOR, Springer, or PubMed records; eight accessible full-text articles were checked for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Twenty-one external records were checked against publisher, author, JSTOR, Springer, PubMed, OpenNeuro, ARC-Cogitate, and GitHub records; nine accessible full-text articles were checked for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;
@@ -132,6 +132,52 @@ Springer's record confirms Savvas Ioannou's “Monadic Panmentalism, the Hard Pr
 - Primary-source access: `FULL_TEXT_ACCESSED`.
 - Claim support: `CHECKED_SUPPORTS` for the paper's stated proposal, not for its success or truth.
 
+
+### SRC-HIRAO2025 — dataset paper checked against the current data mirror
+
+The full *Scientific Data* article, “A neuroimaging dataset during sequential color qualia similarity judgments with and without reports” (DOI 10.1038/s41597-025-04511-0), reports 35 participants and four sessions, and cites the original OpenNeuro dataset DOI v1.0.0. The current OpenNeuro mirror has advanced to v1.0.1.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `FULL_TEXT_ACCESSED`.
+- Claim support: `CHECKED_SUPPORTS` for dataset description and published task/data-collection details; not for any project-specific neural analysis or reanalysis.
+
+### SRC-OPENNEURO-DS005684 — version and manifest provenance corrected
+
+The OpenNeuro mirror's `dataset_description.json`, `CHANGES`, README, and recursive Git tree were checked. The initial v1.0.0 upload is dated 2024-12-03. Version v1.0.1 (2026-04-14) replaces T1w images for all 35 subjects because the earlier files were corrupted. The current mirror README reports 35 subjects, four sessions, 635 files, and 36.5 GB. The pinned tree contains 140 BOLD NIfTI entries, 35 T1w NIfTI entries, and 140 events TSV entries; NIfTI tree entries are git-annex/DataLad pointers, not proof of local payload presence.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `METADATA_ONLY` (dataset metadata, change log, README, and tree inventory; this audit did not download all imaging payloads).
+- Claim support: `CHECKED_PARTIAL` for the dataset identity, 35 participants, four BIDS sessions, and file inventory.
+- **Critical version rule:** do not use v1.0.0 T1w payloads. The current project acquisition record pins v1.0.1; the 35 T1w files must be version-ID pinned to v1.0.1. The published 2025 data paper cites v1.0.0 because that was the version available at publication.
+
+### SRC-ARC-COGITATE and SRC-COGITATE-FMRI-RAW2026 — data DOIs separated from code
+
+The ARC-Cogitate data-bundles page identifies:
+- DOI 10.17617/1.nnma-zh62 as the Experiment 2 fMRI BIDS data bundle (sample and all-data access).
+- DOI 10.17617/1.2hd2-sa80 as the Experiment 2 raw fMRI + behavior + eye-tracking bundle.
+
+These are dataset DOIs, not software-repository DOIs. The source register's previous entry incorrectly combined the BIDS data DOI with a description of a code repository. The row has been corrected, and the raw-data DOI is now a separate record.
+
+- Bibliographic identity: `CONFIRMED` from the official ARC-Cogitate data-bundles page.
+- Primary-source access: `METADATA_ONLY`; neither archive was downloaded in this audit.
+- Claim support: `NOT_ASSESSED` for the COGITATE decoding claim; the archive has not been downloaded and the decoder has not been rerun.
+
+### SRC-COGITATE-MSP2-REPO — repository scope discrepancy retained
+
+The GitHub repository metadata describes `Cogitate-consortium/cogitate-msp2` as “Cogitate Main Scientific Publication Experiment 2,” and the main tree contains E2-labelled analysis scripts. However, the README still says it contains code for “Main Scientific Paper 1 (MSP1),” names an older paper title, and says the publication DOI and dataset are not yet available. A commit cited in the project replication register (`ff0a7dc601b44495181941f208f09b542924eafb`) exists in this repository, but that does not resolve the README/metadata scope conflict.
+
+- Repository identity: `CONFIRMED`.
+- Primary-source access: `METADATA_ONLY` (repository metadata, README, branch list, and tree listing).
+- Claim support: `NOT_ASSESSED`; no code execution or independent analysis review was performed.
+
+### SRC-COGITATE-EXPCODE-REPO — Experiment 2 branches exist, but no execution is claimed
+
+The repository `Cogitate-consortium/cogitate-experiment-code` has branches `Exp2-Source` (commit `8cfa3e3a1a0616e5b1e61800335a4262a5d8b4ba`) and `Exp2-Release` (commit `09f8b206ba0b792a6da7e24553c57e005761ba4e`). The README still describes Experiment 2 branches as upcoming. The release tree contains a Unity release project; the source tree contains the corresponding project assets. This is acquisition/task software, not proof that the COGITATE decoding pipeline has been executed or reproduced.
+
+- Repository identity: `CONFIRMED`.
+- Primary-source access: `METADATA_ONLY` (README, branches, and tree listings).
+- Claim support: `NOT_ASSESSED`; no source execution or decoder reproduction was performed.
+
 ## Register policy after this audit
 
 - `CONFIRMED` means bibliographic identity only.
@@ -166,3 +212,9 @@ Springer's record confirms Savvas Ioannou's “Monadic Panmentalism, the Hard Pr
 - [Chalmers (2018) author-hosted paper](https://consc.net/papers/metaproblem.pdf)
 - [JSTOR: Shoemaker (1982)](https://www.jstor.org/stable/2026213)
 - [Springer: Ioannou (2026)](https://link.springer.com/article/10.1007/s11229-026-05697-5)
+- [Scientific Data: Hirao et al. (2025)](https://www.nature.com/articles/s41597-025-04511-0)
+- [OpenNeuro ds005684 version history](https://github.com/OpenNeuroDatasets/ds005684/blob/main/CHANGES)
+- [OpenNeuro ds005684 dataset metadata](https://github.com/OpenNeuroDatasets/ds005684/blob/main/dataset_description.json)
+- [ARC-Cogitate data bundles](https://www.arc-cogitate.com/data-bundles)
+- [Cogitate MSP2 repository](https://github.com/Cogitate-consortium/cogitate-msp2)
+- [Cogitate experiment-code repository](https://github.com/Cogitate-consortium/cogitate-experiment-code)

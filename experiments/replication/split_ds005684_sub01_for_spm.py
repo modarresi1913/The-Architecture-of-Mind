@@ -69,10 +69,23 @@ def split_run(bids_root: Path, work_root: Path, run: int) -> dict:
     stem = f"sub-{subject}_ses-{session}_task-color_run-{session}"
     gz_path = func / f"{stem}_bold.nii.gz"
     json_path = func / f"{stem}_bold.json"
+    events_path = func / f"{stem}_events.tsv"
     if not gz_path.is_file():
         raise FileNotFoundError(gz_path)
     if not json_path.is_file():
         raise FileNotFoundError(json_path)
+    if not events_path.is_file():
+        raise FileNotFoundError(events_path)
+
+    # Preserve the event table before the large DataLad checkout is removed.
+    # The downstream motion-aware design screen uses these exact pinned inputs.
+    event_out = (
+        work_root / "bids-events" / f"sub-{subject}" /
+        f"ses-{session}" / "func" / events_path.name
+    )
+    event_out.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(events_path, event_out)
+    event_hash = sha256(event_out)
 
     sidecar = check_slice_timing(json_path)
     raw_hash = sha256(gz_path)
@@ -121,6 +134,8 @@ def split_run(bids_root: Path, work_root: Path, run: int) -> dict:
         "first_retained_volume": N_DISCARD + 1,
         "last_retained_volume": N_VOLUMES,
         "slice_timing": sidecar,
+        "events_file": str(event_out),
+        "events_sha256": event_hash,
         "output_directory": str(out_dir),
     }
 

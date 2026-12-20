@@ -75,7 +75,7 @@ Subtracting 30 seconds from the event onsets *and* discarding the first 30 volum
 | Gate | Updated disposition | Reason |
 |---|---|---|
 | G1 — Estimand | OPEN | Primary estimand and group decision rule not frozen. |
-| G2 — Timing provenance | BLOCKED | All TSV Stim durations are zero, but task display duration and original GLM event duration are not yet reconciled from primary sources. |
+| G2 — Timing provenance | **PASS FOR IR1.2 TIMING (BOUNDED)** | The published task source specifies a 300-ms physical display and a 0-s fMRI GLM event regressor; all BIDS Stim rows encode duration 0; TR=1 s, 862 volumes, and one 30-volume discard on the original clock are reconciled. The original contrast workbook remains unavailable, so its exact contrasts are not reproduced. |
 | G3 — Geometry | BLOCKED | Current-snapshot affine/qform/sform and reference-space/resampling audit remains incomplete. |
 | G4 — Fold-local construction | PARTIAL TEST ONLY | Synthetic train-only primitives exist; full pipeline is not implemented. |
 | G5 — GLM design | PARTIAL, PROMISING SCREEN | 11,340 candidate matrices were full rank under the specified five-column approximation; final LSS/nuisance model is not frozen. |
@@ -87,6 +87,6 @@ Subtracting 30 seconds from the event onsets *and* discarding the first 30 volum
 
 ## 6. Decision
 
-**IR1.2 remains BLOCKED. No primary neural outcome analysis is authorized.**
+**IR1.2 remains BLOCKED overall. G2 is PASS FOR IR1.2 TIMING (bounded); all other required gates remain open or blocked. No primary neural outcome analysis is authorized.**
 
 The next highest-value task is to recover and verify the exact task timing and original GLM specification, then run the full participant/run design audit with the final prespecified nuisance model. Only after G2 and G5 are closed should the project proceed to spatial alignment and inference calibration. The current numerical result must not be used to select a duration or pipeline by outcome.

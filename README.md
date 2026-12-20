@@ -271,3 +271,6 @@ The current computational validation track is documented in [the IIT 4.0 / COGIT
 
 
 The state-robustness companion is documented in [Experiment 004](experiments/phenomenality/EXPERIMENT_004_NONZERO_STATE.md). The benchmark environment now pins PyPhi 2.0.0rc4 and NumPy 2.5.5; the workflow also records the full installed package set.
+
+
+The stochastic robustness stage is specified in [Experiment 005](experiments/phenomenality/EXPERIMENT_005_STOCHASTIC_ROBUSTNESS.md). It tests noisy TPMs at two levels and a shared reachable state, addressing the deterministic fixed-point limitation in Experiments 003–004.

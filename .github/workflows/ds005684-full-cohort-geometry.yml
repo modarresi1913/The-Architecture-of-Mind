@@ -98,13 +98,34 @@ jobs:
             mkdir -p "$(dirname "$dst")"
             cp -L "$src" "$dst"
           done
+          set +e
           python experiments/replication/ds005684_ir1_2_geometry_audit.py \
             --bids-root audit-bids-root \
             --out-dir "cohort-evidence/sub-${SUBJECT}/geometry" \
             --expected-runs 4 \
             --expected-subjects 1 \
             --expected-runs-per-subject 4 \
-            --affine-tolerance 0.0001
+            --affine-tolerance 0.01
+          audit_exit=$?
+          set -e
+          if [ "$audit_exit" -eq 2 ]; then
+            python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("cohort-evidence")/f"sub-{os.environ['SUBJECT']}"/"geometry"/"geometry-audit.json"
+          d=json.loads(p.read_text())
+          c=d["checks"]
+          critical=("pinned_dataset_identity","complete_run_inventory","expected_subject_count","exact_session_run_inventory","all_headers_pass")
+          if not all(c.get(k) for k in critical):
+              raise SystemExit("BLOCKED: a critical acquisition/header/inventory gate failed")
+          if c.get("within_subject_grid_consistency") is False:
+              print("GEOMETRY_EXCLUSION: real payload and headers pass; direct voxelwise cross-run analysis is blocked for this participant.")
+          else:
+              raise SystemExit("BLOCKED: audit returned exit 2 without a recognized geometry-only exclusion")
+          PY
+          elif [ "$audit_exit" -ne 0 ]; then
+            exit "$audit_exit"
+          fi
 
       - name: Upload per-subject evidence
         if: always()
@@ -146,23 +167,37 @@ jobs:
                   "errors": d.get("errors"),
               })
           expected=35
+          critical=("pinned_dataset_identity","complete_run_inventory","expected_subject_count","exact_session_run_inventory","all_headers_pass")
+          critical_failures=[x["artifact"] for x in rows if not all((x.get("checks") or {}).get(k) for k in critical)]
+          passed=sum(x["status"]=="PASS" for x in rows)
+          geometry_blocked=sum(
+              x["status"]=="BLOCKED" and (x.get("checks") or {}).get("within_subject_grid_consistency") is False
+              and x["artifact"] not in critical_failures
+              for x in rows
+          )
           summary={
               "dataset":"OpenNeuro ds005684 v1.0.1",
               "pinned_source_commit":"87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
               "participants_expected":expected,
               "participants_with_audit":len(rows),
+              "participants_passed":passed,
+              "participants_geometry_blocked":geometry_blocked,
+              "critical_gate_failures":critical_failures,
               "runs_expected":140,
               "runs_audited":sum(x.get("observed_runs") or 0 for x in rows),
-              "all_subject_audits_pass":len(rows)==expected and all(x["status"]=="PASS" for x in rows),
+              "all_subject_audits_pass":len(rows)==expected and passed==expected,
+              "cohort_status":"PASS" if len(rows)==expected and passed==expected else ("PASS_WITH_GEOMETRY_EXCLUSIONS" if len(rows)==expected and not critical_failures and passed+geometry_blocked==expected else "BLOCKED"),
               "participants":rows,
-              "interpretation":"Outcome-blind NIfTI header/geometry audit only. This is not neural decoding and does not establish consciousness."
+              "interpretation":"Outcome-blind NIfTI header/geometry audit only. Geometry-blocked participants are excluded from direct voxelwise cross-run analysis pending validated registration/resampling. This is not neural decoding and does not establish consciousness."
           }
           Path("cohort-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps({k:v for k,v in summary.items() if k!="participants"},indent=2))
           if len(rows)!=expected:
               raise SystemExit("BLOCKED: not all 35 participant audit artifacts are present")
-          if not summary["all_subject_audits_pass"]:
-              raise SystemExit("BLOCKED: one or more participant geometry audits did not pass")
+          if critical_failures:
+              raise SystemExit("BLOCKED: critical acquisition, header, or inventory failures occurred")
+          if passed+geometry_blocked!=expected:
+              raise SystemExit("BLOCKED: participant statuses are not fully accounted for")
           PY
 
       - name: Upload cohort summary

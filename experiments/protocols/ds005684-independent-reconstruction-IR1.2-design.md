@@ -50,8 +50,8 @@ If LSS is not viable, do not silently revert to the IR1.1 color-aggregated GLM. 
 
 IR1.1's hard-coded `STIM_DURATION=3.5` seconds is RETIRED and must not be reused. The primary source paper resolves the distinction that was previously ambiguous:
 
-- **Physical target-color display:** 300 ms (Hirao et al., 2025, Methods, “One-back color similarity judgment task”).
-- **Original fMRI GLM regressor duration:** 0 seconds. The paper states that the 40 time-locked regressors in each run (target colors, evaluation, reminder colors, and responses) each had duration 0; six head-motion parameters were nuisance covariates (Hirao et al., 2025, “Statistical analyses”).
+- **Physical target-color display:** 300 ms (Hirao et al., 2025, *Scientific Data* 12:389, Methods, “One-back color similarity judgment task”; [DOI: 10.1038/s41597-025-04511-0](https://doi.org/10.1038/s41597-025-04511-0)).
+- **Original fMRI GLM regressor duration:** 0 seconds. The paper states that the 40 time-locked regressors in each run (target colors, evaluation, reminder colors, and responses) each had duration 0; six head-motion parameters were nuisance covariates (Hirao et al., 2025, “Statistical analyses”; [DOI: 10.1038/s41597-025-04511-0](https://doi.org/10.1038/s41597-025-04511-0)).
 - **BIDS event duration:** all 11,340 Stim rows across all 140 event TSVs have `duration=0`, confirmed in the pinned v1.0.1 event/design audit.
 - **Acquisition clock:** upstream task configuration records TR=1 s, 862 volumes and 30 initial volumes discarded. The first Stim onset in the event TSVs is approximately 35 s. Onsets remain on the original run clock.
 

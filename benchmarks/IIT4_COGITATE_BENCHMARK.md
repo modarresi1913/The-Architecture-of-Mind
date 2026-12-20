@@ -189,3 +189,8 @@ The reference runner and the first finite matched-pair search are now implemente
 **Execution status:** implementation is committed, but no successful workflow run or result artifact has yet been verified. Therefore no numerical result from either PyPhi runner is claimed. See [Experiment 003 protocol](../experiments/phenomenality/EXPERIMENT_003_MATCHED_PAIRS.md).
 
 This small family is a software and counterexample search, not a phenomenal measurement, not a validation of H-SYM, and not a solution to E1/E2/E3.
+
+
+### State-robustness companion
+
+Experiment 004 repeats the exhaustive 27-network design with AND/OR/XNOR and the shared nonzero fixed point 111. It tests whether the zero `phi_system` values observed under the Experiment 003 state/family were specific to that choice. Its protocol is [here](../experiments/phenomenality/EXPERIMENT_004_NONZERO_STATE.md). Results are not reported until the combined pinned-environment workflow completes successfully.

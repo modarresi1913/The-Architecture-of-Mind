@@ -14,6 +14,7 @@ on:
       - "experiments/replication/test_qc_spm_preprocess_sub01.py"
   workflow_dispatch:
 
+# This workflow's push path filter intentionally includes the QC test and workflow itself.
 permissions:
   contents: read
 

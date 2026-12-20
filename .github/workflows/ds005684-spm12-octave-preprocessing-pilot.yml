@@ -109,7 +109,6 @@ jobs:
             work/input-manifest.json
             work/preprocessing-qc.json
             work/design-with-motion/*
-            work/input-manifest.json
             work/spm-preprocessing.log
             work/3D/wBrainmask.nii
             work/EPIs/1/rp_*.txt

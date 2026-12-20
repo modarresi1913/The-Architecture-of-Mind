@@ -194,3 +194,8 @@ This small family is a software and counterexample search, not a phenomenal meas
 ### State-robustness companion
 
 Experiment 004 repeats the exhaustive 27-network design with AND/OR/XNOR and the shared nonzero fixed point 111. It tests whether the zero `phi_system` values observed under the Experiment 003 state/family were specific to that choice. Its protocol is [here](../experiments/phenomenality/EXPERIMENT_004_NONZERO_STATE.md). Results are not reported until the combined pinned-environment workflow completes successfully.
+
+
+### Stochastic robustness stage
+
+Experiment 005 adds independent symmetric output noise (`epsilon = 0.05` and `0.15`) to the 27-network AND/OR/XOR family. Every TPM entry is strictly between zero and one, so the common state 011 is reachable in every model. The two formalisms are tested separately at each noise level (108 analyses). See [the protocol](../experiments/phenomenality/EXPERIMENT_005_STOCHASTIC_ROBUSTNESS.md). The workflow enforces the exact Python/package lock before uploading artifacts.

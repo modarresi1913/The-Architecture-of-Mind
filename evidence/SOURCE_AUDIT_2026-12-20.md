@@ -255,7 +255,7 @@ This completes the **bibliographic identity and access-level pass** over the ext
 - [Bernard Baars: *A Cognitive Theory of Consciousness*](https://bernardbaars.com/books-2/)
 - [MIT Press: Kim, *Mind in a Physical World*](https://mitpress.mit.edu/9780262112345/mind-in-a-physical-world/)
 - [JSTOR: Lewis (1966)](https://www.jstor.org/stable/2024524)
-- [Cambridge Core: Block (1995)](https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/on-a-confusion-about-a-function-of-consciousness/061422BF0C50C5FF00927F9B6E879413)
+- [DOI: Block (1995)](https://doi.org/10.1017/S0140525X00038188)
 - [JSTOR: Fine (1994)](https://www.jstor.org/stable/2214160)
 - [Open Library: Lewis, *On the Plurality of Worlds*](https://openlibrary.org/works/OL17980235W/On_the_plurality_of_worlds)
 - [Oxford Academic: Shoemaker, *Physical Realization*](https://academic.oup.com/book/7018)

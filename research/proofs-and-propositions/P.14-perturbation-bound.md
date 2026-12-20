@@ -7,7 +7,7 @@
 **PROVED-IN-FRAMEWORK (Lipschitz bound)**
 
 ## Statement
-Let $A$ be finite and $U$ be a common nonempty intervention set. For each $u\in U$, state $x$, and coordinate $i\in A$, let $K_i^u(\cdot\mid x)$ and $\widetilde K_i^u(\cdot\mid x)$ be the one-coordinate next-state marginal distributions on the same finite state alphabet. Suppose
+Let $A$ be finite and $U$ be a common finite nonempty intervention set. For each $u\in U$, state $x$, and coordinate $i\in A$, let $K_i^u(\cdot\mid x)$ and $\widetilde K_i^u(\cdot\mid x)$ be the one-coordinate next-state marginal distributions on the same finite state alphabet. Suppose
 $$\sup_{u\in U,\,x,\,i\in A}\left\|K_i^u(\cdot\mid x)-\widetilde K_i^u(\cdot\mid x)\right\|_{TV}\le\delta.$$
 Then, using the definition in [Jcut-definition.md](Jcut-definition.md),
 $$\left|J_{\mathrm{cut}}(K)-J_{\mathrm{cut}}(\widetilde K)\right|\le 2|A|(|A|-1)\delta.$$

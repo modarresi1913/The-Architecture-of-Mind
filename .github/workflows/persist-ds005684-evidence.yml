@@ -70,12 +70,12 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git rebase origin/main
           git add experiments/replication/results/ds005684_ir1_2_evidence_2026-12-20
           if git diff --cached --quiet; then
             echo "Evidence already persisted; no commit needed."
             exit 0
           fi
-          git fetch origin main
-          git rebase origin/main
           git commit -m "Persist ds005684 IR1.2 geometry and timing evidence"
           git push origin HEAD:main

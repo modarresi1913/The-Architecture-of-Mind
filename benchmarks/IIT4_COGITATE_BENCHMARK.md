@@ -165,3 +165,12 @@ Abandon the proposed bridge claim if the candidate descriptor is reducible to al
 ## 8. Scope note
 
 This document is a benchmark specification and critical literature-to-project comparison. It does not claim that PyPhi was executed, that COGITATE data were reanalysed, or that a new theory was validated. The next computational deliverable should be the pinned, reproducible Stage A/B comparison—not another unconstrained toy experiment and not a new book chapter.
+
+
+## 9. PyPhi execution baseline and formalism-version correction
+
+The executable reference baseline now lives in [`benchmarks/pyphi-reference/`](pyphi-reference/README.md), with a GitHub Actions workflow at [`.github/workflows/pyphi-reference-benchmark.yml`](../.github/workflows/pyphi-reference-benchmark.yml).
+
+**Version precision:** current PyPhi documentation distinguishes `IIT_4_0_2023` from `IIT_4_0_2026`. The latter incorporates a subsequent formalism update, including the intrinsic-information requirement for system integrated information. These are not interchangeable labels. The benchmark therefore runs both formalisms on the exact same published example, state, and candidate subset, and records the resolved PyPhi version.
+
+The repository does not yet claim numerical outputs from this run. Those claims require a successful Actions run and its uploaded raw-results artifact. The executable baseline is a software/reproducibility check; it is not yet the matched-system test described in Sections 4B–4D.

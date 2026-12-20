@@ -143,3 +143,10 @@ This section supersedes earlier dated statements in this ledger that ds005684 BO
 The IR1.1 results do **not** establish that the brain lacks color information, that experience is absent, or that any phenomenal target is solved. Four participants have unresolved affine/voxel-index correspondence limitations; the common-mask method, 50-vs-200 permutation deviation, 3.5-second duration assumption, and absent motion regressors remain documented. See `experiments/replication/results/ds005684-independent-reconstruction-ir1_1/ir1.1-methodological-audit.md`.
 
 **E1, E2, E3 and the hard problem remain OPEN / UNRESOLVED.**
+
+
+---
+
+## Canonical current evidence record (2026-12-20)
+
+For the current, reconciled ds005684 acquisition, IR1.1, IR1.2 preflight, and CI status, see **[Canonical Current Evidence Status — 2026-12-20](CANONICAL_CURRENT_STATUS_2026-12-20.md)**. This dated record supersedes conflicting earlier status statements while preserving them as historical entries. Do not treat IR1.1 as a reproduction or independent replication; its null findings are pipeline-specific. E1, E2, E3, and the hard problem remain unresolved.

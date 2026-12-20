@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This audit covers the full external-source subset of `source-register.csv`: all 38 external records were checked for bibliographic identity and assigned an explicit primary-source access level. Thirteen full texts were accessed. Eleven have a checked supporting claim; one (Russell 1927) is recorded as full-text-accessed but its attached claim support remains NOT_ASSESSED. This is not a full claim-by-claim support audit. The 65 internal/recovered records have a separate identity/presence/content-class audit in [INTERNAL_ARTIFACT_AUDIT_2026-12-20.md](INTERNAL_ARTIFACT_AUDIT_2026-12-20.md); that separate audit is not a full scientific claim audit or byte-level source verification. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This audit covers the full external-source subset of `source-register.csv`: all 38 external records were checked for bibliographic identity and assigned an explicit primary-source access level. Thirteen full texts were accessed. Across all 38 external records, claim-support statuses are 12 `CHECKED_SUPPORTS`, one `CHECKED_PARTIAL`, seven `ABSTRACT_LEVEL_ONLY`, and 18 `NOT_ASSESSED`; one full-text-accessed record (Russell 1927) remains `NOT_ASSESSED` for its attached claim. This is not a full claim-by-claim support audit. The 65 internal/recovered records have a separate identity/presence/content-class audit in [INTERNAL_ARTIFACT_AUDIT_2026-12-20.md](INTERNAL_ARTIFACT_AUDIT_2026-12-20.md); that separate audit is not a full scientific claim audit or byte-level source verification. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;

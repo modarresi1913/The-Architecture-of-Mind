@@ -12,5 +12,8 @@ For any nonempty physical model class admitting at least one system with $C(A)$ 
 ## Proof
 See Technical Appendix A.10.
 
+## Scope limitation
+This is model-theoretic non-entailment only, in a language where the phenomenal predicate is unconstrained. It does not show that a complete physical theory plus an independently motivated bridge cannot entail phenomenal facts, and it does not establish metaphysical zombie possibility.
+
 ## Cross-references
 - [`../hypotheses/ISRI.md`](../hypotheses/ISRI.md)

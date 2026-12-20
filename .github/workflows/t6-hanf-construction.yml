@@ -1,0 +1,28 @@
+name: T6 Threshold-Hanf Construction Check
+
+on:
+  push:
+    paths:
+      - "research/proofs-and-propositions/BZ-022V.2-definability.md"
+      - "research/proofs-and-propositions/verify_t6_hanf_construction.py"
+      - ".github/workflows/t6-hanf-construction.yml"
+  pull_request:
+    paths:
+      - "research/proofs-and-propositions/BZ-022V.2-definability.md"
+      - "research/proofs-and-propositions/verify_t6_hanf_construction.py"
+      - ".github/workflows/t6-hanf-construction.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run finite neighborhood multiplicity regression
+        run: python research/proofs-and-propositions/verify_t6_hanf_construction.py

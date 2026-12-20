@@ -65,3 +65,19 @@ These are finite computational probes. They do not measure phenomenal experience
 The workflow also runs `experiment_006_ces_isomorphism.py`, which compares every pair in the deterministic 27-network family under both IIT 4.0 formalisms using PyPhi's `are_structures_isomorphic()` API. This tests B1-CES (isomorphic structures, different TPM symmetry-group orders) and B2-CES (same symmetry order, non-isomorphic structures), a stronger comparison than the scalar/count summaries in Experiments 003–005.
 
 The documented `structure_signature` omits full repertoires and partitions, so this is not unrestricted identity of all causal objects. See [Experiment 006 protocol](../../experiments/phenomenality/EXPERIMENT_006_CES_ISOMORPHISM.md).
+
+
+## Experiment 007 — four-node stochastic ring
+
+The next stage moves beyond three nodes. It exhausts the 81 assignments of AND/OR/XOR update rules on a four-node ring up to dihedral relabeling (21 representatives), applies symmetric output noise `epsilon=0.10), and analyzes the common reachable state `0101` under both IIT 4.0 formalisms.
+
+Unlike Experiment 006, the primary descriptor is the **complete TPM-preserving permutation-group action up to conjugacy**, not merely its order. It searches:
+- B1-full-action: isomorphic PyPhi CES signatures but different complete group actions.
+- B2-full-action: identical complete group actions up to relabeling but non-isomorphic CES signatures.
+- B2-order as a separately reported, weaker control.
+
+The script cross-checks each group order against PyPhi's `substrate_automorphisms()`, then performs 42 analyses and 420 pairwise CES comparisons if all assertions pass. Results are not reported until a successful workflow artifact exists.
+
+Protocol: [Experiment 007](../../experiments/phenomenality/EXPERIMENT_007_FOUR_NODE_STOCHASTIC_RING.md).
+
+As before, this is a finite abstract model family. The ring automorphisms are not thereby physical symmetries, and PyPhi CES signatures are not phenomenal measurements.

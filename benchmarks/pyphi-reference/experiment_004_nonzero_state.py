@@ -176,7 +176,7 @@ def main() -> None:
         writer.writerows(rows)
 
     result = {
-        "experiment": "003_three_node_boolean_nonzero_state_robustness",
+        "experiment": "004_three_node_boolean_nonzero_state_robustness",
         "pyphi_version": getattr(pyphi, "__version__", "unknown"),
         "network_count": 27,
         "formalism_count": len(FORMALISMS),
@@ -192,7 +192,7 @@ def main() -> None:
         "B2_same_symmetry_order_pairs": matched_b2,
         "limitations": [
             "Three binary nodes and a deliberately restricted 27-network family.",
-            "The state 000 is a fixed point for every gate assignment in this family.",
+            "The state 111 is a fixed point for every gate assignment in this family.",
             "B1 matches only the declared scalar/count summary, not the full cause-effect structure.",
             "Equal group order is weaker than equality of the full transformation group representation.",
             "Graph/TPM automorphisms are not automatically physical or gauge symmetries.",

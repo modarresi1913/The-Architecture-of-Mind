@@ -62,13 +62,14 @@ No IR1.2 primary outcome should be computed, inspected, or reported before the g
 
 ## CI and repository checks
 
-The 2026-12-19 audit recorded failures for Markdown Link Check and CSV Structure Validation on commit `d65b2606c3624568435b04f010021dd51640f9b5`. Later visible GitHub Actions runs on 2026-12-20 show:
-- Repository Consistency Check #176: **success**.
-- Markdown Link Check #104: **success**.
-- ds005684 acquisition safety tests #106: **success**.
-- PyPhi IIT 4.0 reference benchmark #27: **success**.
+The 2026-12-19 audit recorded failures for Markdown Link Check and CSV Structure Validation on commit `d65b2606c3624568435b04f010021dd51640f9b5`. The precise defects have since been identified and the current checks rerun:
+- **CSV Structure Validation #32:** success on current commit `f560187fb8af1989eef1453c5469a590d7ec2004`. The immediate failure on run #31 was an empty CSV record introduced between existing and appended rows; it has been removed. The older 19 December failures were caused by unquoted commas in bracketed dimension arrays in two replication-register fields; those rows are now quoted correctly in the current CSV.
+- **Repository Consistency Check #184:** success on current commit `f560187fb8af1989eef1453c5469a590d7ec2004`.
+- **Markdown Link Check #109:** success on commit `200ab979f82ed974402ceaa8a83609fb4b276b7b`; the subsequent change to the CSV file did not modify Markdown content.
+- **ds005684 acquisition safety tests #114:** in progress at the time of this record update; the preceding run #112 succeeded.
+- **PyPhi IIT 4.0 reference benchmark #27:** success on commit `bc5c41700ac8198d524a7016435059361e528cb2`.
 
-The CSV Structure Validation failure on 2026-12-19 remains part of the historical audit trail. The recent run list inspected for this record did not show a subsequent CSV-validation run, so CSV CI is **NOT YET CERTIFIED GREEN** by a post-audit run. A successful current CSV validation run is required before describing all CI as green.
+The historical failures remain visible in the audit trail; they are not erased. The current CSV and Markdown checks have passed, and repository consistency has passed on the current main commit. Acquisition safety is not to be called green until its current run completes.
 
 These checks demonstrate repository/process integrity only. They do not validate the philosophical premises, neural interpretation, or hard-problem solution.
 

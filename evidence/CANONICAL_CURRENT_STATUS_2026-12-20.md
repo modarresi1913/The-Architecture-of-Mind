@@ -96,3 +96,10 @@ Do not label a formal result as unrestrictedly proved when its quantifier domain
 The repository is a promising, open, self-correcting research platform. Its current evidence base still contains unresolved provenance, preprocessing, spatial, inferential, and independent-replication limitations. No empirical result in this record establishes E1, E2, E3, or a physical-to-phenomenal bridge. The hard problem remains **UNRESOLVED**.
 
 **Supersession rule:** All top-level status summaries for ds005684 must link to this record and must not present older statements without an explicit historical/superseded label.
+
+
+## Formal-claim audit addendum (2026-12-20)
+
+P.10's earlier alleged correction was found to be incomplete: the repository still contained the absorbing-state kernel $p_i=1-\\varepsilon+\\varepsilon x_j$. That family is now explicitly RETIRED. The adopted finite witness uses $p_1=1/2+\\varepsilon(2x_2-1)$ and $p_2=1/2+\\varepsilon(2x_1-1)$, with $0<\\varepsilon<1/2$ and conditionally independent coordinate updates. Its exact transition matrix, stationary distribution, eigenvalues $1,0,4\\varepsilon^2,-2\\varepsilon$, absolute spectral gap $1-2\\varepsilon$, directed influences $2\\varepsilon$, and $J_{\\mathrm{cut}}=2\\varepsilon$ are recorded in P.10. An executable verifier and dedicated CI workflow have been added. P.13 and P.14 now expose their proofs in the repository; P.14 explicitly bounds coordinate-marginal conditional kernels, not full joint kernels. P.9's scope has been narrowed to model-theoretic non-entailment. The claim register and current-status ledger have been updated.
+
+The P.10 workflow's result must be read from its actual GitHub Actions run; no success is claimed in this addendum. Even a passing run is only an automated mathematical consistency check, not independent replication, empirical validation, or support for the ISRI phenomenal identity. E1, E2, E3 and the hard problem remain unresolved.

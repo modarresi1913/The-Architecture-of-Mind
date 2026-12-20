@@ -69,15 +69,18 @@ The documented `structure_signature` omits full repertoires and partitions, so t
 
 ## Experiment 007 — four-node stochastic ring
 
-The next stage moves beyond three nodes. It exhausts the 81 assignments of AND/OR/XOR update rules on a four-node ring up to dihedral relabeling (21 representatives), applies symmetric output noise `epsilon=0.10), and analyzes the common reachable state `0101` under both IIT 4.0 formalisms.
+The next stage moves beyond three nodes. It exhausts the 81 assignments of AND/OR/XOR update rules on a four-node ring up to dihedral relabeling (21 representatives), applies symmetric output noise `epsilon=0.10`, and analyzes the common reachable state `0101` under both IIT 4.0 formalisms.
 
 Unlike Experiment 006, the primary descriptor is the **complete TPM-preserving permutation-group action up to conjugacy**, not merely its order. It searches:
 - B1-full-action: isomorphic PyPhi CES signatures but different complete group actions.
 - B2-full-action: identical complete group actions up to relabeling but non-isomorphic CES signatures.
 - B2-order as a separately reported, weaker control.
 
-The script cross-checks each group order against PyPhi's `substrate_automorphisms()`, then performs 42 analyses and 420 pairwise CES comparisons if all assertions pass. Results are not reported until a successful workflow artifact exists.
+The script cross-checks each group order against PyPhi's `substrate_automorphisms()`, then performs 42 analyses and 420 pairwise CES comparisons if all assertions pass. The verified outcome is recorded in the [consolidated results report](../../experiments/phenomenality/PYPHI_IIT4_RESULTS.md#5-experiment-007--four-node-stochastic-ring-and-complete-group-action-comparison); raw CSV/JSON files are preserved in [successful run #25](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50582649428), artifact [17348765067](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50582649428/artifacts/17348765067).
 
 Protocol: [Experiment 007](../../experiments/phenomenality/EXPERIMENT_007_FOUR_NODE_STOCHASTIC_RING.md).
 
 As before, this is a finite abstract model family. The ring automorphisms are not thereby physical symmetries, and PyPhi CES signatures are not phenomenal measurements.
+
+
+**Verified result:** 42 analyses and 420 pairwise comparisons completed successfully. B1-full-action = 0 and B2-full-action = 48 in each formalism; B2-order = 75 in each formalism. No pair among the 21 representatives was CES-isomorphic at the tested API resolution. The complete result, limitations, and artifact hash are in the consolidated report.

@@ -27,6 +27,10 @@ jobs:
         run: python benchmarks/pyphi-reference/run_reference.py
       - name: Run exhaustive three-node matched-pair search
         run: python benchmarks/pyphi-reference/experiment_003_matched_pairs.py
+      - name: Capture exact runtime environment
+        run: |
+          python --version > benchmarks/pyphi-reference/results/environment.txt
+          python -m pip freeze >> benchmarks/pyphi-reference/results/environment.txt
       - name: Upload raw results
         uses: actions/upload-artifact@v4
         with:

@@ -1,6 +1,6 @@
 # Experiment 007 — Four-node stochastic ring and full symmetry-action matching
 
-**Status:** protocol and executable implementation committed; numerical findings are pending a successful GitHub Actions run. No result is claimed before the artifact is available.
+**Status:** executed successfully in GitHub Actions run [#25](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50582649428). Raw artifact: [pyphi-reference-results.zip](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50582649428/artifacts/17348765067). SHA-256: `be193120545f256ac92f31207c507db60b559529448fe143305304959c23c198`. Verified numerical findings are summarized below and in the [consolidated results report](PYPHI_IIT4_RESULTS.md#5-experiment-007--four-node-stochastic-ring-and-complete-group-action-comparison).
 
 ## Question
 
@@ -54,3 +54,25 @@ It aborts if the dihedral orbit count, analysis count, pair count, formalism ide
 ## Interpretation constraints
 
 A positive B1 or B2 result is a statement about this finite mathematical family and PyPhi's documented CES signature. It is not evidence that abstract graph automorphisms are physical/gauge symmetries, nor that IIT quantities track phenomenal experience. A negative result is bounded by the chosen topology, gate family, noise level, state, and CES-signature definition. None of these computations measures E1, E2, or E3, and none solves the hard problem.
+
+
+## Verified outcome
+
+The successful run completed 42 analyses and 420 pairwise comparisons. All 21 manual group-order calculations agreed with PyPhi's `substrate_automorphisms()`.
+
+| Measure | IIT 4.0 (2023) | IIT 4.0 (2026) |
+|---|---:|---:|
+| CES-isomorphic pairs | 0 / 210 | 0 / 210 |
+| B1-full-action | 0 | 0 |
+| B2-full-action | 48 | 48 |
+| B2-order | 75 | 75 |
+| Distinct group actions up to conjugacy | 5 | 5 |
+| Distinct CES structure-signature hashes | 21 | 21 |
+
+Group-order distribution: 1 (3 models), 2 (12), 4 (3), 8 (3). System `phi` ranged from 0 to 0.4137200850614982; structure `big_phi` ranged from 2.606525031801638 to 9.015463940276334 in both formalisms. All per-model `phi`, `big_phi`, and structure-signature hashes were identical between the two formalisms in this family.
+
+The central result is B2-full-action: 48 pairs per formalism have the same complete TPM-preserving permutation-group action up to conjugacy but non-isomorphic PyPhi CES signatures. For example, AAAA and OOOO, and AAAA and XXXX, share the same group-action conjugacy class (order 8) but have different CES signatures.
+
+B1 remains untested in a useful positive-pair sense: no pair among the 21 representatives was CES-isomorphic at the API's documented signature resolution. This absence must not be interpreted as evidence that B1 is impossible.
+
+The result establishes insufficiency of this full group-action descriptor to determine PyPhi's tested CES signature in this finite family. It does not establish that the descriptor has no predictive value in other families, that the ring symmetries are physical, or that IIT signatures measure phenomenal experience.

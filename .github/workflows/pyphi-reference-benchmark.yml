@@ -29,6 +29,8 @@ jobs:
         run: python benchmarks/pyphi-reference/experiment_003_matched_pairs.py
       - name: Run companion matched-pair search at state 111
         run: python benchmarks/pyphi-reference/experiment_004_nonzero_state.py
+      - name: Run stochastic matched-pair search across two noise levels
+        run: python benchmarks/pyphi-reference/experiment_005_stochastic_robustness.py
       - name: Capture exact runtime environment
         run: |
           python --version > benchmarks/pyphi-reference/results/environment.txt

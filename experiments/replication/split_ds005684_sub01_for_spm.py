@@ -133,7 +133,7 @@ def main() -> int:
     args.work_root.mkdir(parents=True, exist_ok=True)
 
     # Decompress the anatomical image once; SPM segmentation requires an uncompressed NIfTI.
-    anat = args.bids_root / "sub-01" / "anat" / "sub-01_T1w.nii.gz"
+    anat = args.bids_root / "sub-01" / "ses-01" / "anat" / "sub-01_ses-01_run-01_T1w.nii.gz"
     if not anat.is_file():
         raise FileNotFoundError(anat)
     t1_out = args.work_root / "3D" / "T1.nii"

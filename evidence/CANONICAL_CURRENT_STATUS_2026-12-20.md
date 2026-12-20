@@ -96,7 +96,12 @@ The 2026-12-19 audit recorded failures for Markdown Link Check and CSV Structure
 - **ds005684 acquisition safety tests #114:** in progress at the time of this record update; the preceding run #112 succeeded.
 - **PyPhi IIT 4.0 reference benchmark #27:** success on commit `bc5c41700ac8198d524a7016435059361e528cb2`.
 
-The historical failures remain visible in the audit trail; they are not erased. The current CSV and Markdown checks have passed, and repository consistency has passed on the current main commit. Acquisition safety is not to be called green until its current run completes.
+The historical failures remain visible in the audit trail; they are not erased. On current main commit `eeb2fb105bdf3629b0e44391061362313b5ba6b6`, all three repository checks passed:
+- **Markdown Link Check:** success, run [50631120806](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631120806).
+- **Repository Consistency Check:** success, run [50631120769](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631120769).
+- **ds005684 acquisition safety tests:** success, run [50631120821](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631120821).
+
+Additional completed evidence workflows: full BOLD geometry [50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010), corrected event timing/design [50629824769](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50629824769), all-35 T1w provenance [50630776866](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630776866), and evidence persistence [50630982895](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630982895). The SPM12/Octave sub-01 preprocessing pilot [50630521646](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646) remains in progress; no preprocessing success is claimed yet.
 
 These checks demonstrate repository/process integrity only. They do not validate the philosophical premises, neural interpretation, or hard-problem solution.
 

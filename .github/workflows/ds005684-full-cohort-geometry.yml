@@ -55,7 +55,7 @@ jobs:
           git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
           test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
           python - <<'PY'
-          import json
+          import csv, json
           from pathlib import Path
           d=json.loads(Path("ds005684/dataset_description.json").read_text())
           assert d.get("DatasetDOI") == "doi:10.18112/openneuro.ds005684.v1.0.1", d

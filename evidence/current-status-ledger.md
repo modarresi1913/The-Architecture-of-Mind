@@ -222,3 +222,12 @@ See [Source Audit — 2026-12-20](SOURCE_AUDIT_2026-12-20.md) and [ds005684 data
 - ds005684 acquisition-safety tests: PASS on current main [50620588925](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620588925).
 
 These are repository, CSV, link, safety, and finite mathematical checks only. They are not independent source verification or scientific validation.
+
+## Final internal-artifact and T6 verification snapshot — 2026-12-20
+
+- Internal artifact identity/presence audit: **65/65** internal records classified in [internal-artifact-audit.csv](internal-artifact-audit.csv), with narrative limits in [INTERNAL_ARTIFACT_AUDIT_2026-12-20.md](INTERNAL_ARTIFACT_AUDIT_2026-12-20.md). This is not a full scientific claim audit.
+- T6 proof status: **PROVED-IN-FRAMEWORK, conditional on Libkin (2004), Theorem 4.24**. Finite construction regression passed in [GitHub Actions run 50621549331](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621549331).
+- CSV Structure Validation passed for the source register [50621606102](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621606102), claim register [50621601659](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621601659), and 65-row internal artifact audit [50621664131](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621664131).
+- On current main snapshot `c3081817adb3fee4b2bccc1265278931cf84017e`, Repository Consistency [50621686079](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686079), Markdown Link Check [50621686048](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686048), and ds005684 acquisition-safety tests [50621686024](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686024) passed.
+
+T6 remains conditional on the cited mathematical theorem and has no phenomenal implication. E1, E2, E3, unrestricted Theorem 8.9, and the hard problem remain open.

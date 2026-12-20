@@ -201,7 +201,7 @@ def main() -> int:
         "subject": "sub-01",
         "runs": len(runs),
         "retained_volumes": sum(x["retained_volumes"] for x in runs),
-        "slice_timing_matches_source": all(x["slice_timing"]["slice_order_ranks_match_source"] for x in runs),
+        "slice_timing_matches_source": all(x["slice_timing"]["slice_timing_ranks_match_source"] for x in runs),
         "manifest": str(out),
     }, indent=2))
     return 0

@@ -136,6 +136,10 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
                 reasons.append("shape")
             if item.get("zooms", [])[:3] != reference.get("zooms", [])[:3]:
                 reasons.append("voxel_sizes")
+            ref_tr = reference.get("tr_seconds")
+            item_tr = item.get("tr_seconds")
+            if ref_tr is None or item_tr is None or abs(item_tr - ref_tr) > 1e-6:
+                reasons.append("temporal_resolution")
             if matrix_max_abs_delta(item.get("affine"), reference.get("affine")) > affine_tolerance:
                 reasons.append("affine")
             if item.get("orientation") != reference.get("orientation"):

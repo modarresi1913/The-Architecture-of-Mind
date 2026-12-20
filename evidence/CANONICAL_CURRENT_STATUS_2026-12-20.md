@@ -68,7 +68,7 @@ An outcome-blind NIfTI header audit, adversarial synthetic tests, and a GitHub A
 - [Implementation and synthetic verification report](../experiments/replication/results/IR1.2-GEOMETRY-AUDIT-IMPLEMENTATION-2026-12-20.md)
 - [GitHub Actions workflow](../.github/workflows/ds005684-ir1.2-geometry-audit.yml)
 
-The synthetic workflow passed 4/4 adversarial tests. It checks that within-participant grid mismatches, coded qform/sform disagreement, and incomplete run inventories are detected. This is implementation evidence only; it is not a real-data G3 pass. The full 140-run audit was not run because it requires the pinned BOLD payloads staged on the designated self-hosted runner.
+The synthetic workflow passed 6/6 adversarial tests, including within-subject affine, qform/sform, run-inventory, and TR-consistency checks. The workflow's manual full-payload job remains unexecuted. It checks that within-participant grid mismatches, coded qform/sform disagreement, and incomplete run inventories are detected. This is implementation evidence only; it is not a real-data G3 pass. The full 140-run audit was not run because it requires the pinned BOLD payloads staged on the designated self-hosted runner.
 
 **Methodological correction:** affine equality across participants is not required for participant-level decoding followed by group inference on scalar participant metrics. The relevant direct voxelwise comparison is across runs within each participant, unless a separately validated within-participant transform is used. Do not exclude a participant solely because their affine differs from another participant's. The historical IR1.1 summary's four within-participant inconsistencies remain flags to recheck, not newly confirmed IR1.2 exclusions.
 

@@ -33,6 +33,8 @@ jobs:
         run: python benchmarks/pyphi-reference/experiment_005_stochastic_robustness.py
       - name: Compare PyPhi cause-effect structures up to node relabeling
         run: python benchmarks/pyphi-reference/experiment_006_ces_isomorphism.py
+      - name: Run four-node stochastic ring full-group-action comparison
+        run: python benchmarks/pyphi-reference/experiment_007_four_node.py
       - name: Capture exact runtime environment
         run: |
           python --version > benchmarks/pyphi-reference/results/environment.txt

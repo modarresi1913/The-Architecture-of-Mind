@@ -1,9 +1,9 @@
 # PyPhi IIT 4.0 benchmark — verified computational results
 
-**Execution:** GitHub Actions run [#14](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580275051)  
-**Run commit:** `2f34f909ce8ad95ad2eb7984b66c86d40f85e3f7`  
+**Execution:** GitHub Actions run [#14](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580591844)  
+**Run commit:** `27437d92604f22a20005a675855f1bf73ac9e99d`  
 **Artifact:** [pyphi-reference-results.zip](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580275051/artifacts/17346984125)  
-**Artifact SHA-256:** `c78ac6afe6fdb69bedefec865a2b140a3196233e59e0d67577aa6b7491c1663d`  
+**Artifact SHA-256:** `7cf98392ef3e606e95577d4d50bdaec41135830043ca88785464782557b5d10e`  
 **Environment:** Python 3.13.18; PyPhi 2.0.0rc4; NumPy 2.5.5. Full package freeze: [environment.lock.txt](../../benchmarks/pyphi-reference/environment.lock.txt).  
 **Result:** all benchmark steps completed successfully; the exact Python 3.13.18 and package lock was verified; CSV and JSON outputs were uploaded.
 
@@ -110,3 +110,38 @@ The next stage must move beyond group order and small Boolean gates:
 5. Only then derive a separate empirical prediction for E1/E2/E3. No IIT statistic may be relabeled as phenomenal ground truth.
 
 **Current conclusion:** the simplest symmetry descriptor (group order) is too coarse to determine even the tested IIT summary outputs. The richer symmetry–causality hypothesis remains open and unvalidated. The hard problem remains unresolved.
+
+
+## 6. Structure-level isomorphism: Experiment 006
+
+The final workflow run also executed 702 pairwise comparisons using PyPhi's `are_structures_isomorphic()` API, which compares cause-effect structures up to a bijection of node indices at the documented `structure_signature` resolution.
+
+| Measure | IIT 4.0 (2023) | IIT 4.0 (2026) |
+|---|---:|---:|
+| Pairwise comparisons | 351 | 351 |
+| Isomorphic structure pairs | 30 | 30 |
+| B1-CES: isomorphic structures, different TPM symmetry-group order | 0 | 0 |
+| B2-CES: same TPM symmetry-group order, non-isomorphic structures | 141 | 141 |
+| Same scalar/count summary pairs | 33 | 33 |
+| Same summary but non-isomorphic structures | 3 | 3 |
+
+The 30 isomorphic pairs in each formalism split into 15 pairs with symmetry order 1 and 15 pairs with symmetry order 2. None had different symmetry-group orders.
+
+**Three pairs had identical scalar/count summaries but non-isomorphic PyPhi structure signatures in both formalisms:**
+- `AAO` vs. `AOA`
+- `AAO` vs. `OAA`
+- `AOA` vs. `OAA`
+
+Each had symmetry-group order 2. This directly shows that the scalar/count summary used in Experiments 003–005 is insufficient to identify even the documented PyPhi structure signature.
+
+**Cross-check:** for all 27 networks, the custom TPM-permutation group count exactly matched PyPhi's built-in `substrate_automorphisms()` count. The workflow fails if any model disagrees.
+
+### Scope of the structure comparison
+
+PyPhi documents that `structure_signature` includes distinction mechanisms, mechanism states, cause/effect purviews and specified states, distinction φ values, relation membership and relation φ values. It does **not** include full repertoires or partitions; when relations are analytical rather than enumerable, relation aggregates stand in for per-relation records. Thus Experiment 006 is stronger than scalar/count matching, but it is not unrestricted identity of every causal object. See the [PyPhi automorphism API](https://pyphi.readthedocs.io/en/latest/reference/_autosummary/pyphi.automorphism.html).
+
+### Updated interpretation
+
+The finite family now supports a sharper conclusion: symmetry-group order is too coarse to determine the tested IIT structure signature, and scalar/count summaries are too coarse to identify that signature. However, this family produced no pair of isomorphic PyPhi structures with different TPM symmetry-group orders. That is a bounded negative result, not a proof that a richer symmetry descriptor is redundant or that no B1-CES pair exists in other model families.
+
+No experiment here measures E1, E2, or E3. The hard problem remains unresolved.

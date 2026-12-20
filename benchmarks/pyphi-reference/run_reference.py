@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import json
 import itertools
+import math
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +61,18 @@ def main() -> None:
             "connectivity_matrix": CONNECTIVITY.tolist(),
             "scope_note": "IIT output is not an independently measured phenomenal variable",
         })
+
+    # Fail closed: never publish a partial or non-finite baseline as valid.
+    expected_formalisms = {"IIT_4_0_2023", "IIT_4_0_2026"}
+    observed_formalisms = {row["formalism"] for row in rows}
+    if observed_formalisms != expected_formalisms or len(rows) != 2:
+        raise RuntimeError(f"Unexpected formalism coverage: {observed_formalisms}")
+    if len({row["pyphi_version"] for row in rows}) != 1:
+        raise RuntimeError("Formalism runs resolved to different PyPhi versions")
+    for row in rows:
+        for key in ("phi_system", "big_phi_structure"):
+            if not math.isfinite(row[key]):
+                raise RuntimeError(f"Non-finite {key} for {row['formalism']}: {row[key]}")
 
     csv_path = OUT / "pyphi_reference_results.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as f:

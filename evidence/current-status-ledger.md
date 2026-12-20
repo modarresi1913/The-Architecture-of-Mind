@@ -140,7 +140,7 @@ This section supersedes earlier dated statements in this ledger that ds005684 BO
 | IR1.1 Report−No-Report difference | **NOT DISTINGUISHABLE FROM ZERO** | Mean difference 0.0048; Holm-adjusted p=0.6714. |
 | IR1.1 RSA | **EXPLORATORY ONLY** | Report rho=-0.105 uses a circular-hue proxy, not the reconstructed behavioral DSM; no representational or phenomenal claim is licensed. |
 
-The IR1.1 results do **not** establish that the brain lacks color information, that experience is absent, or that any phenomenal target is solved. Four participants have unresolved affine/voxel-index correspondence limitations; the common-mask method, 50-vs-200 permutation deviation, 3.5-second duration assumption, and absent motion regressors remain documented. See `experiments/replication/results/ds005684-independent-reconstruction-ir1_1/ir1.1-methodological-audit.md`.
+The IR1.1 results do **not** establish that the brain lacks color information, that experience is absent, or that any phenomenal target is solved. Four participants have unresolved affine/voxel-index correspondence limitations; the common-mask method, 50-vs-200 permutation deviation, and absent motion regressors remain documented. The 3.5-second duration assumption is retired; IR1.2 uses the primary-source 0-second GLM event duration. See `experiments/replication/results/ds005684-independent-reconstruction-ir1_1/ir1.1-methodological-audit.md`.
 
 **E1, E2, E3 and the hard problem remain OPEN / UNRESOLVED.**
 
@@ -247,7 +247,7 @@ These checks validate repository/process structure and the finite construction r
 ## IR1.2 outcome-blind event/design audit — 2026-12-20
 
 - Pinned ds005684 v1.0.1 event files: 140/140; 22,680 rows; 11,340 Stim and 11,340 Eval; Report and No_Report each 5,670 Stim.
-- Every Stim TSV duration is 0. This does not resolve physical display duration or original GLM event duration; G2 remains BLOCKED.
+- Every Stim TSV duration is 0. The primary paper resolves the distinction: physical display 300 ms, original GLM regressor 0 s. G2 is now PASS for the IR1.2 timing convention; the original contrast workbook remains unavailable.
 - Preliminary five-column candidate LSS design: 11,340 target-trial matrices, zero rank failures, maximum normalized condition number 3.34677. This is a feasibility screen only; G5 remains PARTIAL until the final nuisance model and all intended design choices are validated.
 - Run: [GitHub Actions 50623107673](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50623107673). Full report: [IR1.2 Event Design Audit](../experiments/replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md). Machine-readable aggregate: [event-design-summary.json](../experiments/replication/results/ir1_2_event_design_audit/event-design-summary.json).
 - No BOLD data or neural outcomes were analyzed. IR1.2 primary analysis remains BLOCKED.

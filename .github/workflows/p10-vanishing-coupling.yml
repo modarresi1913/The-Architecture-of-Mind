@@ -1,0 +1,31 @@
+name: P.10 Vanishing-Coupling Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "research/proofs-and-propositions/P.10-vanishing-coupling.md"
+      - "research/proofs-and-propositions/verify_p10_vanishing_coupling.py"
+      - "research/countermodels/isri-vanishing-coupling.md"
+      - ".github/workflows/p10-vanishing-coupling.yml"
+  pull_request:
+    paths:
+      - "research/proofs-and-propositions/P.10-vanishing-coupling.md"
+      - "research/proofs-and-propositions/verify_p10_vanishing_coupling.py"
+      - "research/countermodels/isri-vanishing-coupling.md"
+      - ".github/workflows/p10-vanishing-coupling.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify finite two-bit kernel
+        run: python research/proofs-and-propositions/verify_p10_vanishing_coupling.py

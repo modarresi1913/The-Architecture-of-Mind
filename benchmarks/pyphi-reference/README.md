@@ -40,3 +40,21 @@ It uploads CSV and JSON outputs as the `pyphi-reference-results` artifact.
 ## Next stage
 
 Only after this baseline executes successfully should the project construct a small TPM family and search for matched pairs under explicit tolerances. Candidate symmetry descriptors must be computed from a physically justified transformation group, not automatically equated with graph automorphism. The next stage must compare full causal models and report all search constraints and failed matches.
+
+
+## Additional matched-pair searches
+
+The workflow now runs three complementary families after the reference example:
+
+- `experiment_003_matched_pairs.py`: 27 deterministic AND/OR/XOR TPMs at common fixed state 000; 54 IIT analyses.
+- `experiment_004_nonzero_state.py`: 27 deterministic AND/OR/XNOR TPMs at common fixed state 111; 54 IIT analyses.
+- `experiment_005_stochastic_robustness.py`: 27 AND/OR/XOR networks at each of two symmetric output-noise levels (0.05 and 0.15), analyzed at shared reachable state 011; 108 IIT analyses.
+
+Each family computes the full TPM-preserving permutation group and searches B1/B2 pairs separately within each formalism (and noise level for Experiment 005). The exact Python/package lock is checked before artifacts are uploaded.
+
+Protocols:
+- [Experiment 003](../../experiments/phenomenality/EXPERIMENT_003_MATCHED_PAIRS.md)
+- [Experiment 004](../../experiments/phenomenality/EXPERIMENT_004_NONZERO_STATE.md)
+- [Experiment 005](../../experiments/phenomenality/EXPERIMENT_005_STOCHASTIC_ROBUSTNESS.md)
+
+These are finite computational probes. They do not measure phenomenal experience or establish a physical-to-phenomenal bridge.

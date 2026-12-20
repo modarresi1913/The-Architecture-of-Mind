@@ -42,12 +42,12 @@ jobs:
       - name: Retrieve and hash-verify upstream scripts from public annex S3
         run: |
           set -euo pipefail
-          python experiments/replication/ds005684_annex_probe.py upstream-code
-          test -f upstream-code/annex-probe-report.json
+          python experiments/replication/ds005684_annex_fallback_probe.py upstream-code
+          test -f upstream-code/annex-fallback-report.json
           python - <<'PY'
           import json
           from pathlib import Path
-          p=Path("upstream-code/annex-probe-report.json")
+          p=Path("upstream-code/annex-fallback-report.json")
           d=json.loads(p.read_text())
           assert d["dataset_commit"] == "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
           assert d["verified_objects"] == 4, d

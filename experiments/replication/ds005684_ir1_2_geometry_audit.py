@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 EXPECTED_RUNS = 140
+EXPECTED_DATASET_DOI = "doi:10.18112/openneuro.ds005684.v1.0.1"
+EXPECTED_BIDS_VERSION = "1.9.0"
 NAME_RE = re.compile(r"^(sub-[^_]+)_ses-([^_]+)_task-([^_]+)_run-([^_]+)_bold\.nii\.gz$")
 
 
@@ -75,9 +77,26 @@ def inspect_nifti(path: Path) -> dict:
 
 def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: float = 1e-4, expected_subjects: int = 35, expected_runs_per_subject: int = 4) -> dict:
     root = root.resolve()
-    files = sorted(root.glob("sub-*/ses-*/func/*_bold.nii.gz"))
+    # Include compressed and uncompressed NIfTI candidates so an unexpected
+    # extra .nii payload cannot be silently ignored by a .nii.gz-only glob.
+    files = sorted(root.glob("sub-*/ses-*/func/*_bold.nii*"))
+    metadata_path = root / "dataset_description.json"
+    metadata_errors = []
+    dataset_doi = None
+    bids_version = None
+    try:
+        dataset_metadata = json.loads(metadata_path.read_text())
+        dataset_doi = dataset_metadata.get("DatasetDOI")
+        bids_version = dataset_metadata.get("BIDSVersion")
+        if dataset_doi != EXPECTED_DATASET_DOI:
+            metadata_errors.append(f"DatasetDOI mismatch: expected {EXPECTED_DATASET_DOI!r}, found {dataset_doi!r}")
+        if bids_version != EXPECTED_BIDS_VERSION:
+            metadata_errors.append(f"BIDSVersion mismatch: expected {EXPECTED_BIDS_VERSION!r}, found {bids_version!r}")
+    except Exception as exc:
+        metadata_errors.append(f"dataset_description.json unreadable or invalid: {type(exc).__name__}: {exc}")
+    dataset_identity_ok = not metadata_errors
     rows = []
-    errors = []
+    errors = list(metadata_errors)
     groups = defaultdict(list)
     seen = set()
 
@@ -182,10 +201,11 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
     ) and subject_count_ok
     all_subjects_consistent = all(x["within_subject_grid_consistent"] for x in subject_results)
     all_headers_pass = len(rows) == expected_runs and all(x.get("status") == "PASS_HEADER" for x in rows)
-    status = "PASS" if run_count_ok and subject_count_ok and session_run_inventory_ok and all_subjects_consistent and all_headers_pass else "BLOCKED"
+    status = "PASS" if dataset_identity_ok and run_count_ok and subject_count_ok and session_run_inventory_ok and all_subjects_consistent and all_headers_pass else "BLOCKED"
     return {
         "audit_id": "IR12-GEOMETRY-HEADER-001",
         "dataset": "OpenNeuro ds005684 v1.0.1",
+        "dataset_description": {"DatasetDOI": dataset_doi, "BIDSVersion": bids_version},
         "source_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
         "status": status,
         "started_or_completed_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -197,6 +217,7 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
         "expected_runs_per_subject": expected_runs_per_subject,
         "affine_tolerance": affine_tolerance,
         "checks": {
+            "pinned_dataset_identity": dataset_identity_ok,
             "complete_run_inventory": run_count_ok,
             "expected_subject_count": subject_count_ok,
             "exact_session_run_inventory": session_run_inventory_ok,

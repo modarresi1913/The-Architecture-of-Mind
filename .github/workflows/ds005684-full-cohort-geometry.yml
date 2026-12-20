@@ -31,6 +31,11 @@ jobs:
         with:
           ref: main
 
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install DataLad and NIfTI audit dependencies
         run: |
           set -euo pipefail
@@ -42,6 +47,8 @@ jobs:
       - name: Install exact OpenNeuro v1.0.1 snapshot
         run: |
           set -euo pipefail
+          git config --global user.name "Research Automation"
+          git config --global user.email "research-automation@example.invalid"
           datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
           git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
           test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"

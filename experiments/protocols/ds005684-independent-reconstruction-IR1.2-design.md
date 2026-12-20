@@ -21,30 +21,43 @@ A null result means only that this specified pipeline did not detect the prespec
 
 For each participant and condition:
 
-- **A2-R:** balanced accuracy for decoding the 9 presented color categories from trial-level neural patterns on held-out runs, training on runs 1–2 and testing on runs 3–4, then reversing the split.
+- **A2-R:** balanced accuracy for decoding the 9 presented color categories from run-level condition beta patterns on held-out runs, training on runs 1–2 and testing on runs 3–4, then reversing the split.
 - **A2-NR:** same estimand for No_Report trials.
 - **A2-Δ:** within-participant difference A2-R minus A2-NR.
 
 Group estimands are the mean participant-level balanced accuracies and mean paired difference. The participant, not the trial or voxel, is the unit of group inference.
 
-**Primary cohort proposal:** n=31 participants whose run-to-run functional image geometry passes the prespecified affine correspondence checks. Four participants (sub-02, sub-06, sub-13, sub-19) are excluded from the primary voxelwise analysis unless a separately validated spatial resampling procedure is demonstrated before outcome analysis. They may enter a clearly labelled secondary, resampled cohort only if every spatial gate passes. No participant may be excluded based on decoding accuracy.
+**Primary cohort confirmed by the real-payload audit:** n=31 participants pass within-participant run-grid consistency. Four participants (sub-02, sub-06, sub-13, sub-19) are excluded from direct voxelwise cross-run analysis unless a separately validated spatial resampling procedure is demonstrated before outcome analysis. They may enter a clearly labelled secondary, resampled cohort only if every spatial gate passes. No participant may be excluded based on decoding accuracy. The audit uses a 0.01-mm affine tolerance; the earlier 0.0001-mm threshold falsely flagged sub-12 and sub-35 for sub-micrometre qform/sform rounding differences.
 
 **Chance reference:** 1/9 only if the final test set is class-balanced and the metric is ordinary accuracy. Otherwise use balanced accuracy and derive its null distribution from the prespecified permutation procedure; do not casually label 1/9 as an exact chance threshold.
 
-## 3. Analysis target must be selected before freeze
+## 3. Primary model specification — corrected condition-level GLM
 
-The existing IR1.1 approach produces one beta pattern per color per run and condition. Its event-count structure is sparse (approximately 4–5 trials per color per run per condition), and its implementation has unresolved event-duration and mask issues.
+IR1.2 now proposes an independent, run-wise condition-level GLM rather than trial-level LSS. The model estimates one target-color beta pattern per color and report condition in each run (18 target regressors per run). This directly supports the prespecified cross-run 9-color decoding estimands and can also support a separately preregistered representational-similarity analysis.
 
-**Proposed IR1.2 primary approach:** trial-level GLM with a prespecified least-squares-separate (LSS) model, producing one beta map per eligible Stim event. Cross-validation must hold out entire runs. The LSS design must include the target event regressor, other events as nuisance regressors, condition-specific event handling, and run-appropriate nuisance terms.
+The candidate event model has 56 columns:
 
-Before freeze, a simulation and design-matrix audit must establish:
-- estimability/rank and condition number for every participant/run;
-- whether the trial-level model is computationally and statistically viable;
-- how overlapping events and condition transitions are handled;
-- exact mapping of trial events to BOLD volumes;
-- the number of usable trials per participant, run, condition, and color.
+- 18 target-color impulses: 9 colors × Report/No_Report;
+- 18 post-evaluation reminder-color impulses: 9 colors × Report/No_Report;
+- 2 condition-specific rating-window boxcars;
+- 2 condition-specific pre-stimulus cue boxcars;
+- 1 common post-color fixation boxcar;
+- 1 initial reference-color nuisance event;
+- 1 intercept and 13 high-pass DCT drift columns (128-s cutoff).
 
-If LSS is not viable, do not silently revert to the IR1.1 color-aggregated GLM. Submit a revised design with a justification and new review before examining outcomes.
+Timing rules:
+- target color: BIDS Stim onset, duration 0, matching the published GLM impulse convention;
+- reminder color: observed BIDS Eval onset, duration 0;
+- rating window: inferred onset Stim + 1.3 s; inferred end Eval − 2.0 s; duration therefore Eval − Stim − 3.3 s;
+- Report/No_Report cue: 1-s boxcar from Stim − 1.0 s;
+- post-color fixation: 1-s boxcar from Stim + 0.3 s;
+- initial reference color: inferred color-9 event 3 s before the first BIDS Stim in each run.
+
+The exact response-selection onset is absent from BIDS. Its screen/decision/motor activity is absorbed into the condition-specific rating-window boxcar; IR1.2 must not claim to reconstruct the original separate Selected impulse regressor. The one delayed reminder event retains its observed timestamp and produces a longer inferred rating window.
+
+**Outcome-blind design screen:** all 140 runs were screened at microtime bins 1 and 8 (16× oversampling), for 280 design matrices. All 280 were full rank; no rank failures occurred. The 56-column normalized condition number ranged from 114.32 to 116.35 (median 115.15). This is a feasibility screen only: six realignment motion regressors were not included and must be added after preprocessing, after which rank and conditioning must be rerun. See [IR1.2 Corrected Event-Design Screen](../replication/results/IR1.2-CORRECTED-EVENT-DESIGN-SCREEN-2026-12-20.md).
+
+The earlier five-column Stim-only LSS screen remains a preliminary diagnostic, not the final model. Do not silently use it as the confirmatory model. The external `regressors.xlsm` contrast workbook remains unavailable, so exact reproduction of the original contrast matrix is not claimed.
 
 ## 4. Event timing and duration — primary convention resolved
 
@@ -102,7 +115,7 @@ An executable header-only audit is now available at [`ds005684_ir1_2_geometry_au
 
 **Important correction:** equality of affine matrices *across participants* is not required for the proposed participant-level decoding followed by group inference on scalar metrics. The necessary condition for direct voxelwise comparisons is consistency of the run grids *within each participant*, unless a separately validated within-participant transform is applied. Therefore, the earlier statement that four participants should be excluded merely because their affines differ from the other participants is not a valid exclusion rule. The historical IR1.1 summary reports four within-participant inconsistencies, but the current-snapshot all-run qform/sform audit must be rerun before the IR1.2 cohort is frozen.
 
-The synthetic suite tests that (i) consistent grids pass even when two participants have different affines, (ii) a within-participant affine mismatch blocks direct voxelwise analysis, (iii) coded qform/sform disagreement is flagged, and (iv) an incomplete run inventory is blocked. These tests validate audit behavior only; they do not establish the actual dataset's geometry. G3 remains BLOCKED until all 140 real NIfTI payload headers are inspected on the pinned snapshot and the resulting artifacts are independently reviewed.
+The synthetic suite tests cross-participant affine differences, within-participant mismatch, coded qform/sform disagreement, exact session/run inventory, TR consistency, and pinned dataset identity. The real-payload workflow [50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010) audited all 140 BOLD headers from the pinned snapshot. At the 0.01-mm tolerance, 31/35 participants pass and four (sub-02, sub-06, sub-13, sub-19) are blocked by multi-millimetre within-participant grid mismatches. G3 is therefore PASS for the declared primary cohort n=31; the four secondary cases remain blocked pending validated resampling. See the [full-cohort geometry evidence](../replication/results/IR1.2-REAL-PAYLOAD-GEOMETRY-COHORT-2026-12-20.md).
 
 ## 6. Preprocessing specification
 
@@ -121,7 +134,7 @@ The original pipeline's six nuisance regressors and preprocessing steps must be 
 
 ## 7. Decoding and validation
 
-- Trial-level patterns are labelled from the verified task event mapping, not inferred from filenames.
+- Run-level condition beta patterns are labelled from the verified BIDS Stim color/report mapping, not inferred from filenames.
 - Train and test splits are by complete runs; no trial from a held-out run may influence feature selection, scaling, hyperparameter tuning, or model selection.
 - Hyperparameters are fixed in advance or tuned only within training data using nested run-aware validation.
 - Primary metric: balanced accuracy, with confusion matrix and per-class recall reported.
@@ -174,7 +187,7 @@ Any other analyses (univariate contrasts, alternative classifiers, alternative m
 |---|---|---|
 | G1 Dataset identity | Pinned v1.0.1 snapshot, immutable manifest, all input hashes reverified in clean environment | BLOCK |
 | G2 Source/timing | Published display duration (300 ms), GLM regressor duration (0 s), BIDS duration (0 s), TR, and single 30-volume discard convention reconciled; original contrast workbook absence explicitly scoped | PASS FOR IR1.2 TIMING; exact original contrast reproduction remains unavailable |
-| G3 Geometry | Full affine/qform/sform audit; primary cohort defined; resampling validated synthetically for secondary cohort | BLOCK affected cohort |
+| G3 Geometry | Full affine/qform/sform audit; primary cohort n=31 defined; four secondary participants excluded pending validated resampling | PASS FOR PRIMARY n=31; SECONDARY FOUR BLOCKED |
 | G4 Leakage | Train-only or independent mask; no test-run influence on feature selection/scaling/tuning | BLOCK |
 | G5 GLM design | Trial-level design rank/conditioning, event overlap and timing validated; no silent hard-coded assumptions | BLOCK |
 | G6 Confounds/preprocessing | Motion/nuisance/slice timing/normalization choices specified and justified; unavailable inputs documented | BLOCK or explicitly downgrade estimand |
@@ -183,14 +196,14 @@ Any other analyses (univariate contrasts, alternative classifiers, alternative m
 | G9 Preregistration freeze | Protocol, code, config, seeds, environment, manifest, and checksums committed before outcomes | BLOCK |
 | G10 Independent rerun plan | Clean-checkout reproduction procedure and independent reviewer identified | Required before REPLICATED status |
 
-**No primary neural run until G1–G9 pass.** G10 is required before any claim of independent replication.
+**No primary neural run until G1–G9 pass.** G3 now passes for the declared primary cohort n=31 only. G1 remains open pending durable full-input provenance (including the T1w files actually used); G4–G9 remain open. G10 is required before any claim of independent replication.
 
 ## 12. Required test suite
 
 At minimum:
 1. synthetic event timing with known onsets/durations and 30-volume discard;
 2. HRF convolution and boundary handling;
-3. LSS design rank, conditioning and beta recovery;
+3. Corrected 56-column condition-level design rank/conditioning and beta recovery, including actual motion regressors;
 4. affine mismatch detection, synthetic rigid transform and resampling;
 5. mask independence from held-out runs;
 6. train-only standardization and feature selection;

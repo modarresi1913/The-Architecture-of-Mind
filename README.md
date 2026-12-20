@@ -156,6 +156,7 @@ The repository holds structured records for 16 candidate bridge principles. Each
 | [`experiments/`](experiments/) | Protocols, dataset references, analysis plans, replication reports, results |
 | [`benchmarks/`](benchmarks/) | Explicit comparisons with established computational and empirical consciousness research |
 | [`benchmarks/pyphi-reference/`](benchmarks/pyphi-reference/) | Reproducible PyPhi runs under IIT 4.0 (2023) and the 2026 formalism update |
+| [`experiments/phenomenality/PYPHI_IIT4_RESULTS.md`](experiments/phenomenality/PYPHI_IIT4_RESULTS.md) | Verified PyPhi benchmark results, including the four-node stochastic Experiment 007 |
 | [`computational/`](computational/) | Models, simulations, notebooks, tests |
 | [`evidence/`](evidence/) | Status ledger, claim register, source register, replication status, integrity and evidence policies |
 | [`community/`](community/) | Open questions, collaboration areas, contributors, decision log |

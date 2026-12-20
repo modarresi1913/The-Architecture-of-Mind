@@ -17,7 +17,7 @@ def test_power_fd_uses_translation_and_rotation_radius():
     motion[1, 0] = 1.0
     motion[2, 3] = 0.01
     fd = power_framewise_displacement(motion)
-    assert fd.tolist() == pytest.approx([1.0, 0.5])
+    assert fd.tolist() == pytest.approx([1.0, 1.5])
 
 
 def test_power_fd_rejects_nonfinite_motion():

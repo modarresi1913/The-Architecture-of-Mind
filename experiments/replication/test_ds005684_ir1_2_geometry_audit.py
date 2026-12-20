@@ -1,0 +1,62 @@
+"""Synthetic, outcome-blind tests for the IR1.2 NIfTI geometry audit."""
+import numpy as np
+import nibabel as nib
+
+from ds005684_ir1_2_geometry_audit import audit
+
+
+def write_run(root, subject, run, affine=None, qform=None, sform=None):
+    func = root / subject / "ses-01" / "func"
+    func.mkdir(parents=True, exist_ok=True)
+    affine = np.eye(4) if affine is None else np.asarray(affine, dtype=float)
+    img = nib.Nifti1Image(np.zeros((5, 6, 7, 8), dtype=np.float32), affine)
+    img.header.set_xyzt_units("mm", "sec")
+    img.header.set_zooms((2.0, 2.0, 2.0, 1.0))
+    img.set_qform(affine if qform is None else qform, code=1)
+    img.set_sform(affine if sform is None else sform, code=1)
+    path = func / f"{subject}_ses-01_task-color_run-{run:02d}_bold.nii.gz"
+    nib.save(img, path)
+
+
+def test_consistent_within_subject_grid_passes_and_across_subject_difference_is_allowed(tmp_path):
+    for run in range(1, 5):
+        write_run(tmp_path, "sub-01", run)
+    shifted = np.eye(4)
+    shifted[0, 3] = 12.0
+    for run in range(1, 5):
+        write_run(tmp_path, "sub-02", run, affine=shifted)
+    result = audit(tmp_path, expected_runs=8, expected_subjects=2)
+    assert result["status"] == "PASS"
+    assert result["checks"]["within_subject_grid_consistency"] is True
+    assert result["checks"]["across_subject_affine_identity_required"] is False
+
+
+def test_within_subject_affine_mismatch_blocks_direct_voxelwise_analysis(tmp_path):
+    for run in range(1, 5):
+        affine = np.eye(4)
+        if run == 4:
+            affine[0, 3] = 3.0
+        write_run(tmp_path, "sub-01", run, affine=affine)
+    result = audit(tmp_path, expected_runs=4, expected_subjects=1)
+    assert result["status"] == "BLOCKED"
+    assert result["checks"]["within_subject_grid_consistency"] is False
+    assert result["subjects"][0]["mismatches"][0]["reasons"] == ["affine"]
+
+
+def test_coded_qform_sform_disagreement_is_flagged(tmp_path):
+    q = np.eye(4)
+    s = np.eye(4)
+    s[1, 3] = 5.0
+    for run in range(1, 5):
+        write_run(tmp_path, "sub-01", run, qform=q, sform=s)
+    result = audit(tmp_path, expected_runs=4, expected_subjects=1)
+    assert result["status"] == "BLOCKED"
+    assert all("qform and sform disagree" in row["error"] for row in result["runs"])
+
+
+def test_missing_run_inventory_is_blocked(tmp_path):
+    for run in range(1, 4):
+        write_run(tmp_path, "sub-01", run)
+    result = audit(tmp_path, expected_runs=4, expected_subjects=1)
+    assert result["status"] == "BLOCKED"
+    assert result["checks"]["complete_run_inventory"] is False

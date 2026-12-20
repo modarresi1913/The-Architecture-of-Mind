@@ -67,8 +67,8 @@ def convolved_impulses(onsets: list[float]) -> np.ndarray:
 
 
 def design_metrics(onsets: list[float], condition: str) -> list[float]:
-    own = [float(x) for x in onsets if x[1] == condition]
-    other = [float(x) for x in onsets if x[1] != condition]
+    own = [float(x[0]) for x in onsets if x[1] == condition]
+    other = [float(x[0]) for x in onsets if x[1] != condition]
     other_reg = convolved_impulses(other)
     drift = np.linspace(-1.0, 1.0, N_RETAINED)
     values: list[float] = []

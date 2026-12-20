@@ -33,7 +33,7 @@ The historical IR1.1 summary reports four participants with within-participant a
 
 ## 3. Synthetic adversarial verification
 
-GitHub Actions run 50625658566 completed successfully. The synthetic test job passed all six tests:
+GitHub Actions run 50625786393 completed successfully. The synthetic test job passed all six tests:
 
 1. Consistent within-participant grids pass even when two participants have different affines.
 2. A within-participant affine mismatch blocks direct voxelwise analysis.
@@ -55,9 +55,16 @@ No real-data qform/sform result, participant inclusion/exclusion, resampling suc
 ## 5. Decision
 
 - Implementation: **COMPLETE**
-- Synthetic audit tests: **PASS (4/4)**
+- Synthetic audit tests: **PASS (6/6)**
 - Full 140-run current-snapshot header audit: **NOT RUN**
 - G3: **BLOCKED**
 - IR1.2 primary neural outcome analysis: **NOT AUTHORIZED**
 
 A passing synthetic audit suite is not a scientific pass for the dataset.
+
+
+## Post-implementation verification correction — 2026-12-20
+
+The report metadata was reconciled against the current `main` snapshot. The authoritative six-test synthetic run is [50625786393](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625786393), which completed with 6/6 passing tests; the earlier 4/4 count and stale workflow reference above are superseded by this correction. On main snapshot `9044965602403d234935e88a67ce53b764695825`, the Markdown Link Check ([50625863258](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625863258)), Repository Consistency Check ([50625863274](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625863274)), and ds005684 acquisition safety tests ([50625863357](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50625863357)) all completed successfully.
+
+This correction changes documentation only. The full 140-run NIfTI payload audit remains NOT RUN; G3 remains BLOCKED; no neural outcome analysis is authorized.

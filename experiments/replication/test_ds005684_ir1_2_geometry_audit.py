@@ -5,13 +5,13 @@ import nibabel as nib
 from ds005684_ir1_2_geometry_audit import audit
 
 
-def write_run(root, subject, run, affine=None, qform=None, sform=None):
+def write_run(root, subject, run, affine=None, qform=None, sform=None, tr_seconds=1.0):
     func = root / subject / "ses-01" / "func"
     func.mkdir(parents=True, exist_ok=True)
     affine = np.eye(4) if affine is None else np.asarray(affine, dtype=float)
     img = nib.Nifti1Image(np.zeros((5, 6, 7, 8), dtype=np.float32), affine)
     img.header.set_xyzt_units("mm", "sec")
-    img.header.set_zooms((2.0, 2.0, 2.0, 1.0))
+    img.header.set_zooms((2.0, 2.0, 2.0, tr_seconds))
     img.set_qform(affine if qform is None else qform, code=1)
     img.set_sform(affine if sform is None else sform, code=1)
     path = func / f"{subject}_ses-01_task-color_run-{run:02d}_bold.nii.gz"
@@ -73,3 +73,11 @@ def test_uneven_run_counts_across_subjects_are_blocked_even_if_total_is_correct(
         "sub-01": False,
         "sub-02": False,
     }
+
+
+def test_within_subject_tr_mismatch_is_blocked(tmp_path):
+    for run in range(1, 5):
+        write_run(tmp_path, "sub-01", run, tr_seconds=1.0 if run < 4 else 1.5)
+    result = audit(tmp_path, expected_runs=4, expected_subjects=1)
+    assert result["status"] == "BLOCKED"
+    assert result["subjects"][0]["mismatches"][-1]["reasons"] == ["temporal_resolution"]

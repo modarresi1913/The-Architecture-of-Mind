@@ -150,3 +150,10 @@ Reconcile the 112-page BZ-263 PDF, the 94-page Rewritten Integrated Edition, and
 2. **No silent reconstruction.** Missing sources are recorded as missing; new synthesis is labeled SYNTHESIS.
 3. **No conflation.** E1, E2, E3 remain distinct; functional access is not phenomenal presence; correlation is not explanation.
 4. **No premature closure.** A result that fails is recorded as failed; a problem that resists is recorded as open. The hard problem is not solved by repetition.
+
+
+---
+
+## Evidence governance update — 2026-12-20
+
+The current authoritative ds005684 status and the mandatory IR1.2 preflight gates are consolidated in [Canonical Current Evidence Status — 2026-12-20](../evidence/CANONICAL_CURRENT_STATUS_2026-12-20.md). The full IR1.2 outcome analysis must not begin until every listed gate is documented as PASS and the protocol, code, environment, dataset manifest, seeds, and analysis configuration are frozen before outcome inspection. IR1.1 remains pipeline-specific and non-replicated.

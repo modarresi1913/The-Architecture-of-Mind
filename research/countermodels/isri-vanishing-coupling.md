@@ -1,57 +1,64 @@
-# ISRI Vanishing-Coupling Witness (Proposition P.10, corrected)
+# ISRI Vanishing-Coupling Witness (Proposition P.10, audited correction)
 
 ## Stable identifier
-
 `CM-ISRI-VC` (Countermodel, ISRI, Vanishing Coupling)
 
-**Status:** PROVED-IN-FRAMEWORK (countermodel)
-**Target hypothesis:** [`../hypotheses/ISRI.md`](../hypotheses/ISRI.md)
+**Status:** PROVED-IN-FRAMEWORK (finite mathematical countermodel; not a consciousness result)  
+**Target hypothesis:** [ISRI](../hypotheses/ISRI.md)  
+**Formal statement:** [P.10](../proofs-and-propositions/P.10-vanishing-coupling.md)
 
 ---
 
-## The countermodel
+## 1. Kernel
 
-Take two binary components $X_1, X_2 \in \{0, 1\}$ and $0 < \varepsilon < 1/2$. Given the old state $x$, update the two coordinates independently with:
+Let $X_1,X_2\in\{0,1\}$ and $0<\varepsilon<1/2$. Given the old state $x=(x_1,x_2)$, update the coordinates conditionally independently:
+$$p_1(x)=\Pr(X'_1=1\mid x)=\frac12+\varepsilon(2x_2-1),$$
+$$p_2(x)=\Pr(X'_2=1\mid x)=\frac12+\varepsilon(2x_1-1).$$
 
-$$\Pr(X_1^{t+1} = 1 \mid x) = 1 - \varepsilon + \varepsilon x_2, \quad \Pr(X_2^{t+1} = 1 \mid x) = 1 - \varepsilon + \varepsilon x_1.$$
+Write $r=1/2-\varepsilon$ and $s=1/2+\varepsilon$. In state order $(00,01,10,11)$:
+$$
+P_\varepsilon=\begin{pmatrix}
+r^2&rs&rs&s^2\\
+rs&r^2&s^2&rs\\
+rs&s^2&r^2&rs\\
+r^2&rs&rs&s^2
+\end{pmatrix}.
+$$
+Every entry is strictly positive. Hence the finite chain is irreducible and aperiodic and has a unique stationary distribution.
 
-Every one-step transition between the four joint states has positive probability. The chain is irreducible and aperiodic, with a unique stationary distribution and a strictly positive spectral gap. Both directed influences are nonzero for every $\varepsilon > 0$, so the influence graph is strongly connected.
+## 2. Exact stationary and spectral results
 
-Yet the total-variation distance between the next-step Bernoulli marginal for component 1 under $x_2 = 0$ versus $x_2 = 1$ is exactly $\varepsilon$; same for component 2. Letting $\varepsilon \to 0$ makes both influences arbitrarily small while the qualitative conditions (strong connectivity, positive spectral gap) remain satisfied.
+The stationary distribution is
+$$\pi_\varepsilon=(1/4-\varepsilon/2,\;1/4,\;1/4,\;1/4+\varepsilon/2).$$
+The eigenvalues are $1,0,4\varepsilon^2,-2\varepsilon$. With the absolute-eigenvalue convention, the spectral gap is $1-2\varepsilon$, strictly positive for every $0<\varepsilon<1/2$.
 
-**Corrected $J_{\mathrm{cut}}$ value:** $J_{\mathrm{cut}} = 2\varepsilon$ (not $\varepsilon$, as in the earlier RETIRED version).
+## 3. Directed influences and cut value
 
----
+For a Bernoulli distribution, total-variation distance equals the absolute difference in its success probabilities. Flipping $x_2$ changes $p_1$ from $r$ to $s$, and flipping $x_1$ changes $p_2$ from $r$ to $s$. Therefore
+$$d_{1\leftarrow2}=d_{2\leftarrow1}=s-r=2\varepsilon.$$
+For $A=\{1,2\}$ the two directed cut sums are each $2\varepsilon$, so the canonical min-cut definition yields
+$$J_{\mathrm{cut}}(A)=2\varepsilon.$$
 
-## What it shows
+Thus $J_{\mathrm{cut}}\to0$ as $\varepsilon\to0^+$, even though every member of the family has a strongly connected influence graph, a strictly positive transition matrix, and a positive spectral gap. Qualitative conditions alone therefore supply no uniform positive lower bound on cut influence.
 
-Strong connectivity and a strictly positive spectral gap, by themselves, imply no uniform strictly positive lower bound on intercomponent causal influence. The qualitative ISRI conditions can be satisfied with arbitrarily weak coupling.
+## 4. What it shows and does not show
 
----
+**Shows:** the qualitative conditions of strong connectivity and positive spectral gap do not entail robust or uniformly bounded-away-from-zero causal coupling.
 
-## Scope
+**Does not show:** that $J_{\mathrm{cut}}$ is a measure of phenomenal integration, that the system is conscious, or that ISRI is a correct psychophysical identity. ISRI's bridge remains conjectural.
 
-- The example uses the observational transition kernel, or an intervention family that preserves both dependencies.
-- It does not satisfy the closure condition under arbitrary edge-deleting hard interventions.
-- It does not establish $J(A) > \theta$: $J$ and $\theta$ remain unspecified in the ISRI proposal.
-- It demonstrates that the stated qualitative ingredients of $C(A)$ alone do not enforce robust coupling.
+## 5. Reproducibility
 
----
+Run `python research/proofs-and-propositions/verify_p10_vanishing_coupling.py`. The standard-library verification checks the exact matrix, positivity, stochasticity, stationary distribution, eigenvalues, spectral gap, directed influences, cut value, and vanishing-coupling sequence. The same test is run in CI.
 
-## Status
+## 6. Historical note
 
-**PROVED-IN-FRAMEWORK.** The corrected family is verified by direct computation.
-
----
-
-## Historical note
-
-The earlier vanishing-coupling family ($1 - \varepsilon + \varepsilon x_2, 1 - \varepsilon + \varepsilon x_1$) was **RETIRED** after audit (absorbing-state defect). The corrected family has $J_{\mathrm{cut}} = 2\varepsilon$, not $\varepsilon$. See [`../proofs-and-propositions/vanishing-coupling-correction.md`](../proofs-and-propositions/vanishing-coupling-correction.md).
-
----
+The former family
+$$p_1=1-\varepsilon+\varepsilon x_2,\qquad p_2=1-\varepsilon+\varepsilon x_1$$
+is **RETIRED**. At state $11$ it has an absorbing state, so it is not irreducible and does not have a strictly positive transition matrix. Under the current definition it also gives $J_{\mathrm{cut}}=\varepsilon$, not $2\varepsilon$. No claim in this record relies on that family.
 
 ## Cross-references
-
-- [`../hypotheses/ISRI.md`](../hypotheses/ISRI.md)
-- [`../proofs-and-propositions/Jcut-definition.md`](../proofs-and-propositions/Jcut-definition.md)
-- [`../proofs-and-propositions/vanishing-coupling-correction.md`](../proofs-and-propositions/vanishing-coupling-correction.md)
+- [ISRI hypothesis](../hypotheses/ISRI.md)
+- [$J_{\mathrm{cut}}$ definition](../proofs-and-propositions/Jcut-definition.md)
+- [P.10](../proofs-and-propositions/P.10-vanishing-coupling.md)
+- [Historical correction record](../proofs-and-propositions/vanishing-coupling-correction.md)

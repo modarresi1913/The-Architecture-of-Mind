@@ -99,6 +99,7 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
             rows.append(row)
             continue
         seen.add(key)
+        groups[sub].append(row)
         try:
             meta = inspect_nifti(path)
             row.update(meta)
@@ -118,19 +119,31 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
             row["status"] = "ERROR" if problems else "PASS_HEADER"
             if problems:
                 errors.append(f"{key}: {row['error']}")
-            groups[sub].append(row)
         except Exception as exc:
             row["error"] = f"{type(exc).__name__}: {exc}"
             errors.append(f"{key}: {row['error']}")
         rows.append(row)
 
+    # ds005684 v1.0.1 has one run per session: ses-01/run-01 through
+    # ses-04/run-04. Count-only checks are insufficient because a malformed
+    # inventory could otherwise substitute a wrong session/run pair and pass.
+    expected_pairs = {(f"{i:02d}", f"{i:02d}") for i in range(1, expected_runs_per_subject + 1)}
     subject_results = []
     for sub, items in sorted(groups.items()):
+        observed_pairs = {(item.get("session"), item.get("run")) for item in items}
+        missing_pairs = sorted(expected_pairs - observed_pairs)
+        unexpected_pairs = sorted(observed_pairs - expected_pairs)
+        mismatches = []
+        if missing_pairs:
+            mismatches.append({"run": None, "reasons": [f"missing_session_run_pairs:{missing_pairs}"]})
+        if unexpected_pairs:
+            mismatches.append({"run": None, "reasons": [f"unexpected_session_run_pairs:{unexpected_pairs}"]})
+
         # Runs within a participant must share a voxel-to-world grid for direct
         # voxelwise run-wise decoding without an explicit validated transform.
-        reference = items[0]
-        mismatches = []
-        for item in items[1:]:
+        valid_items = [item for item in items if "affine" in item]
+        reference = valid_items[0] if valid_items else None
+        for item in valid_items[1:]:
             reasons = []
             if item.get("shape") != reference.get("shape"):
                 reasons.append("shape")
@@ -152,16 +165,24 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
             "subject": sub,
             "runs_checked": len(items),
             "expected_runs": expected_runs_per_subject,
-            "within_subject_grid_consistent": not mismatches,
-            "reference_run": reference.get("run"),
+            "observed_session_run_pairs": sorted([list(x) for x in observed_pairs]),
+            "missing_session_run_pairs": [list(x) for x in missing_pairs],
+            "unexpected_session_run_pairs": [list(x) for x in unexpected_pairs],
+            "within_subject_grid_consistent": not mismatches and reference is not None and len(valid_items) == len(items),
+            "reference_run": reference.get("run") if reference else None,
             "mismatches": mismatches,
         })
 
     run_count_ok = len(files) == expected_runs
     subject_count_ok = len(groups) == expected_subjects
+    session_run_inventory_ok = all(
+        set((item.get("session"), item.get("run")) for item in items) == expected_pairs
+        and len(items) == expected_runs_per_subject
+        for items in groups.values()
+    ) and subject_count_ok
     all_subjects_consistent = all(x["within_subject_grid_consistent"] for x in subject_results)
     all_headers_pass = len(rows) == expected_runs and all(x.get("status") == "PASS_HEADER" for x in rows)
-    status = "PASS" if run_count_ok and subject_count_ok and all_subjects_consistent and all_headers_pass else "BLOCKED"
+    status = "PASS" if run_count_ok and subject_count_ok and session_run_inventory_ok and all_subjects_consistent and all_headers_pass else "BLOCKED"
     return {
         "audit_id": "IR12-GEOMETRY-HEADER-001",
         "dataset": "OpenNeuro ds005684 v1.0.1",
@@ -178,6 +199,7 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
         "checks": {
             "complete_run_inventory": run_count_ok,
             "expected_subject_count": subject_count_ok,
+            "exact_session_run_inventory": session_run_inventory_ok,
             "all_headers_pass": all_headers_pass,
             "within_subject_grid_consistency": all_subjects_consistent,
             "across_subject_affine_identity_required": False,

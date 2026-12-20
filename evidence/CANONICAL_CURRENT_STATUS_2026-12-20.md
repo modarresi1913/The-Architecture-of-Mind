@@ -147,3 +147,15 @@ No book or chapter files were changed. The hard problem remains **UNRESOLVED**.
 All 65 internal/recovered source-register records have now received an identity/presence/content-class/provenance assessment. See [INTERNAL_ARTIFACT_AUDIT_2026-12-20.md](INTERNAL_ARTIFACT_AUDIT_2026-12-20.md) and [internal-artifact-audit.csv](internal-artifact-audit.csv). This is not a full scientific claim audit; missing original source files and summary-only materials remain explicitly limited.
 
 T6 is **PROVED-IN-FRAMEWORK, conditional on Libkin (2004), Theorem 4.24**. Its finite neighborhood construction regression passed [GitHub Actions run 50621549331](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621549331). The current main snapshot passed Repository Consistency [50621686079](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686079), Markdown Link Check [50621686048](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686048), and ds005684 acquisition safety [50621686024](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686024).
+
+
+## Final repository snapshot — 2026-12-20
+
+Current `main` head at this snapshot: `551186d15fb713f22ea364cbc5e443a5669aecc6`.
+
+- 65/65 internal records are classified in the machine-readable audit. The source register now records content-access classes and corrects the formerly overbroad BZ-266–350, BZ-281–286, and BZ-362–400 range statuses.
+- CSV Structure Validation passed for the source register (run [50621901091](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621901091)); the claim register (run [50621601659](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621601659)); and the 65-row internal artifact audit (run [50621664131](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621664131)).
+- The current main head passed Repository Consistency (run [50621994068](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621994068)), Markdown Link Check (run [50621994062](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621994062)), and ds005684 acquisition-safety tests (run [50621994093](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621994093)).
+- T6's dedicated finite neighborhood-construction regression passed (run [50621549331](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621549331)).
+
+These checks validate repository/process structure and the finite construction regression. They do not constitute full scientific review of all 65 internal artifacts, independent reproduction of BZ-014/BZ-253/BZ-293/BZ-298/BZ-301, COGITATE decoder reproduction, or a phenomenal bridge.

@@ -2,7 +2,7 @@
 
 **Execution:** GitHub Actions run [#14](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580275051)  
 **Run commit:** `2f34f909ce8ad95ad2eb7984b66c86d40f85e3f7`  
-**Artifact:** [pyphi-reference-results.zip](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580201311/artifacts/17347570642)  
+**Artifact:** [pyphi-reference-results.zip](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580275051/artifacts/17346984125)  
 **Artifact SHA-256:** `c78ac6afe6fdb69bedefec865a2b140a3196233e59e0d67577aa6b7491c1663d`  
 **Environment:** Python 3.13.18; PyPhi 2.0.0rc4; NumPy 2.5.5. Full package freeze: [environment.lock.txt](../../benchmarks/pyphi-reference/environment.lock.txt).  
 **Result:** all benchmark steps completed successfully; the exact Python 3.13.18 and package lock was verified; CSV and JSON outputs were uploaded.

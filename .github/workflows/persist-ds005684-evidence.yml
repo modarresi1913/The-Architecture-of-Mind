@@ -36,13 +36,22 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/source-timing
 
+      - name: Download all-subject session-01 T1w provenance artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ds005684-v1.0.1-t1w-provenance
+          run-id: 50630776866
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/source-t1w
+
       - name: Persist immutable derived evidence (no raw NIfTI payloads)
         run: |
           set -euo pipefail
           DEST="experiments/replication/results/ds005684_ir1_2_evidence_2026-12-20"
-          mkdir -p "$DEST/geometry" "$DEST/timing"
+          mkdir -p "$DEST/geometry" "$DEST/timing" "$DEST/t1w"
           cp -a /tmp/source-geometry/. "$DEST/geometry/"
           cp -a /tmp/source-timing/. "$DEST/timing/"
+          cp -a /tmp/source-t1w/. "$DEST/t1w/"
           cat > "$DEST/README.md" <<'EOF'
           # ds005684 IR1.2 — immutable derived evidence
 
@@ -60,6 +69,7 @@ jobs:
           - `geometry/cohort-evidence/`: per-participant NIfTI header JSON, run-level CSV, subject-level JSON, and SHA-256 manifests for all 140 BOLD files.
           - `timing/task-timing-reconciliation.json` and `.md`: dataset-wide event timing reconciliation.
           - `timing/corrected-design/`: per-run corrected design metrics and summary.
+          - `t1w/`: session-01 T1w provenance/header manifest and SHA-256 for all 35 subjects (35/35 pass).
 
           The audit reads NIfTI headers and complete-file hashes only. It does not contain neural outcome analyses and does not establish a consciousness claim.
           EOF

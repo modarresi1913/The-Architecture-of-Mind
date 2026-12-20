@@ -10,7 +10,7 @@ on:
       - "experiments/replication/qc_spm_preprocess_sub01.py"
       - "experiments/replication/audit_ds005684_design_with_motion_sub01.py"
       - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
-      - "experiments/replication/test_ds005684_spm_multiband_timing.py"
+      - "experiments/replication/test_ds005684_spm_multiband_timing.py"\n      - "experiments/replication/test_qc_spm_preprocess_sub01.py"
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
       - name: Test multiband slice-timing reconstruction
         run: |
           set -euo pipefail
-          pytest -q experiments/replication/test_ds005684_spm_multiband_timing.py
+          pytest -q experiments/replication/test_ds005684_spm_multiband_timing.py experiments/replication/test_qc_spm_preprocess_sub01.py
 
       - name: Install exact OpenNeuro snapshot and retrieve sub-01 inputs
         run: |

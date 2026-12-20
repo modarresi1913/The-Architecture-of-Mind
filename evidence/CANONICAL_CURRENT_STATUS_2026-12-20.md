@@ -119,7 +119,7 @@ The OpenNeuro mirror's `CHANGES` file states that v1.0.1 (2026-04-14) replaced T
 - P.10's absorbing-state witness is retired. The symmetric noisy-copy finite witness is recorded with its exact matrix, stationary distribution, eigenvalues, absolute spectral gap, directed influences, and $J_{\mathrm{cut}}=2\varepsilon$. Its executable finite-model verifier passed in [GitHub Actions run #4](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50618519646). This is a mathematical consistency test, not independent replication or phenomenal evidence.
 - P.13 cut-direction notation is corrected; $J_{\mathrm{cut}}$ now states finite alphabets, finite vertex set, and finite nonempty intervention family. P.14 explicitly requires a common finite nonempty intervention family and a uniform TV bound on coordinate-marginal conditional kernels.
 - H.1 and P.9 now include full repository-visible model-theoretic proofs. They do not establish metaphysical zombie possibility or rule out an independently defended psychophysical bridge.
-- T6 / BZ-022V.2 is **OPEN / NOT AUDITABLE FROM THE REPOSITORY** until the canonical structures, operational property $R$, exact Hanf-locality theorem application, and complete reduction are supplied.
+- T6 / BZ-022V.2 is now **PROVED-IN-FRAMEWORK, conditional on Libkin (2004), Theorem 4.24**. The complete proof text was present in the v1.5 PDF but missing from the repository stub; it is now exposed with the exact threshold-equivalence citation and a finite-grid construction regression. This is a finite-model-theoretic result, not a phenomenal bridge.
 - The unrestricted Theorem 8.9 remains **OPEN / NOT PROVED**. BZ-048 refutes an attempted exhaustiveness step, not the theorem itself.
 - BZ-014 and BZ-253 are **COMPUTED-UNVERIFIED**, not independently replicated.
 
@@ -138,6 +138,6 @@ Current main snapshot at this audit: `ac6378868a251f197b72ad04b48067c27011bcf2`.
 - Markdown Link Check: PASS on current main — [run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620588895).
 - ds005684 acquisition-safety tests: PASS on current main — [run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620588925).
 
-These CI results verify code execution for the finite P.10 witness and repository structure, links, CSV shape, and acquisition-safety tests. They do not independently verify every source claim, close T6, reproduce the COGITATE decoder, validate IR1.1 independently, or establish E1, E2, E3, or a physical-to-phenomenal bridge.
+These CI results verify code execution for the finite P.10 witness and repository structure, links, CSV shape, and acquisition-safety tests. The T6 proof is now repository-visible and its dedicated finite construction check is pending CI. None of these checks independently verifies every source claim, reproduces the COGITATE decoder, validates IR1.1 independently, or establishes E1, E2, E3, or a physical-to-phenomenal bridge.
 
 No book or chapter files were changed. The hard problem remains **UNRESOLVED**.

@@ -25,44 +25,38 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install DataLad and git-annex
+      - name: Verify pinned OpenNeuro snapshot metadata
         run: |
           set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y git-annex
-          python -m pip install "datalad==1.1.0"
-
-      - name: Install exact OpenNeuro snapshot and retrieve upstream scripts
-        run: |
-          set -euo pipefail
-          git config --global user.name "Research Automation"
-          git config --global user.email "research-automation@example.invalid"
-          datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
+          git clone --quiet https://github.com/OpenNeuroDatasets/ds005684.git ds005684
           git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
-          test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
-          datalad get --jobs 2 -- \
-            code/fmri_analysis/job_preprocess_ColSim_verXXXX.m \
-            code/fmri_analysis/set_general_info_ColSim.m \
-            code/task/task_0212_block1_CB1.sce \
-            code/task/task_0212_block1_CB2.sce
-          mkdir -p upstream-code/fmri_analysis upstream-code/task
-          cp -L ds005684/code/fmri_analysis/job_preprocess_ColSim_verXXXX.m upstream-code/fmri_analysis/
-          cp -L ds005684/code/fmri_analysis/set_general_info_ColSim.m upstream-code/fmri_analysis/
-          cp -L ds005684/code/task/task_0212_block1_CB1.sce upstream-code/task/
-          cp -L ds005684/code/task/task_0212_block1_CB2.sce upstream-code/task/
-          cat > upstream-code/SHA256SUMS.expected <<'EOF'
-          a0b8efeb57619c50ea01ef151acf3bc6470fa03bc2e08b12b8802d985919534c  fmri_analysis/job_preprocess_ColSim_verXXXX.m
-          79852e1b9cfa2a8c66817a37007b44d55c35393d25f606e548ca9bac2a3d119c  fmri_analysis/set_general_info_ColSim.m
-          b30c56a230a20951697eaaf7cae1bf7f3ba417046507e0abec4bac7e3804119f  task/task_0212_block1_CB1.sce
-          e9a5e1dfdb437f5eb14ecb1f9f6bd1ae78139314c52e2d4273656559a2015ae0  task/task_0212_block1_CB2.sce
-          EOF
-          (cd upstream-code && sha256sum -c SHA256SUMS.expected)
-          {
-            echo "dataset_commit=87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
-            echo "dataset_doi=doi:10.18112/openneuro.ds005684.v1.0.1"
-            echo "retrieved_at_utc=$(date -u +%FT%TZ)"
-            echo "sha256_verification=PASS"
-          } > upstream-code/RETRIEVAL-METADATA.txt
+          test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1d5bd7d210e65ae1152a0" || test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("ds005684/dataset_description.json").read_text())
+          assert d.get("DatasetDOI") == "doi:10.18112/openneuro.ds005684.v1.0.1", d
+          assert d.get("BIDSVersion") == "1.9.0", d
+          PY
+
+      - name: Retrieve and hash-verify upstream scripts from public annex S3
+        run: |
+          set -euo pipefail
+          python experiments/replication/ds005684_annex_probe.py upstream-code
+          test -f upstream-code/annex-probe-report.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("upstream-code/annex-probe-report.json")
+          d=json.loads(p.read_text())
+          assert d["dataset_commit"] == "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+          assert d["verified_objects"] == 4, d
+          (Path("upstream-code")/"RETRIEVAL-METADATA.txt").write_text(
+              "dataset_commit=87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0\\n"
+              "dataset_doi=doi:10.18112/openneuro.ds005684.v1.0.1\\n"
+              "sha256_verification=PASS\\n"
+          )
+          PY
 
       - name: Upload pinned upstream source code
         uses: actions/upload-artifact@v4

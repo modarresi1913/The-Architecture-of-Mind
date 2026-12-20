@@ -277,3 +277,6 @@ The stochastic robustness stage is specified in [Experiment 005](experiments/phe
 
 
 Verified numerical results from the PyPhi reference and matched-pair experiments are summarized in [PYPHI_IIT4_RESULTS.md](experiments/phenomenality/PYPHI_IIT4_RESULTS.md), with raw artifacts linked to the successful workflow.
+
+
+The next benchmark layer compares IIT structures directly up to node relabeling in [Experiment 006](experiments/phenomenality/EXPERIMENT_006_CES_ISOMORPHISM.md), rather than relying only on scalar and count summaries.

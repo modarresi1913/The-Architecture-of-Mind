@@ -174,3 +174,12 @@ The exact pinned OpenNeuro snapshot `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0` w
 An outcome-blind candidate five-column LSS screen evaluated 11,340 designs using an SPM-like impulse HRF, nearest-TR onset rounding, convolution on the original clock and one 30-volume discard. It found zero rank failures and a maximum column-normalized condition number of 3.34677. The complete script, summary, per-run CSV and SHA-256 manifest are preserved by the workflow artifact; the aggregate summary is committed at [event-design-summary.json](../experiments/replication/results/ir1_2_event_design_audit/event-design-summary.json), with the methodological report at [IR1.2 Event Design Audit](../experiments/replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md).
 
 This is only a candidate design-feasibility screen. Because all TSV Stim durations are zero, this does not establish physical display duration or the original GLM event duration. The exact timing specification remains unresolved; G2 remains BLOCKED. The final nuisance model and participant-level design validation remain incomplete; G5 is only PARTIAL. No BOLD data or neural outcomes were analyzed, and IR1.2 remains unauthorized for primary outcome analysis.
+
+
+## IR1.2 timing provenance resolution — 2026-12-20
+
+The primary paper (Hirao et al., 2025, *Scientific Data* 12:389, [DOI 10.1038/s41597-025-04511-0](https://doi.org/10.1038/s41597-025-04511-0)) explicitly distinguishes a 300-ms physical target-color display from the original fMRI GLM, whose 40 event regressors each had duration 0 s. The 140-file v1.0.1 event audit independently found all 11,340 Stim TSV rows encoded with duration 0. Upstream acquisition configuration records TR=1 s, 862 volumes and 30 initial volumes discarded; first Stim events occur at approximately 35 s on the original clock.
+
+Therefore **G2 timing provenance is PASS for IR1.2's primary convention**: use zero-duration impulse regressors, preserve original event onsets, convolve on the original run clock, and discard the first 30 BOLD samples exactly once. The former IR1.1 hard-coded 3.5-s duration is retired. The external `regressors.xlsm` contrast workbook is not deposited, so exact reproduction of original contrast definitions remains unavailable; IR1.2 remains an independent reconstruction, not an exact reproduction.
+
+This closes G2 only. G1, G3, G4, final G5 design validation, G6, G7, full-pipeline G8, G9 and G10 remain open/partial. No primary neural outcome analysis is authorized.

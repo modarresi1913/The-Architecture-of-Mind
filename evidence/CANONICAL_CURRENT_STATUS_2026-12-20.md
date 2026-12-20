@@ -49,7 +49,7 @@ The complete implementation-level findings and test-quality audit are preserved 
 |---|---|---|
 | G1 — Estimand | One primary estimand, population, unit, contrast, target, exclusions and decision rule frozen | OPEN |
 | G2 — Timing provenance | 300-ms physical display, 0-s GLM regressor, 0-s BIDS duration, TR and single 30-volume discard reconciled | **PASS FOR IR1.2 TIMING**; original contrast workbook unavailable |
-| G3 — Spatial alignment | Reference space, registration/resampling, interpolation, coverage, affine QC and exclusion rules specified and tested on synthetic transforms | OPEN |
+| G3 — Spatial alignment | All 140 current-snapshot NIfTI headers audited; qform/sform and within-participant run-grid consistency established; any transform validated before use | **BLOCKED — implementation ready, real-payload audit not run** |
 | G4 — Fold-local construction | Masking and all feature selection fit inside training folds, or an independently justified anatomical mask is frozen; adversarial leakage tests pass | OPEN |
 | G5 — Preprocessing | Full pipeline specified, including motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC; unavailable tools declared | OPEN |
 | G6 — Inference calibration | Exchangeability, permutation unit/count, plus-one p-value, multiplicity family, intervals and synthetic type-I/power calibration fixed | OPEN |
@@ -59,6 +59,21 @@ The complete implementation-level findings and test-quality audit are preserved 
 | G10 — Independent check | Clean-checkout rerun or genuinely independent implementation arranged and documented | OPEN |
 
 No IR1.2 primary outcome should be computed, inspected, or reported before the gates are closed and the pre-outcome freeze is recorded.
+
+### G3 implementation update (2026-12-20)
+
+An outcome-blind NIfTI header audit, adversarial synthetic tests, and a GitHub Actions workflow have been added:
+- [Geometry audit implementation](../experiments/replication/ds005684_ir1_2_geometry_audit.py)
+- [Synthetic geometry tests](../experiments/replication/test_ds005684_ir1_2_geometry_audit.py)
+- [Implementation and synthetic verification report](../experiments/replication/results/IR1.2-GEOMETRY-AUDIT-IMPLEMENTATION-2026-12-20.md)
+- [GitHub Actions workflow](../.github/workflows/ds005684-ir1.2-geometry-audit.yml)
+
+The synthetic workflow passed 4/4 adversarial tests. It checks that within-participant grid mismatches, coded qform/sform disagreement, and incomplete run inventories are detected. This is implementation evidence only; it is not a real-data G3 pass. The full 140-run audit was not run because it requires the pinned BOLD payloads staged on the designated self-hosted runner.
+
+**Methodological correction:** affine equality across participants is not required for participant-level decoding followed by group inference on scalar participant metrics. The relevant direct voxelwise comparison is across runs within each participant, unless a separately validated within-participant transform is used. Do not exclude a participant solely because their affine differs from another participant's. The historical IR1.1 summary's four within-participant inconsistencies remain flags to recheck, not newly confirmed IR1.2 exclusions.
+
+G3 therefore remains **BLOCKED**. No IR1.2 participant inclusion/exclusion decision is newly confirmed, and no primary neural outcome analysis is authorized.
+
 
 ## CI and repository checks
 

@@ -20,6 +20,11 @@ jobs:
         with:
           ref: main
 
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install DataLad and git-annex
         run: |
           sudo apt-get update
@@ -30,6 +35,8 @@ jobs:
       - name: Install pinned OpenNeuro snapshot metadata
         run: |
           set -euo pipefail
+          git config --global user.name "Research Automation"
+          git config --global user.email "research-automation@example.invalid"
           datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
           git -C ds005684 fetch --tags --force
           git -C ds005684 checkout --detach 1.0.1

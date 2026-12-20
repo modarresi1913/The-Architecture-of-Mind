@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Twenty-two external records were checked against publisher, author, JSTOR, Springer, PubMed, OpenNeuro, ARC-Cogitate, and GitHub records; nine accessible full-text articles were checked for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This audit covers the full external-source subset of `source-register.csv`: all 36 external records were checked for bibliographic identity and assigned an explicit primary-source access level. Twelve accessible full texts were checked for the limited descriptive claims recorded below. This is not a full claim-by-claim support audit, nor does it audit all 65 internal/recovered research-artifact records. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;
@@ -178,6 +178,33 @@ The repository `Cogitate-consortium/cogitate-experiment-code` has branches `Exp2
 - Primary-source access: `METADATA_ONLY` (README, branches, and tree listings).
 - Claim support: `NOT_ASSESSED`; no source execution or decoder reproduction was performed.
 
+
+### Remaining external sources: metadata and access-level audit
+
+The following records complete the bibliographic identity review of the external-source subset. Their bibliographic identities are confirmed; access levels and claim-support scope are stated individually.
+
+- **SRC-CHALMERS1996:** *The Conscious Mind: In Search of a Fundamental Theory* (Oxford University Press, 1996). Author bibliographic page and Google Books metadata checked; `METADATA_ONLY`; claim support `NOT_ASSESSED`.
+- **SRC-PAPINEAU2002:** *Thinking about Consciousness* (Oxford University Press, 2002), DOI 10.1093/0199243824.001.0001. Oxford Academic metadata/abstract checked; `ABSTRACT_OR_METADATA_ONLY`; support `ABSTRACT_LEVEL_ONLY`.
+- **SRC-KRIPKE1980:** *Naming and Necessity* (Harvard University Press, 1980). Google Books and library catalogue metadata checked; `METADATA_ONLY`; support `NOT_ASSESSED`.
+- **SRC-GOFF2017:** *Consciousness and Fundamental Reality* (Oxford University Press, 2017), DOI 10.1093/oso/9780190677015.001.0001. Oxford Academic metadata/abstract checked; `ABSTRACT_OR_METADATA_ONLY`; support `ABSTRACT_LEVEL_ONLY`.
+- **SRC-RUSSELL1927:** *The Analysis of Matter* (1927). Project Gutenberg full-text edition and original title page checked; `FULL_TEXT_ACCESSED`; claim support remains `NOT_ASSESSED` because no specific attached passage was audited.
+- **SRC-BAARS1988:** *A Cognitive Theory of Consciousness* (Cambridge University Press, 1988). Author bibliography and national-library/Google Books metadata checked; `METADATA_ONLY`; support `NOT_ASSESSED`.
+- **SRC-KIM1998:** *Mind in a Physical World: An Essay on the Mind-Body Problem and Mental Causation* (MIT Press, 1998). MIT Press publisher metadata checked; `METADATA_ONLY`; support `NOT_ASSESSED`.
+- **SRC-LEWIS1966:** “An Argument for the Identity Theory,” *The Journal of Philosophy* 63(1), 17–25 (1966), DOI 10.2307/2024524. JSTOR issue contents and accessible full-text scan checked; `FULL_TEXT_ACCESSED`; support `CHECKED_SUPPORTS` for the descriptive identity-theory claim.
+- **SRC-BLOCK1995:** “On a Confusion about a Function of Consciousness,” *Behavioral and Brain Sciences* 18(2), 227–247 (1995), DOI 10.1017/S0140525X00038188. Cambridge publisher metadata/abstract checked; `ABSTRACT_OR_METADATA_ONLY`; support `ABSTRACT_LEVEL_ONLY`.
+- **SRC-FINE1994:** “Essence and Modality: The Second Philosophical Perspectives Lecture,” *Philosophical Perspectives* 8, 1–16 (1994), DOI 10.2307/2214160. JSTOR issue contents checked; `METADATA_ONLY`; support `NOT_ASSESSED`.
+- **SRC-LEWIS1986:** *On the Plurality of Worlds* (Blackwell, 1986). WorldCat, OBNB, and Open Library metadata checked; `METADATA_ONLY`; support `NOT_ASSESSED`.
+- **SRC-SHOEMAKER2007:** *Physical Realization* (Oxford University Press, 2007), DOI 10.1093/acprof:oso/9780199214396.001.0001. Oxford Academic metadata/abstract checked; `ABSTRACT_OR_METADATA_ONLY`; support `ABSTRACT_LEVEL_ONLY`.
+- **SRC-BAKER2000:** *Persons and Bodies: A Constitution View* (Cambridge University Press, 2000), DOI 10.1017/CBO9781139173124. Cambridge publisher record and front matter checked; `METADATA_ONLY`; support `NOT_ASSESSED`.
+- **SRC-LEWIS1988:** “What Experience Teaches,” *Proceedings of the Russellian Society*, University of Sydney, 13, 29–57 (1988). University of Cambridge repository record and paper PDF checked; `FULL_TEXT_ACCESSED`; support `CHECKED_SUPPORTS` for the descriptive claim that Lewis treats knowing what an experience is like as an ability rather than possession of a phenomenal fact.
+
+## Complete external-source identity coverage
+
+The source register contains 101 records: 36 external bibliographic/data/software sources and 65 internal research or project-artifact records. All **36 external records** now have a current bibliographic-identity status and a recorded primary-source access level. Across those 36 records, 12 have accessible full texts, seven are abstract/metadata-only, and 17 are metadata-only. Claim-support assessment is narrower: 12 are marked `CHECKED_SUPPORTS`, seven `ABSTRACT_LEVEL_ONLY`, and 17 remain `NOT_ASSESSED`. The latter must not be used as if their attached claims had been checked against the source.
+
+This completes the **bibliographic identity and access-level pass** over the external-source subset. It does not complete claim-by-claim verification, and it does not audit all 65 internal/recovered research-artifact records.
+
+
 ## Register policy after this audit
 
 - `CONFIRMED` means bibliographic identity only.
@@ -188,9 +215,10 @@ The repository `Cogitate-consortium/cogitate-experiment-code` has branches `Exp2
 
 ## Remaining work
 
-1. Audit every remaining source row against authoritative bibliographic metadata.
-2. For each claim-bearing citation, check the exact cited passage, not merely title/abstract/DOI.
-3. For T6, supply the canonical structure definition, the cycle property, the exact Hanf locality theorem statement and hypotheses, and a complete reduction.
+1. Check the exact cited passage for the 17 external records whose claim-support status remains `NOT_ASSESSED`.
+2. For abstract-only records, keep claims strictly within the abstract's scope.
+3. Audit the 65 internal/recovered research-artifact records for primary provenance and version identity.
+4. For T6, supply the canonical structure definition, the cycle property, the exact Hanf locality theorem statement and hypotheses, and a complete reduction.
 4. Keep source identity, source access, and claim support as separate audit dimensions.
 
 ## External records consulted

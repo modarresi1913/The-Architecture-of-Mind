@@ -29,6 +29,7 @@ This register records the epistemic status, assumptions, proof location, and unr
 | BZ-282 | Conditional no-uniqueness | PROVED-IN-FRAMEWORK | Identical physical kernels + label symmetry | App. A.15 | — |
 | BZ-411 | Symmetry-underdetermination dilemma | PROVED-IN-FRAMEWORK (conditional) | Symmetry group G | App. A.16 | — |
 | BZ-413 | Twin-mapping underdetermination | PROVED-IN-FRAMEWORK (conditional) | Twin-mapping transformation | App. A.17 | — |
+| T6 (BZ-022V.2) | Finite-state observability | PROVED-IN-FRAMEWORK (conditional on threshold-Hanf Theorem 4.24) | Finite total-function structures; relational graph encoding; Gaifman degree ≤3; radius/threshold supplied by Libkin Theorem 4.24 | `BZ-022V.2-definability.md`; `verify_t6_hanf_construction.py`; CI | Conditional finite-model-theoretic result only; finite-grid regression is not a formal proof or independent peer review; no phenomenal implication |
 
 
 ## Internal recomputations and automated checks (not independent replication)
@@ -43,7 +44,7 @@ This register records the epistemic status, assumptions, proof location, and unr
 
 | ID | Name | Status | Required for resolution |
 |---|---|---|---|
-| T6 (BZ-022V.2) | Finite-state observability | **OPEN / NOT AUDITABLE FROM REPOSITORY** | Define the canonical structures and cycle property; state the exact bounded-degree and Hanf threshold/radius assumptions; cite the precise external theorem; expose and check the full reduction/proof. |
+
 | Thm 8.9 (unrestricted) | Conditional negative theorem | **OPEN / NOT PROVED** | (1) Proof covering dynamic selectors; OR (2) principled permanent narrowing; OR (3) counterexample to narrowed wording. |
 
 ## Conditional results

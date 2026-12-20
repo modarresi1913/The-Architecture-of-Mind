@@ -51,7 +51,7 @@ jobs:
             sub-01/ses-02/func/sub-01_ses-02_task-color_run-02_bold.nii.gz \
             sub-01/ses-03/func/sub-01_ses-03_task-color_run-03_bold.nii.gz \
             sub-01/ses-04/func/sub-01_ses-04_task-color_run-04_bold.nii.gz \
-            sub-01/anat/sub-01_T1w.nii.gz
+            sub-01/ses-01/anat/sub-01_ses-01_run-01_T1w.nii.gz
 
       - name: Split retained BOLD volumes and validate multiband timing
         run: |

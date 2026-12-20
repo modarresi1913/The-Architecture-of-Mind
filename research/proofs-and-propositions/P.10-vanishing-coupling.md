@@ -34,7 +34,7 @@ The eigenvalues are $1,0,4\varepsilon^2,-2\varepsilon$. Under the absolute-eigen
 
 Changing the source bit of either coordinate changes its Bernoulli parameter from $r$ to $s$, so
 $$d_{1\leftarrow2}=d_{2\leftarrow1}=|s-r|=2\varepsilon.$$
-For the two-node set, the only nontrivial bipartition has one directed influence in each direction. Under the min-of-directed-cut-sums definition,
+For the two-node set with singleton intervention family $U=\{u_0\}$ given by this kernel, the only nontrivial bipartition has one directed influence in each direction. Under the min-of-directed-cut-sums definition,
 $$J_{\mathrm{cut}}=\min\{2\varepsilon,2\varepsilon\}=2\varepsilon.$$
 
 As $\varepsilon\to0^+$, $J_{\mathrm{cut}}\to0$, while for every positive $\varepsilon$ the influence graph remains strongly connected, all transitions remain positive, and the spectral gap remains positive. There is no uniform positive lower bound.

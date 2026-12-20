@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETED_OUTCOME_BLIND_EVENT_AND_CANDIDATE_DESIGN_SCREEN",
+  "dataset_snapshot_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+  "tr_seconds": 1,
+  "volumes_per_run": 862,
+  "discarded_volumes_once": 30,
+  "retained_volumes": 832,
+  "stim_duration_values_in_all_140_files": [
+    "0"
+  ],
+  "files": 140,
+  "rows": 22680,
+  "stim": 11340,
+  "eval": 11340,
+  "report_stim": 5670,
+  "no_report_stim": 5670,
+  "rank_fail": 0,
+  "lss_candidate_fits": 11340,
+  "candidate_design": {
+    "hrf": "SPM-like double-gamma sampled at TR=1s, normalized to peak 1",
+    "event_model": "impulse at nearest TR index from event onset; TSV Stim duration is 0",
+    "columns_per_target": [
+      "target Stim",
+      "other same-condition Stim pooled",
+      "opposite-condition Stim pooled",
+      "intercept",
+      "linear drift"
+    ],
+    "condition_number": "square root of max/min eigenvalue of column-normalized Gram matrix",
+    "warning": "Screening diagnostic only; not a validated final LSS model, not fractional-TR microtime modelling, not BOLD analysis, and not evidence of neural signal."
+  },
+  "candidate_lss_condition_number_max": 3.346769276751155,
+  "candidate_lss_condition_number_median_run_max": 3.340675026417702,
+  "candidate_lss_rank_failures": 0,
+  "workflow_run": 50623107673,
+  "workflow_url": "https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50623107673",
+  "artifact_name": "ds005684-ir1-2-event-design-audit",
+  "artifact_id": 17365030832
+}

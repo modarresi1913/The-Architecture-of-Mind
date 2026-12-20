@@ -1,0 +1,85 @@
+name: ds005684 v1.0.1 acquisition pilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ds005684-acquisition-pilot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acquire-and-audit-sub01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install DataLad and git-annex
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git-annex
+          python -m pip install --upgrade pip
+          python -m pip install "datalad==1.1.0" "numpy==2.1.3" "nibabel==5.3.2"
+
+      - name: Install pinned OpenNeuro snapshot metadata
+        run: |
+          set -euo pipefail
+          datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
+          git -C ds005684 fetch --tags --force
+          git -C ds005684 checkout --detach 1.0.1
+          ACTUAL_COMMIT="$(git -C ds005684 rev-parse HEAD)"
+          EXPECTED_COMMIT="87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+          test "$ACTUAL_COMMIT" = "$EXPECTED_COMMIT"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("ds005684/dataset_description.json")
+          d = json.loads(p.read_text())
+          assert d.get("DatasetDOI") == "doi:10.18112/openneuro.ds005684.v1.0.1", d
+          assert d.get("BIDSVersion") == "1.9.0", d
+          print("Pinned snapshot metadata verified.")
+          PY
+
+      - name: Retrieve subject 01 BOLD payload from OpenNeuro annex
+        working-directory: ds005684
+        run: |
+          set -euo pipefail
+          mapfile -t BOLD_FILES < <(git ls-files 'sub-01/ses-*/func/*_bold.nii.gz')
+          test "${#BOLD_FILES[@]}" -eq 4
+          printf 'Retrieving %s BOLD runs\n' "${#BOLD_FILES[@]}"
+          datalad get --jobs 4 -- "${BOLD_FILES[@]}"
+          for f in "${BOLD_FILES[@]}"; do
+            test -s "$f"
+            if head -c 64 "$f" | grep -q 'git-annex'; then
+              echo "Unresolved annex pointer: $f" >&2
+              exit 1
+            fi
+          done
+          sha256sum "${BOLD_FILES[@]}" > ../sub-01-bold-sha256.txt
+          du -h "${BOLD_FILES[@]}"
+
+      - name: Run real NIfTI geometry audit for subject 01
+        run: |
+          set -euo pipefail
+          python experiments/replication/ds005684_ir1_2_geometry_audit.py \
+            --bids-root ds005684 \
+            --out-dir geometry-audit-sub-01 \
+            --expected-runs 4 \
+            --expected-subjects 1
+          cat geometry-audit-sub-01/geometry-audit.json
+
+      - name: Upload pilot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-v1.0.1-sub-01-pilot
+          path: |
+            geometry-audit-sub-01/
+            sub-01-bold-sha256.txt
+          if-no-files-found: warn

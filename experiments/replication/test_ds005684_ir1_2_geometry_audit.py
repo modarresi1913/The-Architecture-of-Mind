@@ -119,3 +119,15 @@ def test_wrong_dataset_version_metadata_is_blocked_even_when_headers_are_valid(t
     assert result["status"] == "BLOCKED"
     assert result["checks"]["pinned_dataset_identity"] is False
     assert any("DatasetDOI mismatch" in error for error in result["errors"])
+
+def test_submillimeter_qform_sform_rounding_difference_is_tolerated(tmp_path):
+    q = np.eye(4)
+    s = np.eye(4)
+    s[1, 3] = 0.0008
+    for run in range(1, 5):
+        write_run(tmp_path, "sub-01", run, qform=q, sform=s)
+    result = audit(tmp_path, expected_runs=4, expected_subjects=1)
+    assert result["status"] == "PASS"
+    assert result["checks"]["all_headers_pass"] is True
+    assert result["checks"]["within_subject_grid_consistency"] is True
+

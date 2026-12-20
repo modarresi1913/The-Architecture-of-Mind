@@ -261,3 +261,10 @@ A rigorous account of an unresolved problem is more valuable than an unsupported
 **[View the Roadmap](research/research-roadmap.md)**
 
 </div>
+
+
+## Executable research benchmarks
+
+The current computational validation track is documented in [the IIT 4.0 / COGITATE benchmark](benchmarks/IIT4_COGITATE_BENCHMARK.md). The PyPhi reference runner and the exhaustive three-node matched-pair search are in [`benchmarks/pyphi-reference/`](benchmarks/pyphi-reference/README.md). Experiment 003's matching rules and limitations are specified in [its protocol](experiments/phenomenality/EXPERIMENT_003_MATCHED_PAIRS.md).
+
+**Important status:** code is committed, but numerical findings are not reported until a successful GitHub Actions run produces and verifies the raw CSV/JSON artifacts. The hard problem remains unresolved.

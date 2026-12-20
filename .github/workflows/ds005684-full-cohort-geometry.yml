@@ -159,7 +159,7 @@ jobs:
       - name: Build cohort status manifest
         run: |
           python - <<'PY'
-          import json
+          import csv, json
           from pathlib import Path
           root=Path("cohort-evidence")
           rows=[]
@@ -213,6 +213,8 @@ jobs:
               raise SystemExit("BLOCKED: critical acquisition, header, or inventory failures occurred")
           if passed+geometry_blocked!=expected:
               raise SystemExit("BLOCKED: participant statuses are not fully accounted for")
+          if summary["runs_audited"] != 140:
+              raise SystemExit("BLOCKED: the complete 140-run inventory was not audited")
           PY
 
       - name: Assemble durable repository evidence
@@ -226,18 +228,23 @@ jobs:
           cp -a cohort-evidence "$DEST/" 2>/dev/null || true
           find "$DEST" -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > "$DEST/SHA256SUMS"
 
-      - name: Commit complete cohort evidence to main
-        if: success()
+      - name: Commit available cohort evidence to main
+        if: always()
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add experiments/replication/results/ir1_2_geometry/
-          if git diff --cached --quiet; then
-            echo "No evidence changes to commit."
+          DEST="experiments/replication/results/ir1_2_geometry"
+          if [ -f "$DEST/cohort-summary.json" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$DEST/"
+            if git diff --cached --quiet; then
+              echo "No evidence changes to commit."
+            else
+              git commit -m "Publish ds005684 IR1.2 full-cohort geometry evidence"
+              git push origin HEAD:main
+            fi
           else
-            git commit -m "Publish ds005684 IR1.2 full-cohort geometry evidence"
-            git push origin HEAD:main
+            echo "No cohort summary was generated; preserving the Actions artifact if available."
           fi
 
       - name: Upload cohort summary

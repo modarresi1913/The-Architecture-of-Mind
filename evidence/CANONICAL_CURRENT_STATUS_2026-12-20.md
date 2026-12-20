@@ -48,7 +48,7 @@ The complete implementation-level findings and test-quality audit are preserved 
 | Gate | Required preflight evidence | Current status |
 |---|---|---|
 | G1 — Estimand | One primary estimand, population, unit, contrast, target, exclusions and decision rule frozen | OPEN |
-| G2 — Timing provenance | Primary-source task timing recovered; duration and onset conventions justified and cited | OPEN |
+| G2 — Timing provenance | 300-ms physical display, 0-s GLM regressor, 0-s BIDS duration, TR and single 30-volume discard reconciled | **PASS FOR IR1.2 TIMING**; original contrast workbook unavailable |
 | G3 — Spatial alignment | Reference space, registration/resampling, interpolation, coverage, affine QC and exclusion rules specified and tested on synthetic transforms | OPEN |
 | G4 — Fold-local construction | Masking and all feature selection fit inside training folds, or an independently justified anatomical mask is frozen; adversarial leakage tests pass | OPEN |
 | G5 — Preprocessing | Full pipeline specified, including motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC; unavailable tools declared | OPEN |
@@ -164,7 +164,7 @@ These checks validate repository/process structure and the finite construction r
 
 A new outcome-blind synthetic test layer was added for timing/discard primitives, LSS coefficient recovery, run-group separation, training-only mask/scaler behavior, and synthetic signal/null controls. The corrected suite passed 10/10 tests in [GitHub Actions run 50622503306](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503306); repository consistency [50622503243](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503243) and acquisition safety [50622503231](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503231) also passed.
 
-This closes no full IR1.2 gate. G4 and G8 have only primitive-level synthetic tests; G2 timing provenance, G3 geometry, G5 participant-level LSS feasibility, G6 preprocessing, G7 exchangeability/calibration, G9 preregistration freeze and G10 independent review remain open or blocked. No participant-level data or neural outcomes were read in this preflight, and no primary outcome analysis is authorized. See [IR1.2 Synthetic Preflight](../experiments/replication/results/IR1.2-SYNTHETIC-PREFLIGHT-2026-12-20.md).
+This closes no full IR1.2 gate. G4 and G8 have only primitive-level synthetic tests; G3 geometry, final G5 design validation, G6 preprocessing, G7 exchangeability/calibration, G9 preregistration freeze and G10 independent review remain open or blocked. G2 timing provenance is now PASS for the primary convention. No participant-level data or neural outcomes were read in this preflight, and no primary outcome analysis is authorized. See [IR1.2 Synthetic Preflight](../experiments/replication/results/IR1.2-SYNTHETIC-PREFLIGHT-2026-12-20.md).
 
 
 ## IR1.2 event/design preflight update — 2026-12-20
@@ -173,7 +173,7 @@ The exact pinned OpenNeuro snapshot `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0` w
 
 An outcome-blind candidate five-column LSS screen evaluated 11,340 designs using an SPM-like impulse HRF, nearest-TR onset rounding, convolution on the original clock and one 30-volume discard. It found zero rank failures and a maximum column-normalized condition number of 3.34677. The complete script, summary, per-run CSV and SHA-256 manifest are preserved by the workflow artifact; the aggregate summary is committed at [event-design-summary.json](../experiments/replication/results/ir1_2_event_design_audit/event-design-summary.json), with the methodological report at [IR1.2 Event Design Audit](../experiments/replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md).
 
-This is only a candidate design-feasibility screen. Because all TSV Stim durations are zero, this does not establish physical display duration or the original GLM event duration. The exact timing specification remains unresolved; G2 remains BLOCKED. The final nuisance model and participant-level design validation remain incomplete; G5 is only PARTIAL. No BOLD data or neural outcomes were analyzed, and IR1.2 remains unauthorized for primary outcome analysis.
+This is only a candidate design-feasibility screen. The primary paper separately establishes a 300-ms physical display and a 0-s original GLM regressor; all TSV Stim durations are 0. G2 timing provenance is now PASS for IR1.2's primary convention. The final nuisance model and participant-level design validation remain incomplete; G5 is only PARTIAL. No BOLD data or neural outcomes were analyzed, and IR1.2 remains unauthorized for primary outcome analysis.
 
 
 ## IR1.2 timing provenance resolution — 2026-12-20

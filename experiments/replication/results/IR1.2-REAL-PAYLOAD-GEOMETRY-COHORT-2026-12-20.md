@@ -18,7 +18,7 @@ The hosted workflow independently retrieved the four BOLD payloads for each of 3
 - BIDSVersion verified as `1.9.0`.
 - Per-run SHA-256, byte count, NIfTI shape, voxel sizes, datatype, affine, orientation, qform/sform codes and matrices, TR, and spatial bounds were recorded in the workflow artifacts.
 
-The workflow artifact is named `ds005684-v1.0.1-full-cohort-geometry-summary` and is attached to run 50628726010. No raw payload was committed to Git.
+The workflow artifact is named `ds005684-v1.0.1-full-cohort-geometry-summary` and is attached to run 50628726010. The full derived evidence (cohort summary, 35 participant audits, 140 run-level geometry records, and 140 BOLD SHA-256 entries) is now committed under [ds005684 IR1.2 evidence](ds005684_ir1_2_evidence_2026-12-20/). No raw payload was committed to Git.
 
 ## 2. Affine tolerance correction
 

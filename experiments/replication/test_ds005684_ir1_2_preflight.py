@@ -20,9 +20,10 @@ def test_event_timing_uses_original_clock_and_discards_once():
     assert np.flatnonzero(raw).tolist() == [29, 30, 31]
     post = convolved_event([30.0], n, tr, duration=0.0, discard=discard)
     assert post.shape == (n - discard,)
-    # Event at t=30 s maps to index 0 after one 30-volume discard.
-    assert post[0] > 0
-    # Event before discard still contributes its HRF tail; no second offset is applied.
+    # Event at t=30 s maps to retained index 0; the HRF itself is zero at lag 0.
+    assert post[0] == 0.0
+    assert post[1] > 0
+    # Event before discard still contributes its HRF tail at retained index 0.
     pre = convolved_event([29.0], n, tr, duration=0.0, discard=discard)
     assert pre[0] > 0
 

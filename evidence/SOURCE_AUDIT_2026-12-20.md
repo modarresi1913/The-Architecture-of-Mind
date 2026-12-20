@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Twenty-one external records were checked against publisher, author, JSTOR, Springer, PubMed, OpenNeuro, ARC-Cogitate, and GitHub records; nine accessible full-text articles were checked for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Twenty-two external records were checked against publisher, author, JSTOR, Springer, PubMed, OpenNeuro, ARC-Cogitate, and GitHub records; nine accessible full-text articles were checked for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;

@@ -301,6 +301,8 @@ Machine-readable 65-record audit: [internal-artifact-audit.csv](evidence/interna
 
 ### Current automated checks
 
+- **IR1.2 synthetic preflight:** 10/10 outcome-blind synthetic primitive tests passed ([run 50622503306](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503306)); this does not authorize or validate the full neural analysis. [Preflight report](experiments/replication/results/IR1.2-SYNTHETIC-PREFLIGHT-2026-12-20.md).
+
 [![Repository Consistency](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/repository-consistency.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/repository-consistency.yml)
 [![Markdown Link Check](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/markdown-link-check.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/markdown-link-check.yml)
 [![CSV Structure Validation](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/csv-validation.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/csv-validation.yml)

@@ -281,3 +281,12 @@ Verified numerical results from the PyPhi reference and matched-pair experiments
 
 
 The next benchmark layer compares IIT structures directly up to node relabeling in [Experiment 006](experiments/phenomenality/EXPERIMENT_006_CES_ISOMORPHISM.md), rather than relying only on scalar and count summaries.
+
+
+---
+
+## Canonical evidence status — 2026-12-20
+
+The single superseding record for ds005684 acquisition, BZ-248, IR1.1, IR1.2 preflight gates, and current CI status is [Canonical Current Evidence Status — 2026-12-20](evidence/CANONICAL_CURRENT_STATUS_2026-12-20.md). Older status statements remain as historical snapshots and must not be read as current where they conflict with that record.
+
+**IR1.1 is a limited computational reconstruction, not a reproduction of the original neural analysis and not an independent replication.** Its decoding null is specific to its pipeline and does not establish absence of neural information or experience. The hard problem and E1/E2/E3 remain unresolved.

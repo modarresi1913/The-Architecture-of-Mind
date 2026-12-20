@@ -58,3 +58,10 @@ Protocols:
 - [Experiment 005](../../experiments/phenomenality/EXPERIMENT_005_STOCHASTIC_ROBUSTNESS.md)
 
 These are finite computational probes. They do not measure phenomenal experience or establish a physical-to-phenomenal bridge.
+
+
+## Experiment 006 — structure-level matching
+
+The workflow also runs `experiment_006_ces_isomorphism.py`, which compares every pair in the deterministic 27-network family under both IIT 4.0 formalisms using PyPhi's `are_structures_isomorphic()` API. This tests B1-CES (isomorphic structures, different TPM symmetry-group orders) and B2-CES (same symmetry order, non-isomorphic structures), a stronger comparison than the scalar/count summaries in Experiments 003–005.
+
+The documented `structure_signature` omits full repertoires and partitions, so this is not unrestricted identity of all causal objects. See [Experiment 006 protocol](../../experiments/phenomenality/EXPERIMENT_006_CES_ISOMORPHISM.md).

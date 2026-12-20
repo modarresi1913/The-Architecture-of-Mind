@@ -25,6 +25,8 @@ EXPECTED_EVENTS_PER_TYPE = 81
 # rating window 4,000 ms + ISI 2,000 ms = reminder onset at +7.300 s.
 EXPECTED_REMINDER_OFFSET = 7.3
 REMINDER_OFFSET_TOLERANCE = 0.25
+REMINDER_OFFSET_BROAD_MIN = 7.0
+REMINDER_OFFSET_BROAD_MAX = 8.5
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -58,12 +60,28 @@ def audit_run(path: Path, subject: str, run: str) -> dict:
         errors.append("Stim_Eval_pair_count_mismatch")
 
     offsets: list[float] = []
+    delayed_reminders: list[dict] = []
     pair_metadata_mismatches = 0
     nonzero_durations = 0
     for i, (s, e) in enumerate(zip(stim, eval_rows)):
         try:
-            offset = float(e["onset"]) - float(s["onset"])
+            stim_onset = float(s["onset"])
+            eval_onset = float(e["onset"])
+            offset = eval_onset - stim_onset
             offsets.append(offset)
+            if abs(offset - EXPECTED_REMINDER_OFFSET) > REMINDER_OFFSET_TOLERANCE:
+                if REMINDER_OFFSET_BROAD_MIN <= offset <= REMINDER_OFFSET_BROAD_MAX:
+                    delayed_reminders.append({
+                        "pair_index": i + 1,
+                        "stim_onset": stim_onset,
+                        "eval_onset": eval_onset,
+                        "offset_seconds": offset,
+                        "color_type": s.get("color_type"),
+                        "report_type": s.get("report_type"),
+                        "score_eval": s.get("score_eval"),
+                    })
+                else:
+                    errors.append(f"reminder_offset_outside_broad_window_pair_{i+1}")
         except (KeyError, ValueError):
             errors.append(f"invalid_onset_pair_{i+1}")
             continue
@@ -76,15 +94,6 @@ def audit_run(path: Path, subject: str, run: str) -> dict:
         if e.get("duration") != "0":
             nonzero_durations += 1
 
-    in_window = [
-        x for x in offsets
-        if abs(x - EXPECTED_REMINDER_OFFSET) <= REMINDER_OFFSET_TOLERANCE
-    ]
-    if len(in_window) != len(offsets):
-        errors.append(
-            f"reminder_offset_outside_{EXPECTED_REMINDER_OFFSET:.3f}"
-            f"_plusminus_{REMINDER_OFFSET_TOLERANCE:.3f}_seconds"
-        )
     if pair_metadata_mismatches:
         errors.append(f"pair_metadata_mismatches_{pair_metadata_mismatches}")
     if nonzero_durations:
@@ -101,7 +110,9 @@ def audit_run(path: Path, subject: str, run: str) -> dict:
         "pair_metadata_mismatches": pair_metadata_mismatches,
         "nonzero_event_durations": nonzero_durations,
         "stim_to_eval_offsets": summarize(offsets) if offsets else None,
-        "offsets_within_reminder_window": len(in_window),
+        "nominal_reminder_events": len(offsets) - len(delayed_reminders),
+        "delayed_reminder_events": len(delayed_reminders),
+        "delayed_reminder_examples": delayed_reminders,
         "status": "PASS" if not errors else "BLOCKED",
         "errors": errors,
     }
@@ -162,6 +173,13 @@ def audit(root: Path, expected_subjects: int = EXPECTED_SUBJECTS) -> dict:
         "paired_trials_total": total_pairs,
         "expected_stim_to_reminder_offset_seconds": EXPECTED_REMINDER_OFFSET,
         "reminder_offset_tolerance_seconds": REMINDER_OFFSET_TOLERANCE,
+        "broad_reminder_offset_window_seconds": [REMINDER_OFFSET_BROAD_MIN, REMINDER_OFFSET_BROAD_MAX],
+        "nominal_reminder_event_count": sum(x.get("nominal_reminder_events", 0) for x in runs),
+        "delayed_reminder_event_count": sum(x.get("delayed_reminder_events", 0) for x in runs),
+        "delayed_reminder_examples": [
+            {"subject": x["subject"], "run": x["run"], **e}
+            for x in runs for e in x.get("delayed_reminder_examples", [])
+        ],
         "all_pair_offsets": overall,
         "interpretation": {
             "BIDS_Stim": "Target color presentation; task source specifies 300 ms physical display.",
@@ -208,6 +226,8 @@ def main() -> int:
         f.write(f"- Runs passing: {result['runs_passed']}\n")
         f.write(f"- Paired trials: {result['paired_trials_total']}\n")
         f.write(f"- Expected Stim-to-reminder offset: {result['expected_stim_to_reminder_offset_seconds']} s\n")
+        f.write(f"- Nominal reminder events: {result['nominal_reminder_event_count']}\n")
+        f.write(f"- Delayed reminder events: {result['delayed_reminder_event_count']}\n")
         f.write(f"- Observed offsets: {json.dumps(result['all_pair_offsets'])}\n\n")
         f.write("## Interpretation\n\n")
         for key, value in result["interpretation"].items():

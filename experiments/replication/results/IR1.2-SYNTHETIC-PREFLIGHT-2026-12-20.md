@@ -58,3 +58,12 @@ A passing run establishes only that these small helper primitives satisfy their 
 5. Implement the full pipeline only after the above decisions are resolved, then freeze code/config/seeds/environment and obtain independent review.
 
 **Decision:** IR1.2 remains BLOCKED. No primary neural outcome analysis is authorized.
+
+
+## CI execution and defect correction
+
+The first CI attempt ([run 50622410054](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622410054)) exposed an incorrect test expectation: the canonical HRF is zero at lag 0, so an event at the first retained volume correctly has a zero convolved value at that exact sample. The test was corrected to assert the zero-lag value and the positive post-onset response separately. This was a test-fixture defect, not a change to the timing implementation.
+
+The corrected suite passed **10/10 tests** in [GitHub Actions run 50622503306](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503306). Repository consistency [run 50622503243](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503243) and ds005684 acquisition safety [run 50622503231](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503231) also passed on the same code snapshot.
+
+This is still synthetic helper-level evidence only. G2, G3, G5, G6, G7, G9 and G10 remain open/blocked; G4 and G8 are only partially tested. No participant-level outcome analysis was run.

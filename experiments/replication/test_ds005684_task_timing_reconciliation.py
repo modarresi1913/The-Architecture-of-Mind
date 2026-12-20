@@ -14,7 +14,7 @@ def write_events(path: Path, offset: float = 7.3, mismatch: bool = False, durati
             score = "2" if report == "Report" else "9999"
             color = str((i % 9) + 1)
             f.write(f"{onset:.3f}\t{duration}\t{color}\t{report}\tStim\t{score}\n")
-            eval_report = "No_Report" if mismatch and i == 0 else report
+            eval_report = ("Report" if report == "No_Report" else "No_Report") if mismatch and i == 1 else report
             f.write(f"{onset + offset:.3f}\t{duration}\t{color}\t{eval_report}\tEval\t{score}\n")
 
 

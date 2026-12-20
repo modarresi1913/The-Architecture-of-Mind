@@ -35,7 +35,7 @@ This is not a relaxation that admits the four true geometry failures below: thei
 
 ## 3. Cohort result
 
-<badge color="success">31 primary participants pass</badge>
+**31 primary participants pass.**
 
 | Status | Participants | Interpretation |
 |---|---:|---|

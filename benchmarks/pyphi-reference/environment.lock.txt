@@ -1,0 +1,14 @@
+Python 3.13.18
+cloudpickle==3.1.3
+joblib==1.6.0
+more-itertools==11.2.1
+msgspec==0.23.0
+numpy==2.5.5
+pandas==3.1.2
+psutil==7.2.2
+pyphi==2.0.0rc4
+python-dateutil==4.0.0
+PyYAML==6.0.5
+scipy==1.18.1
+tqdm==4.70.2
+tzdata==2026.6

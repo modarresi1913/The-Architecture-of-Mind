@@ -101,13 +101,13 @@ When importing or referencing source material:
 
 ## 5. Source register
 
-The full source register is at [`source-register.csv`](source-register.csv). Each source has the bibliographic and provenance fields plus four distinct verification fields. The historical `legacy_verification_label` preserves the old mixed-status value for audit continuity; it is not a current verification conclusion.
+The full source register is at [`source-register.csv`](source-register.csv). Each source has three current verification dimensions; `legacy_status_label` is retained only as a historical mixed-status field. It may contain values such as VERIFIED, RECOVERED, SUMMARY-ONLY, or MISSING, and must not be read as a current source-verification verdict.
 
-- `bibliographic_identity_status`: whether author/title/publication/year/DOI identity has been checked against authoritative metadata.
-- `primary_source_access_status`: whether the primary source itself was accessed, not merely a citation or abstract.
-- `claim_support_status`: whether the cited material was checked against the exact attached claim.
+- `bibliographic_identity_status`: `CONFIRMED`, `MISMATCH`, or `NOT_ASSESSED`; checks author/title/publication/year/DOI against authoritative metadata.
+- `primary_source_access_status`: `FULL_TEXT_ACCESSED`, `ABSTRACT_OR_METADATA_ONLY`, `METADATA_ONLY`, `NOT_ACCESSED`, or `MISSING`.
+- `claim_support_status`: `CHECKED_SUPPORTS`, `CHECKED_PARTIAL`, `CHECKED_CONTRADICTS`, `ABSTRACT_LEVEL_ONLY`, or `NOT_ASSESSED`.
 
-New or migrated rows default to `NOT_ASSESSED` until each dimension is actually checked. A DOI lookup alone does not establish claim support. `VERIFIED` in the legacy field must not be interpreted as current primary-source or claim-level verification.
+New or migrated rows default to `NOT_ASSESSED` until each dimension is actually checked. A DOI lookup alone does not establish claim support. `ABSTRACT_LEVEL_ONLY` licenses only claims directly supported by the abstract, not details found only in the full text. A row is not fully source-verified unless its identity, access level, and claim-support status are all explicitly assessed at the level required by the attached claim.
 
 ---
 
@@ -131,10 +131,10 @@ When a missing source is recovered:
 
 ## 8. Verification standards
 
-A source is VERIFIED only if:
+The historical word `VERIFIED` is not a controlled current status. Current verification is reported dimension by dimension:
 
-- The original document is accessible.
-- The bibliographic metadata (author, title, publication, year, DOI) is confirmed.
-- The cited content actually supports the attached claim.
+- Bibliographic identity is `CONFIRMED` only after authoritative metadata checks.
+- Primary-source access records whether full text, abstract/metadata, or no primary source was accessed.
+- Claim support is assessed against the exact claim, with the access level disclosed.
 
-A source is UNVERIFIED if any of these conditions cannot be confirmed. UNVERIFIED sources may be cited with a clear "UNVERIFIED" label; they may not be used to support PROVED-IN-FRAMEWORK or REPLICATED claims.
+A source with `NOT_ASSESSED` in any required dimension must not be presented as fully verified. An abstract-only check may support only a claim that is itself stated in the abstract. Bibliographic identity alone does not support a scientific or theoretical claim.

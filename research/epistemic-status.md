@@ -67,7 +67,7 @@ A specified formulation, version, or domain of a claim has been disproven.
 - **What it establishes:** the specified formulation is false in the specified domain.
 - **What it does NOT establish:** that every possible revision of the claim is false.
 - **Promotion requirement:** a counterexample or countermodel within the stated scope.
-- **Example:** the unrestricted form of Theorem 8.9 is effectively REFUTED by the BZ-048 history-sensitive counterexample; the restricted static-selector form survives.
+- **Example:** No current result is used here as a REFUTED theorem. BZ-048 refutes an attempted exhaustiveness inference in the proof strategy for unrestricted Theorem 8.9; it does not itself satisfy the theorem's full target conditions or refute the theorem. The unrestricted theorem therefore remains OPEN / NOT PROVED.
 
 ---
 
@@ -83,6 +83,7 @@ These labels are used for empirical and computational claims that do not fit the
 | **NOT DONE (explicit)** | Proposed experiment or analysis that was not executed. |
 | **RETIRED** | Withdrawn after audit (e.g., erroneous vanishing-coupling family, sum-based cut measure). |
 | **SYNTHESIS** | New research developed after the recovered text ends; not recovered original content. |
+| **OPEN / NOT AUDITABLE** | A formal claim whose exact definitions, proof, or external theorem application are not exposed sufficiently for repository-level checking. This is not a refutation. |
 
 ---
 

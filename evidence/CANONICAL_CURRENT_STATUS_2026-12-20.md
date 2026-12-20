@@ -96,10 +96,12 @@ The 2026-12-19 audit recorded failures for Markdown Link Check and CSV Structure
 - **ds005684 acquisition safety tests #114:** in progress at the time of this record update; the preceding run #112 succeeded.
 - **PyPhi IIT 4.0 reference benchmark #27:** success on commit `bc5c41700ac8198d524a7016435059361e528cb2`.
 
-The historical failures remain visible in the audit trail; they are not erased. On current main commit `eeb2fb105bdf3629b0e44391061362313b5ba6b6`, all three repository checks passed:
-- **Markdown Link Check:** success, run [50631120806](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631120806).
-- **Repository Consistency Check:** success, run [50631120769](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631120769).
-- **ds005684 acquisition safety tests:** success, run [50631120821](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631120821).
+The historical failures remain visible in the audit trail; they are not erased. On the immediately preceding main commit `aec5f002574bca63a125b3317dfe068ed05447e3`, all three repository checks passed:
+- **Markdown Link Check:** success, run [50631251354](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631251354).
+- **Repository Consistency Check:** success, run [50631251315](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631251315).
+- **ds005684 acquisition safety tests:** success, run [50631251297](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50631251297).
+
+This canonical-status update itself triggers a fresh set of checks; its results must be verified before describing the new revision as green.
 
 Additional completed evidence workflows: full BOLD geometry [50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010), corrected event timing/design [50629824769](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50629824769), all-35 T1w provenance [50630776866](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630776866), and evidence persistence [50630982895](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630982895). The SPM12/Octave sub-01 preprocessing pilot [50630521646](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646) remains in progress; no preprocessing success is claimed yet.
 

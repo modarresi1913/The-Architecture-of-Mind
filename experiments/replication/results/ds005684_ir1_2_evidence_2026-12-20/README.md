@@ -14,5 +14,6 @@ This directory preserves derived, outcome-blind evidence from two completed GitH
 - `geometry/cohort-evidence/`: per-participant NIfTI header JSON, run-level CSV, subject-level JSON, and SHA-256 manifests for all 140 BOLD files.
 - `timing/task-timing-reconciliation.json` and `.md`: dataset-wide event timing reconciliation.
 - `timing/corrected-design/`: per-run corrected design metrics and summary.
+- `t1w/`: session-01 T1w provenance/header manifest and SHA-256 for all 35 subjects (35/35 pass).
 
 The audit reads NIfTI headers and complete-file hashes only. It does not contain neural outcome analyses and does not establish a consciousness claim.

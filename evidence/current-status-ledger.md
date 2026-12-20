@@ -204,7 +204,7 @@ These runs verify repository structure, internal links, and the existing acquisi
 
 ## Source and dataset provenance audit round 3 (2026-12-20)
 
-- Targeted source audit: **22 external records**, including nine accessible full texts. This is not a full audit of all 101 source-register records; unreviewed entries remain `NOT_ASSESSED`.
+- External-source bibliography audit: **all 36 external records** in the 101-row register have bibliographic identity and access-level statuses. Twelve full texts were accessed; 24 records are abstract/metadata-only. Claim-support status is narrower: 11 checked-supports, one checked-partial, seven abstract-only, and 17 not assessed. The remaining 65 records are internal/recovered research artifacts, not external bibliographic entries.
 - Bibliographic corrections: Frankish (2016) title corrected to *Illusionism as a Theory of Consciousness*; Tsuchiya & van Boxtel (2010) title corrected; additional DOIs added for Levine (1983), Loar (1990), Perry (1979), Tononi (2004), and Shoemaker (1982).
 - ds005684: OpenNeuro v1.0.1 is the current pinned source. Its 2026-04-14 change log says T1w images for all 35 subjects were replaced because v1.0.0 files were corrupted. The current acquisition record uses v1.0.1; v1.0.0 T1w must not be used. The mirror describes four BIDS sessions per participant, each with a corresponding run label.
 - COGITATE: Experiment 2 BIDS data DOI `10.17617/1.nnma-zh62`, raw-data DOI `10.17617/1.2hd2-sa80`, analysis repository `cogitate-msp2`, and acquisition-code repository `cogitate-experiment-code` are now separate source records. The repository README/metadata discrepancy is retained as unresolved. Archive download and decoder rerun remain **NOT DONE**.

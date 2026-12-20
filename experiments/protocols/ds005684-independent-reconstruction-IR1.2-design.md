@@ -61,6 +61,12 @@ Before freeze, create a source-backed timing table containing:
 
 The initial 30 volumes are to be handled exactly once. Confirm whether event onsets are expressed relative to the original run clock and preserve the correct 30-second offset. Do not subtract 30 volumes twice.
 
+### 4.1 Outcome-blind 140-run event/design screen (2026-12-20)
+
+The pinned v1.0.1 event-file audit inspected all 140 `events.tsv` files: 22,680 rows, 11,340 Stim, 11,340 Eval, 5,670 Report Stim and 5,670 No_Report Stim. Every Stim row has BIDS `duration=0`. The first Stim onset is approximately 35 s and the last approximately 835 s. This does not establish the physical display duration or the original GLM regressor duration; G2 remains BLOCKED.
+
+A preliminary five-column candidate LSS screen (target event, pooled other same-condition events, pooled opposite-condition events, intercept, linear drift) used an SPM-like double-gamma impulse HRF at TR=1 s, nearest-TR onset rounding, convolution on the original clock and one 30-volume discard. It evaluated 11,340 candidate target-trial designs: zero rank failures; maximum normalized condition number 3.34677. This is a design-only feasibility screen, not validation of the final LSS/nuisance model. Full details and provenance are in [IR1.2 Event Design Audit](../replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md); the machine-readable summary is [event-design-summary.json](../replication/results/ir1_2_event_design_audit/event-design-summary.json).
+
 ## 5. Spatial geometry and masking
 
 ### 5.1 Primary cohort

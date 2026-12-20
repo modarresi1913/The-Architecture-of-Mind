@@ -199,3 +199,8 @@ Experiment 004 repeats the exhaustive 27-network design with AND/OR/XNOR and the
 ### Stochastic robustness stage
 
 Experiment 005 adds independent symmetric output noise (`epsilon = 0.05` and `0.15`) to the 27-network AND/OR/XOR family. Every TPM entry is strictly between zero and one, so the common state 011 is reachable in every model. The two formalisms are tested separately at each noise level (108 analyses). See [the protocol](../experiments/phenomenality/EXPERIMENT_005_STOCHASTIC_ROBUSTNESS.md). The workflow enforces the exact Python/package lock before uploading artifacts.
+
+
+### Verified numerical outputs
+
+The first completed numerical results, including the reference formalism comparison, deterministic matched-pair searches, and stochastic robustness search, are summarized in [the PyPhi results report](../experiments/phenomenality/PYPHI_IIT4_RESULTS.md). Raw CSV/JSON outputs are attached to the linked successful GitHub Actions run in that report.

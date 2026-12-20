@@ -1,11 +1,19 @@
 """Synthetic, outcome-blind tests for the IR1.2 NIfTI geometry audit."""
 import numpy as np
 import nibabel as nib
+import json
 
 from ds005684_ir1_2_geometry_audit import audit
 
 
 def write_run(root, subject, run, affine=None, qform=None, sform=None, tr_seconds=1.0, session=None):
+    root.mkdir(parents=True, exist_ok=True)
+    metadata = root / "dataset_description.json"
+    if not metadata.exists():
+        metadata.write_text(json.dumps({
+            "DatasetDOI": "doi:10.18112/openneuro.ds005684.v1.0.1",
+            "BIDSVersion": "1.9.0",
+        }))
     session = f"{run:02d}" if session is None else str(session)
     func = root / subject / f"ses-{session}" / "func"
     func.mkdir(parents=True, exist_ok=True)
@@ -97,3 +105,17 @@ def test_wrong_session_run_pair_is_blocked_even_when_counts_and_geometry_match(t
     assert result["checks"]["exact_session_run_inventory"] is False
     assert result["subjects"][0]["missing_session_run_pairs"] == [["02", "02"], ["03", "03"], ["04", "04"]]
     assert result["subjects"][0]["unexpected_session_run_pairs"] == [["01", "02"], ["01", "03"], ["01", "04"]]
+
+
+def test_wrong_dataset_version_metadata_is_blocked_even_when_headers_are_valid(tmp_path):
+    for run in range(1, 5):
+        write_run(tmp_path, "sub-01", run)
+    metadata = tmp_path / "dataset_description.json"
+    metadata.write_text(json.dumps({
+        "DatasetDOI": "doi:10.18112/openneuro.ds005684.v1.0.0",
+        "BIDSVersion": "1.9.0",
+    }))
+    result = audit(tmp_path, expected_runs=4, expected_subjects=1)
+    assert result["status"] == "BLOCKED"
+    assert result["checks"]["pinned_dataset_identity"] is False
+    assert any("DatasetDOI mismatch" in error for error in result["errors"])

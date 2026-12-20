@@ -11,7 +11,9 @@ import nibabel as nib
 import numpy as np
 
 EXPECTED_VOLUMES = 832
-EXPECTED_SHAPE = (79, 95, 78)
+# SPM12 writes the requested MNI bounding box on a 2-mm grid. The z extent
+# [-70, 85] spans 155 mm, so SPM's inclusive grid contains 79 samples.
+EXPECTED_SHAPE = (79, 95, 79)
 EXPECTED_VOXELS = (2.0, 2.0, 2.0)
 
 

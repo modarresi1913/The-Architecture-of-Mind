@@ -164,7 +164,7 @@ These are dataset DOIs, not software-repository DOIs. The source register's prev
 
 ### SRC-COGITATE-MSP2-REPO — repository scope discrepancy retained
 
-The GitHub repository metadata describes `Cogitate-consortium/cogitate-msp2` as “Cogitate Main Scientific Publication Experiment 2,” and the main tree contains E2-labelled analysis scripts. However, the README still says it contains code for “Main Scientific Paper 1 (MSP1),” names an older paper title, and says the publication DOI and dataset are not yet available. A commit cited in the project replication register (`ff0a7dc601b44495181941f208f09b542924eafb`) exists in this repository, but that does not resolve the README/metadata scope conflict.
+The GitHub repository metadata describes `Cogitate-consortium/cogitate-msp2` as “Cogitate Main Scientific Publication Experiment 2,” and the main tree at commit `a0137e6e7da267697393b195fdfbbeddf640bea4` contains E2-labelled analysis scripts. However, the README still says it contains code for “Main Scientific Paper 1 (MSP1),” names an older paper title, and says the publication DOI and dataset are not yet available. A commit cited in the project replication register (`ff0a7dc601b44495181941f208f09b542924eafb`) exists in this repository, but that does not resolve the README/metadata scope conflict.
 
 - Repository identity: `CONFIRMED`.
 - Primary-source access: `METADATA_ONLY` (repository metadata, README, branch list, and tree listing).

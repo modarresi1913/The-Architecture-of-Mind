@@ -66,13 +66,14 @@ def inspect_nifti(path: Path) -> dict:
         "sform": np.asarray(sform).tolist() if sform is not None else None,
         "qform_sform_max_abs_delta": q_delta,
         "spatial_bounds_world": bounds,
-        "tr_seconds": float(zooms[3]) if len(zooms) > 3 else None,
+        "temporal_unit": hdr.get_xyzt_units()[1],
+        "tr_seconds": (float(zooms[3]) if hdr.get_xyzt_units()[1] == "sec" else (float(zooms[3]) / 1000.0 if hdr.get_xyzt_units()[1] == "msec" else (float(zooms[3]) / 1e6 if hdr.get_xyzt_units()[1] == "usec" else None))) if len(zooms) > 3 else None,
         "nifti_sha256": sha256(path),
         "nifti_bytes": path.stat().st_size,
     }
 
 
-def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: float = 1e-4) -> dict:
+def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: float = 1e-4, expected_subjects: int = 35) -> dict:
     root = root.resolve()
     files = sorted(root.glob("sub-*/ses-*/func/*_bold.nii.gz"))
     rows = []
@@ -150,7 +151,7 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
         })
 
     run_count_ok = len(files) == expected_runs
-    subject_count_ok = len(groups) == 35
+    subject_count_ok = len(groups) == expected_subjects
     all_subjects_consistent = all(x["within_subject_grid_consistent"] for x in subject_results)
     all_headers_pass = len(rows) == expected_runs and all(x.get("status") == "PASS_HEADER" for x in rows)
     status = "PASS" if run_count_ok and subject_count_ok and all_subjects_consistent and all_headers_pass else "BLOCKED"
@@ -164,7 +165,7 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
         "expected_runs": expected_runs,
         "observed_runs": len(files),
         "subjects_observed": len(groups),
-        "subject_count_expected": 35,
+        "subject_count_expected": expected_subjects,
         "affine_tolerance": affine_tolerance,
         "checks": {
             "complete_run_inventory": run_count_ok,
@@ -191,8 +192,9 @@ def main() -> int:
     ap.add_argument("--out-dir", required=True, type=Path)
     ap.add_argument("--expected-runs", type=int, default=EXPECTED_RUNS)
     ap.add_argument("--affine-tolerance", type=float, default=1e-4)
+    ap.add_argument("--expected-subjects", type=int, default=35)
     args = ap.parse_args()
-    result = audit(args.bids_root, args.expected_runs, args.affine_tolerance)
+    result = audit(args.bids_root, args.expected_runs, args.affine_tolerance, args.expected_subjects)
     out = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
     (out / "geometry-audit.json").write_text(json.dumps(result, indent=2) + "\n")

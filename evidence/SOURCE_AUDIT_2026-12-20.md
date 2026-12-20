@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Seven external records were checked against publisher or PubMed metadata; two open full-text articles were read at the level needed for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Sixteen external records were checked against publisher, author, JSTOR, Springer, or PubMed records; eight accessible full-text articles were checked for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;
@@ -59,6 +59,79 @@ The Springer publisher record confirms Leonid Libkin's *Elements of Finite Model
 
 However, this does **not** identify the exact bounded-degree Hanf theorem variant used by T6, establish that the T6 structures satisfy its hypotheses, or prove the reduction from the operational cycle property to a first-order definability contradiction. T6 remains **OPEN / NOT AUDITABLE FROM THE REPOSITORY** until those steps are supplied.
 
+
+### SRC-CHALMERS1995 — author-hosted full text checked
+
+The author-hosted paper confirms the title, author, journal, volume/issue, and pages (*Journal of Consciousness Studies* 2(3), 200–219, 1995). The full text was checked for the paper's distinction between the hard problem and more tractable problems.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `FULL_TEXT_ACCESSED`.
+- Claim support: `CHECKED_SUPPORTS` for the limited historical/conceptual description of Chalmers's formulation of the hard problem.
+
+### SRC-LEVINE1983 — DOI added and metadata corrected
+
+Wiley's publisher record confirms Joseph Levine's “Materialism and Qualia: The Explanatory Gap,” *Pacific Philosophical Quarterly* 64(4), 354–361 (1983), DOI 10.1111/j.1468-0114.1983.tb00207.x. The DOI was absent from the source register.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `METADATA_ONLY`.
+- Claim support: `NOT_ASSESSED`; the full article was not read in this audit.
+
+### SRC-LOAR1990 — DOI added
+
+JSTOR's issue contents confirm Brian Loar's “Phenomenal States,” *Philosophical Perspectives* 4 (1990), pages 81–108, DOI 10.2307/2214188. The DOI was absent from the register.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `METADATA_ONLY`.
+- Claim support: `NOT_ASSESSED`.
+
+### SRC-PERRY1979 — DOI added and full text checked
+
+The article record and accessible paper confirm John Perry's “The Problem of the Essential Indexical,” *Noûs* 13(1), 3–21 (1979), DOI 10.2307/2214792. The full text was checked for its treatment of first-person indexical belief.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `FULL_TEXT_ACCESSED`.
+- Claim support: `CHECKED_SUPPORTS` for the descriptive claim that the paper argues for the explanatory importance of essential indexicals.
+
+### SRC-TONONI2004 — DOI added and open full text checked
+
+The publisher and PubMed records confirm Giulio Tononi's “An Information Integration Theory of Consciousness,” *BMC Neuroscience* 5, article 42 (2004), DOI 10.1186/1471-2202-5-42. The DOI was absent from the register. The open-access full text was checked for the limited description of the original IIT proposal.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `FULL_TEXT_ACCESSED`.
+- Claim support: `CHECKED_SUPPORTS` for the descriptive claim that the article presents an information-integration theory of consciousness; not for the theory's truth.
+
+### SRC-FRANKISH2016 — second bibliographic title error corrected
+
+The register's previous title, “Illusionism as a problem about phenomenal consciousness,” was incorrect. The correct title is **“Illusionism as a Theory of Consciousness”**, by Keith Frankish, *Journal of Consciousness Studies* 23(11–12), 11–39 (2016). The author's publication list and the publisher's issue contents agree; an author eprint of the full target article was checked. The title correction is substantive because the previous title did not identify the cited article.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `FULL_TEXT_ACCESSED`.
+- Claim support: `CHECKED_SUPPORTS` for the descriptive characterization of Frankish's 2016 target article as a presentation of illusionism.
+
+### SRC-CHALMERS2018 — author-hosted full text checked
+
+The author-hosted full text and institutional bibliographic record confirm “The Meta-Problem of Consciousness,” *Journal of Consciousness Studies* 25(9–10), 6–61 (2018). The full text was checked for the limited description of the meta-problem as explaining why we think consciousness poses a hard problem.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `FULL_TEXT_ACCESSED`.
+- Claim support: `CHECKED_SUPPORTS` for that descriptive characterization.
+
+### SRC-SHOEMAKER1982 — DOI added
+
+JSTOR's bibliographic record confirms Sydney Shoemaker's “The Inverted Spectrum,” *The Journal of Philosophy* 79(7), 357–381 (1982), DOI 10.2307/2026213. The DOI was absent from the source register.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `METADATA_ONLY`.
+- Claim support: `NOT_ASSESSED`; the full article was not checked.
+
+### SRC-IOANNOU2026 — open full text checked
+
+Springer's record confirms Savvas Ioannou's “Monadic Panmentalism, the Hard Problem of Consciousness, and the Ingredient Problem,” *Synthese* 208, article 41 (2026), DOI 10.1007/s11229-026-05697-5. The open-access full text was checked for the limited descriptive claim that the paper proposes monadic panmentalism as a response to the hard problem and ingredient problem.
+
+- Bibliographic identity: `CONFIRMED`.
+- Primary-source access: `FULL_TEXT_ACCESSED`.
+- Claim support: `CHECKED_SUPPORTS` for the paper's stated proposal, not for its success or truth.
+
 ## Register policy after this audit
 
 - `CONFIRMED` means bibliographic identity only.
@@ -83,3 +156,13 @@ However, this does **not** identify the exact bounded-degree Hanf theorem varian
 - [PubMed: Lamme (2006)](https://pubmed.ncbi.nlm.nih.gov/16997611/)
 - [PubMed: Dehaene & Changeux (2011)](https://pubmed.ncbi.nlm.nih.gov/21521609/)
 - [Springer: Libkin, *Elements of Finite Model Theory* (2004)](https://link.springer.com/book/10.1007/978-3-662-07003-1)
+- [Wiley: Levine (1983)](https://onlinelibrary.wiley.com/doi/10.1111/j.1468-0114.1983.tb00207.x)
+- [JSTOR: Loar (1990)](https://www.jstor.org/stable/2214188)
+- [Perry (1979) article record](https://doi.org/10.2307/2214792)
+- [Springer: Tononi (2004)](https://link.springer.com/article/10.1186/1471-2202-5-42)
+- [Frankish author publication record (2016)](https://www.keithfrankish.com/publications-by-date/)
+- [Frankish publisher issue contents (2016)](https://www.imprint.co.uk/table-of-contents-jcs-vol-23-no-11-12-novemberdecember-2016/)
+- [Chalmers (1995) author-hosted paper](https://consc.net/papers/facing.pdf)
+- [Chalmers (2018) author-hosted paper](https://consc.net/papers/metaproblem.pdf)
+- [JSTOR: Shoemaker (1982)](https://www.jstor.org/stable/2026213)
+- [Springer: Ioannou (2026)](https://link.springer.com/article/10.1007/s11229-026-05697-5)

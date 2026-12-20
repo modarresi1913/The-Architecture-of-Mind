@@ -31,7 +31,7 @@ This ledger records the enforced epistemic status of every major research item i
 | Proposition H.1 (conservative extension) | PROVED-IN-FRAMEWORK | Model-theoretic; does not establish metaphysical zombies. |
 | Proposition P.17 (label permutation) | PROVED-IN-FRAMEWORK | Formal; does not establish metaphysical inversion. |
 | Proposition P.9 (ISRI non-entailment) | PROVED-IN-FRAMEWORK | — |
-| Proposition P.10 (vanishing coupling, corrected) | PROVED-IN-FRAMEWORK | Corrected from earlier RETIRED version. |
+| Proposition P.10 (audited finite vanishing-coupling witness) | PROVED-IN-FRAMEWORK | Symmetric noisy-copy kernel; exact matrix, stationary distribution, eigenvalues and cut value recorded; executable CI checks the finite construction only. Earlier absorbing-state family is RETIRED. |
 | Proposition P.13 (positive cut influence) | PROVED-IN-FRAMEWORK | — |
 | Proposition P.14 (perturbation bound) | PROVED-IN-FRAMEWORK | Lipschitz bound. |
 | Proposition J.2 (observational equivalence) | PROVED-IN-FRAMEWORK (conditional on screening-off) | Screening-off assumption may be undefended. |
@@ -150,3 +150,17 @@ The IR1.1 results do **not** establish that the brain lacks color information, t
 ## Canonical current evidence record (2026-12-20)
 
 For the current, reconciled ds005684 acquisition, IR1.1, IR1.2 preflight, and CI status, see **[Canonical Current Evidence Status — 2026-12-20](CANONICAL_CURRENT_STATUS_2026-12-20.md)**. This dated record supersedes conflicting earlier status statements while preserving them as historical entries. Do not treat IR1.1 as a reproduction or independent replication; its null findings are pipeline-specific. E1, E2, E3, and the hard problem remain unresolved.
+
+
+---
+
+## Formal-claim audit update (2026-12-20)
+
+| Item | Current audit disposition | Notes |
+|---|---|---|
+| P.10 | **Corrected and executable checks added** | The adopted kernel is $p_1=1/2+\varepsilon(2x_2-1)$ and $p_2=1/2+\varepsilon(2x_1-1)$ for $0<\varepsilon<1/2$. It has strictly positive transition probabilities, stationary distribution $(1/4-\varepsilon/2,1/4,1/4,1/4+\varepsilon/2)$, eigenvalues $1,0,4\varepsilon^2,-2\varepsilon$, spectral gap $1-2\varepsilon$, and $J_{\mathrm{cut}}=2\varepsilon$. The earlier family is RETIRED. |
+| P.13 | **Full proof now in repository** | Finite directed-cut characterization; finite nonempty intervention set is required. |
+| P.14 | **Full proof now in repository** | Uniform TV perturbation assumption is on coordinate-marginal conditional kernels, not full joint kernels. |
+| P.9 / H.1 | **Scope restriction explicit** | Formal non-entailment only; no metaphysical zombie or impossibility conclusion. |
+
+P.10 CI is a mathematical consistency test, not independent replication, empirical validation, or evidence that ISRI explains phenomenal experience. E1, E2, E3 and the hard problem remain OPEN.

@@ -93,7 +93,7 @@ However, **none of this establishes that $J_{\mathrm{cut}}$ measures phenomenal 
 
 ## Countermodels
 
-1. **Vanishing-coupling witness (Proposition P.10, corrected).** Strong connectivity and positive spectral gap do not imply a uniform positive lower bound on intercomponent causal influence. The two-bit $\varepsilon$-coupled family has $J_{\mathrm{cut}} = 2\varepsilon \to 0$ as $\varepsilon \to 0$, while qualitative conditions remain satisfied.
+1. **Vanishing-coupling witness (Proposition P.10, corrected).** Strong connectivity and positive spectral gap do not imply a uniform positive lower bound on intercomponent causal influence. The audited symmetric noisy-copy kernel is specified in P.10: $p_1(x)=1/2+\varepsilon(2x_2-1)$ and $p_2(x)=1/2+\varepsilon(2x_1-1)$. It has strictly positive transitions, stationary distribution $(1/4-\varepsilon/2,1/4,1/4,1/4+\varepsilon/2)$, eigenvalues $1,0,4\varepsilon^2,-2\varepsilon$, and $J_{\mathrm{cut}}=2\varepsilon\to0$. The former absorbing-state family is retired.
 2. **Feedforward functional duplicate.** A time-unrolled implementation may reproduce finite input-output trajectories while lacking recurrence.
 3. **Disconnected copies.** Two independent qualifying networks satisfy $C$ individually but not jointly; ISRI's maximality clause predicts two candidates rather than one.
 4. **Substrate replacement.** Electronic and biological implementations with matched intervention kernels both qualify if $C$ and $J$ are substrate-neutral.

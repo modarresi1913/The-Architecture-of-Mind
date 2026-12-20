@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Prepare sub-01 BIDS BOLD/T1 files for the pinned SPM12 preprocessing pilot.
+
+Only acquisition data are read. The first 30 BOLD volumes are discarded exactly
+once, and retained volumes are written as 3-D NIfTI files numbered 0031..0862
+to match the upstream SPM preprocessing script's file convention.
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+import nibabel as nib
+import numpy as np
+
+EXPECTED_SHAPE = (70, 70, 45, 862)
+EXPECTED_TR = 1.0
+N_DISCARD = 30
+N_VOLUMES = 862
+SLICE_ORDER = [1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 8] * 3
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def decompress_gzip(src: Path, dst: Path) -> None:
+    with gzip.open(src, "rb") as fsrc, dst.open("wb") as fdst:
+        shutil.copyfileobj(fsrc, fdst, length=8 * 1024 * 1024)
+
+
+def check_slice_timing(json_path: Path) -> dict:
+    meta = json.loads(json_path.read_text(encoding="utf-8"))
+    times = meta.get("SliceTiming")
+    if not isinstance(times, list) or len(times) != 45:
+        raise ValueError(f"Expected 45 SliceTiming values in {json_path}")
+    unique = sorted(set(float(x) for x in times))
+    ranks = [unique.index(float(x)) + 1 for x in times]
+    if ranks != SLICE_ORDER:
+        raise ValueError(
+            "SPM source sliceOrder does not match BIDS SliceTiming ranks: "
+            f"observed={ranks}, expected={SLICE_ORDER}"
+        )
+    if int(meta.get("MultibandAccelerationFactor", 0)) != 3:
+        raise ValueError("Expected MultibandAccelerationFactor=3")
+    if abs(float(meta.get("RepetitionTime", -1)) - EXPECTED_TR) > 1e-8:
+        raise ValueError("Expected TR=1.0 s")
+    return {
+        "tr_seconds": float(meta["RepetitionTime"]),
+        "n_slices": len(times),
+        "multiband_factor": int(meta["MultibandAccelerationFactor"]),
+        "unique_slice_times": unique,
+        "slice_order_ranks_match_source": True,
+    }
+
+
+def split_run(bids_root: Path, work_root: Path, run: int) -> dict:
+    subject = "01"
+    session = f"{run:02d}"
+    func = bids_root / f"sub-{subject}" / f"ses-{session}" / "func"
+    stem = f"sub-{subject}_ses-{session}_task-color_run-{session}"
+    gz_path = func / f"{stem}_bold.nii.gz"
+    json_path = func / f"{stem}_bold.json"
+    if not gz_path.is_file():
+        raise FileNotFoundError(gz_path)
+    if not json_path.is_file():
+        raise FileNotFoundError(json_path)
+
+    sidecar = check_slice_timing(json_path)
+    raw_hash = sha256(gz_path)
+    tmp_nii = work_root / f"raw-run-{run:02d}.nii"
+    decompress_gzip(gz_path, tmp_nii)
+    img = nib.load(str(tmp_nii), mmap=True)
+    if tuple(img.shape) != EXPECTED_SHAPE:
+        raise ValueError(f"{gz_path}: expected shape {EXPECTED_SHAPE}, found {img.shape}")
+    zooms = img.header.get_zooms()
+    if abs(float(zooms[3]) - EXPECTED_TR) > 1e-8:
+        raise ValueError(f"{gz_path}: unexpected TR {zooms[3]}")
+
+    out_dir = work_root / "EPIs" / str(run)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    qform, qcode = img.get_qform(coded=True)
+    sform, scode = img.get_sform(coded=True)
+    affine = np.asarray(img.affine, dtype=float)
+
+    written = 0
+    for volume_number in range(N_DISCARD + 1, N_VOLUMES + 1):
+        index = volume_number - 1
+        data = np.asanyarray(img.dataobj[..., index])
+        hdr = img.header.copy()
+        hdr.set_data_shape(data.shape)
+        hdr.set_zooms(zooms[:3])
+        out = nib.Nifti1Image(data, affine, header=hdr)
+        if qform is not None:
+            out.set_qform(qform, code=int(qcode))
+        if sform is not None:
+            out.set_sform(sform, code=int(scode))
+        out_path = out_dir / f"{volume_number:04d}.nii"
+        nib.save(out, str(out_path))
+        written += 1
+
+    tmp_nii.unlink()
+    return {
+        "run": run,
+        "input_file": str(gz_path),
+        "input_sha256": raw_hash,
+        "input_bytes": gz_path.stat().st_size,
+        "shape": list(img.shape),
+        "voxel_sizes_mm": [float(x) for x in zooms[:3]],
+        "tr_seconds": float(zooms[3]),
+        "discarded_volumes": N_DISCARD,
+        "retained_volumes": written,
+        "first_retained_volume": N_DISCARD + 1,
+        "last_retained_volume": N_VOLUMES,
+        "slice_timing": sidecar,
+        "output_directory": str(out_dir),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bids-root", required=True, type=Path)
+    ap.add_argument("--work-root", required=True, type=Path)
+    args = ap.parse_args()
+    args.work_root.mkdir(parents=True, exist_ok=True)
+
+    # Decompress the anatomical image once; SPM segmentation requires an uncompressed NIfTI.
+    anat = args.bids_root / "sub-01" / "anat" / "sub-01_T1w.nii.gz"
+    if not anat.is_file():
+        raise FileNotFoundError(anat)
+    t1_out = args.work_root / "3D" / "T1.nii"
+    t1_out.parent.mkdir(parents=True, exist_ok=True)
+    decompress_gzip(anat, t1_out)
+    t1_img = nib.load(str(t1_out))
+    if len(t1_img.shape) != 3:
+        raise ValueError(f"Expected 3-D T1w, found shape {t1_img.shape}")
+
+    runs = [split_run(args.bids_root, args.work_root, run) for run in range(1, 5)]
+    manifest = {
+        "dataset": "OpenNeuro ds005684 v1.0.1",
+        "subject": "sub-01",
+        "preprocessing_source_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+        "t1w": {
+            "input_file": str(anat),
+            "input_sha256": sha256(anat),
+            "input_bytes": anat.stat().st_size,
+            "shape": list(t1_img.shape),
+            "output_file": str(t1_out),
+        },
+        "runs": runs,
+        "discard_rule": "Volumes 1-30 removed once; volumes 31-862 retained.",
+    }
+    out = args.work_root / "input-manifest.json"
+    out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "subject": "sub-01",
+        "runs": len(runs),
+        "retained_volumes": sum(x["retained_volumes"] for x in runs),
+        "slice_timing_matches_source": all(x["slice_timing"]["slice_order_ranks_match_source"] for x in runs),
+        "manifest": str(out),
+    }, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

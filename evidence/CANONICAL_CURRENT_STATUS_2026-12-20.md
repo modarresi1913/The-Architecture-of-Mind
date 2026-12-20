@@ -125,7 +125,7 @@ The OpenNeuro mirror's `CHANGES` file states that v1.0.1 (2026-04-14) replaced T
 
 ### External sources and datasets
 - The source register contains 103 records: 38 external bibliographic/data/software sources and 65 internal/recovered research artifacts.
-- All 38 external records have current bibliographic-identity and access-level statuses. Twelve full texts were accessed; 26 are abstract/metadata-only. Claim-support assessment is explicitly narrower: 12 checked-supports, one checked-partial, seven abstract-only, and 18 not assessed.
+- All 38 external records have current bibliographic-identity and access-level statuses. Thirteen full texts were accessed; 25 are abstract/metadata-only. Claim-support assessment is explicitly narrower: 12 checked-supports, one checked-partial, seven abstract-only, and 18 not assessed.
 - The source register corrects the Frankish (2016) and Tsuchiya & van Boxtel (2010) titles, adds missing DOIs, separates source identity/access/support, and distinguishes COGITATE Experiment 2 fMRI BIDS, fMRI raw, MEEG BIDS, MEEG raw, analysis-repository, and acquisition-code sources. No COGITATE archive download or decoder rerun is claimed.
 - OpenNeuro ds005684 v1.0.1 is the current pinned source. Its 2026-04-14 change log says T1w images for all 35 participants were replaced because v1.0.0 files were corrupted. Do not use v1.0.0 T1w payloads. The current acquisition record pins v1.0.1. The dataset has four BIDS sessions per participant with corresponding run labels.
 
@@ -138,6 +138,12 @@ Current main snapshot at this audit: `ac6378868a251f197b72ad04b48067c27011bcf2`.
 - Markdown Link Check: PASS on current main — [run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620588895).
 - ds005684 acquisition-safety tests: PASS on current main — [run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50620588925).
 
-These CI results verify code execution for the finite P.10 witness and repository structure, links, CSV shape, and acquisition-safety tests. The T6 proof is now repository-visible and its dedicated finite construction check is pending CI. None of these checks independently verifies every source claim, reproduces the COGITATE decoder, validates IR1.1 independently, or establishes E1, E2, E3, or a physical-to-phenomenal bridge.
+These CI results verify code execution for the finite P.10 witness and T6 finite construction regression, plus repository structure, links, CSV shape, and acquisition-safety tests. T6's regression passed in [run 50621549331](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621549331). None of these checks independently verifies every source claim, reproduces the COGITATE decoder, validates IR1.1 independently, or establishes E1, E2, E3, or a physical-to-phenomenal bridge.
 
 No book or chapter files were changed. The hard problem remains **UNRESOLVED**.
+
+## Internal artifact audit and final CI update
+
+All 65 internal/recovered source-register records have now received an identity/presence/content-class/provenance assessment. See [INTERNAL_ARTIFACT_AUDIT_2026-12-20.md](INTERNAL_ARTIFACT_AUDIT_2026-12-20.md) and [internal-artifact-audit.csv](internal-artifact-audit.csv). This is not a full scientific claim audit; missing original source files and summary-only materials remain explicitly limited.
+
+T6 is **PROVED-IN-FRAMEWORK, conditional on Libkin (2004), Theorem 4.24**. Its finite neighborhood construction regression passed [GitHub Actions run 50621549331](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621549331). The current main snapshot passed Repository Consistency [50621686079](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686079), Markdown Link Check [50621686048](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686048), and ds005684 acquisition safety [50621686024](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621686024).

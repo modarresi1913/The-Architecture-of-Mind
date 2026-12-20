@@ -46,24 +46,24 @@ Before freeze, a simulation and design-matrix audit must establish:
 
 If LSS is not viable, do not silently revert to the IR1.1 color-aggregated GLM. Submit a revised design with a justification and new review before examining outcomes.
 
-## 4. Event timing and duration — hard blocker
+## 4. Event timing and duration — primary convention resolved
 
-IR1.1 hard-coded `STIM_DURATION=3.5` seconds without sufficient provenance. The source audit reports a 300-ms stimulus display duration in the task scripts, while the published fMRI analysis may use an impulse/event regressor. These are not interchangeable facts: display duration, event-file duration, and GLM model duration must be distinguished.
+IR1.1's hard-coded `STIM_DURATION=3.5` seconds is RETIRED and must not be reused. The primary source paper resolves the distinction that was previously ambiguous:
 
-Before freeze, create a source-backed timing table containing:
-1. exact task-source file, snapshot, hash, and line/field proving display duration;
-2. event TSV columns and exact semantics for onset/duration;
-3. published paper/supplement specification for the fMRI event regressor;
-4. upstream MATLAB GLM event construction and contrast definitions, if available;
-5. exact rule translating task time to BOLD acquisition time.
+- **Physical target-color display:** 300 ms (Hirao et al., 2025, Methods, “One-back color similarity judgment task”).
+- **Original fMRI GLM regressor duration:** 0 seconds. The paper states that the 40 time-locked regressors in each run (target colors, evaluation, reminder colors, and responses) each had duration 0; six head-motion parameters were nuisance covariates (Hirao et al., 2025, “Statistical analyses”).
+- **BIDS event duration:** all 11,340 Stim rows across all 140 event TSVs have `duration=0`, confirmed in the pinned v1.0.1 event/design audit.
+- **Acquisition clock:** upstream task configuration records TR=1 s, 862 volumes and 30 initial volumes discarded. The first Stim onset in the event TSVs is approximately 35 s. Onsets remain on the original run clock.
 
-**Primary model rule:** use the duration specified by the original analysis for a faithful reconstruction only if it is recoverable and unambiguous. If the original analysis uses an impulse regressor, use duration 0 for the primary reconstruction and treat 0.3 seconds as a sensitivity model only if the event semantics justify it. If source evidence remains contradictory, IR1.2 is BLOCKED; do not choose 0, 0.3, or 3.5 seconds by looking at which produces a stronger result.
+These are not contradictory: a 300-ms physical display can be represented by an impulse (duration 0) in the published fMRI GLM. Therefore the IR1.2 primary event model uses **duration 0**, matching the published GLM and BIDS event records. Do not substitute 0.3 s or 3.5 s based on outcome performance. Any alternative duration is exploratory only and must be justified independently.
 
-The initial 30 volumes are to be handled exactly once. Confirm whether event onsets are expressed relative to the original run clock and preserve the correct 30-second offset. Do not subtract 30 volumes twice.
+**Clock rule:** construct regressors on the original run clock, convolve on that clock, then remove the first 30 BOLD samples exactly once. Do not subtract 30 seconds from event onsets and also discard 30 volumes. The pinned event/design audit implements this convention and confirms that the first Stim onsets occur after the discard boundary.
+
+The original external `regressors.xlsm` contrast workbook is not deposited with the dataset. Its absence prevents exact reconstruction of the original contrast matrix, but does not leave the event duration ambiguous and does not prevent a transparently labelled independent LSS reconstruction. Do not claim exact reproduction of the original GLM contrasts.
 
 ### 4.1 Outcome-blind 140-run event/design screen (2026-12-20)
 
-The pinned v1.0.1 event-file audit inspected all 140 `events.tsv` files: 22,680 rows, 11,340 Stim, 11,340 Eval, 5,670 Report Stim and 5,670 No_Report Stim. Every Stim row has BIDS `duration=0`. The first Stim onset is approximately 35 s and the last approximately 835 s. This does not establish the physical display duration or the original GLM regressor duration; G2 remains BLOCKED.
+The pinned v1.0.1 event-file audit inspected all 140 `events.tsv` files: 22,680 rows, 11,340 Stim, 11,340 Eval, 5,670 Report Stim and 5,670 No_Report Stim. Every Stim row has BIDS `duration=0`. The first Stim onset is approximately 35 s and the last approximately 835 s. Together with the published paper's 300-ms display and 0-s GLM regressor specification, this resolves G2's primary timing convention.
 
 A preliminary five-column candidate LSS screen (target event, pooled other same-condition events, pooled opposite-condition events, intercept, linear drift) used an SPM-like double-gamma impulse HRF at TR=1 s, nearest-TR onset rounding, convolution on the original clock and one 30-volume discard. It evaluated 11,340 candidate target-trial designs: zero rank failures; maximum normalized condition number 3.34677. This is a design-only feasibility screen, not validation of the final LSS/nuisance model. Full details and provenance are in [IR1.2 Event Design Audit](../replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md); the machine-readable summary is [event-design-summary.json](../replication/results/ir1_2_event_design_audit/event-design-summary.json).
 
@@ -159,7 +159,7 @@ Any other analyses (univariate contrasts, alternative classifiers, alternative m
 | Gate | Required evidence | Failure action |
 |---|---|---|
 | G1 Dataset identity | Pinned v1.0.1 snapshot, immutable manifest, all input hashes reverified in clean environment | BLOCK |
-| G2 Source/timing | Task and GLM source files hash-verified; event timing semantics resolved; duration and 30-volume offset justified | BLOCK |
+| G2 Source/timing | Published display duration (300 ms), GLM regressor duration (0 s), BIDS duration (0 s), TR, and single 30-volume discard convention reconciled; original contrast workbook absence explicitly scoped | PASS FOR IR1.2 TIMING; exact original contrast reproduction remains unavailable |
 | G3 Geometry | Full affine/qform/sform audit; primary cohort defined; resampling validated synthetically for secondary cohort | BLOCK affected cohort |
 | G4 Leakage | Train-only or independent mask; no test-run influence on feature selection/scaling/tuning | BLOCK |
 | G5 GLM design | Trial-level design rank/conditioning, event overlap and timing validated; no silent hard-coded assumptions | BLOCK |

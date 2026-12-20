@@ -19,11 +19,42 @@ n_discard = 30;
 n_retained = n_volumes - n_discard;
 tr = 1.0;
 n_slices = 45;
+
+% Read the exact BIDS SliceTiming arrays preserved in the input manifest.
+% Multiband-3 has 15 distinct acquisition times shared by groups of 3 slices.
+% SPM's slice-timing module supports per-slice times in milliseconds; it does
+% NOT accept the repeated 15-rank pattern as a 45-slice index permutation.
+manifest_file = fullfile(work_root, 'input-manifest.json');
+if ~exist(manifest_file, 'file')
+    error('Missing input manifest with validated BIDS SliceTiming values.');
+end
+manifest = jsondecode(fileread(manifest_file));
+if numel(manifest.runs) ~= n_runs
+    error('Expected timing metadata for all four runs.');
+end
+slice_order = double(manifest.runs(1).slice_timing.slice_timing_ms(:))';
+if numel(slice_order) ~= n_slices
+    error('Expected 45 per-slice acquisition times in milliseconds.');
+end
+unique_times_ms = unique(slice_order);
+if numel(unique_times_ms) ~= 15
+    error('Expected 15 unique acquisition times for multiband factor 3.');
+end
+if any(slice_order < 0 | slice_order >= tr * 1000)
+    error('BIDS slice acquisition times must lie within [0, TR) in milliseconds.');
+end
+for rr = 2:n_runs
+    candidate = double(manifest.runs(rr).slice_timing.slice_timing_ms(:))';
+    if numel(candidate) ~= n_slices || any(abs(candidate - slice_order) > 1e-8)
+        error('SliceTiming differs across runs; refusing to reuse run-1 timing.');
+    end
+end
+% SPM interprets this 45-value non-permutation vector as slice times in ms.
+% Use the median distinct acquisition time as the temporal reference.
+reference_slice = median(unique_times_ms);
+% TA is used by SPM's batch wrapper to reconstruct TR; in time-vector mode,
+% the per-slice timing values above determine the actual shifts.
 ta = tr - (tr / n_slices);
-slice_order = [1 9 2 10 3 11 4 12 5 13 6 14 7 15 8 ...
-               1 9 2 10 3 11 4 12 5 13 6 14 7 15 8 ...
-               1 9 2 10 3 11 4 12 5 13 6 14 7 15 8];
-reference_slice = 1;
 run_dirs = {'1','2','3','4'};
 epi_root = fullfile(work_root, 'EPIs');
 anat_dir = fullfile(work_root, '3D');
@@ -64,7 +95,7 @@ matlabbatch{1}.spm.spatial.realign.estwrite.roptions.mask = 1;
 matlabbatch{1}.spm.spatial.realign.estwrite.roptions.prefix = 'r';
 spm_jobman('run', matlabbatch);
 
-% 2. Slice-timing correction using the source script's multiband-3 slice order.
+% 2. Slice-timing correction using BIDS per-slice acquisition times (ms).
 fprintf('Stage 2/6: slice-timing correction...\n');
 matlabbatch = {};
 for r = 1:n_runs
@@ -77,8 +108,8 @@ for r = 1:n_runs
     matlabbatch{r}.spm.temporal.st.nslices = n_slices;
     matlabbatch{r}.spm.temporal.st.tr = tr;
     matlabbatch{r}.spm.temporal.st.ta = ta;
-    matlabbatch{r}.spm.temporal.st.so = slice_order;
-    matlabbatch{r}.spm.temporal.st.refslice = reference_slice;
+    matlabbatch{r}.spm.temporal.st.so = slice_order; % 45 BIDS slice times in ms
+    matlabbatch{r}.spm.temporal.st.refslice = reference_slice; % reference time in ms
     matlabbatch{r}.spm.temporal.st.prefix = 'a';
 end
 spm_jobman('run', matlabbatch);

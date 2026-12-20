@@ -1,0 +1,60 @@
+"""Tests for SPM-compatible multiband slice timing from BIDS metadata."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from split_ds005684_sub01_for_spm import check_slice_timing
+
+
+TIMES = [
+    0, 0.5225, 0.065, 0.5875, 0.13, 0.6525, 0.195, 0.7175, 0.26,
+    0.7825, 0.325, 0.85, 0.3925, 0.915, 0.4575,
+] * 3
+
+
+def write_sidecar(path: Path, *, times=TIMES, mb=3, tr=1.0):
+    path.write_text(json.dumps({
+        "SliceTiming": times,
+        "MultibandAccelerationFactor": mb,
+        "RepetitionTime": tr,
+    }), encoding="utf-8")
+
+
+def test_multiband_times_are_exported_as_45_spm_milliseconds(tmp_path):
+    sidecar = tmp_path / "bold.json"
+    write_sidecar(sidecar)
+    result = check_slice_timing(sidecar)
+
+    assert result["n_slices"] == 45
+    assert result["multiband_factor"] == 3
+    assert result["spm_input_mode"] == "per-slice acquisition times in milliseconds"
+    assert len(result["slice_timing_ms"]) == 45
+    assert len(set(result["slice_timing_ms"])) == 15
+    assert result["slice_timing_ms"][1] == pytest.approx(522.5)
+    assert result["spm_reference_time_ms"] == pytest.approx(457.5)
+
+
+def test_rejects_wrong_number_of_multiband_time_groups(tmp_path):
+    sidecar = tmp_path / "bold.json"
+    write_sidecar(sidecar, times=TIMES[:-1])
+    with pytest.raises(ValueError, match="45 SliceTiming"):
+        check_slice_timing(sidecar)
+
+
+def test_rejects_wrong_slice_multiplicity(tmp_path):
+    sidecar = tmp_path / "bold.json"
+    altered = TIMES.copy()
+    altered[0] = 0.01
+    write_sidecar(sidecar, times=altered)
+    with pytest.raises(ValueError, match="15 distinct|exactly 3 slices"):
+        check_slice_timing(sidecar)
+
+
+def test_rejects_wrong_multiband_factor(tmp_path):
+    sidecar = tmp_path / "bold.json"
+    write_sidecar(sidecar, mb=2)
+    with pytest.raises(ValueError, match="MultibandAccelerationFactor"):
+        check_slice_timing(sidecar)

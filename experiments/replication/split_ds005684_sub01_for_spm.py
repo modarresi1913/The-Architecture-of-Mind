@@ -21,7 +21,7 @@ EXPECTED_SHAPE = (70, 70, 45, 862)
 EXPECTED_TR = 1.0
 N_DISCARD = 30
 N_VOLUMES = 862
-SLICE_ORDER = [1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 8] * 3
+EXPECTED_TIMING_RANKS = [1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15, 8] * 3
 
 
 def sha256(path: Path) -> str:
@@ -38,27 +38,49 @@ def decompress_gzip(src: Path, dst: Path) -> None:
 
 
 def check_slice_timing(json_path: Path) -> dict:
+    """Validate BIDS multiband timing and export SPM's per-slice times in ms.
+
+    SPM accepts either a permutation of slice indices or a vector of acquisition
+    times in milliseconds. Multiband data have tied slice times, so the latter
+    representation is required; a repeated 15-element rank pattern is not a
+    valid 45-slice acquisition-order permutation.
+    """
     meta = json.loads(json_path.read_text(encoding="utf-8"))
     times = meta.get("SliceTiming")
     if not isinstance(times, list) or len(times) != 45:
         raise ValueError(f"Expected 45 SliceTiming values in {json_path}")
-    unique = sorted(set(float(x) for x in times))
-    ranks = [unique.index(float(x)) + 1 for x in times]
-    if ranks != SLICE_ORDER:
+    times = [float(x) for x in times]
+    unique = sorted(set(times))
+    if len(unique) != 15:
         raise ValueError(
-            "SPM source sliceOrder does not match BIDS SliceTiming ranks: "
-            f"observed={ranks}, expected={SLICE_ORDER}"
+            f"Expected 15 distinct multiband acquisition times for MB=3; found {len(unique)}"
+        )
+    counts = [times.count(t) for t in unique]
+    if counts != [3] * 15:
+        raise ValueError(f"Expected exactly 3 slices at each multiband time; found {counts}")
+    ranks = [unique.index(x) + 1 for x in times]
+    if ranks != EXPECTED_TIMING_RANKS:
+        raise ValueError(
+            "BIDS SliceTiming ranks do not match the pinned source acquisition pattern: "
+            f"observed={ranks}, expected={EXPECTED_TIMING_RANKS}"
         )
     if int(meta.get("MultibandAccelerationFactor", 0)) != 3:
         raise ValueError("Expected MultibandAccelerationFactor=3")
-    if abs(float(meta.get("RepetitionTime", -1)) - EXPECTED_TR) > 1e-8:
+    tr = float(meta.get("RepetitionTime", -1))
+    if abs(tr - EXPECTED_TR) > 1e-8:
         raise ValueError("Expected TR=1.0 s")
+    if min(times) < 0 or max(times) >= tr:
+        raise ValueError("SliceTiming values must lie within [0, TR)")
+    reference_time_ms = float(np.median(unique)) * 1000.0
     return {
-        "tr_seconds": float(meta["RepetitionTime"]),
+        "tr_seconds": tr,
         "n_slices": len(times),
-        "multiband_factor": int(meta["MultibandAccelerationFactor"]),
-        "unique_slice_times": unique,
-        "slice_order_ranks_match_source": True,
+        "multiband_factor": 3,
+        "unique_slice_times_seconds": unique,
+        "slice_timing_ms": [x * 1000.0 for x in times],
+        "spm_input_mode": "per-slice acquisition times in milliseconds",
+        "spm_reference_time_ms": reference_time_ms,
+        "slice_timing_ranks_match_source": True,
     }
 
 

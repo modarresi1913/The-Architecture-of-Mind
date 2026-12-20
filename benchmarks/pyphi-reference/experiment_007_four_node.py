@@ -87,8 +87,11 @@ def full_symmetry_group(tpm: np.ndarray) -> list[tuple[int, ...]]:
             old_state = tuple((old_index >> i) & 1 for i in range(N))
             new_index = state_index(permute_state(old_state, p))
             for old_node in range(N):
-                if not np.array_equal(CM[old_node], CM[p[old_node]]):
-                    valid = False
+                for other_node in range(N):
+                    if CM[old_node, other_node] != CM[p[old_node], p[other_node]]:
+                        valid = False
+                        break
+                if not valid:
                     break
                 if not np.isclose(tpm[old_index, old_node], tpm[new_index, p[old_node]], atol=0.0, rtol=0.0):
                     valid = False
@@ -148,7 +151,6 @@ def main() -> None:
                 f"Manual/PyPhi group-order mismatch for {model_id}: "
                 f"{len(group)} vs {len(pyphi_group)}"
             )
-        group_json = json.dumps(sorted(group), separators=(",", ":"))
         group_conjugacy = conjugacy_canonical_group(group)
         tpm_hash = hashlib.sha256(np.asarray(tpm, dtype="<f8").tobytes()).hexdigest()
         models[model_id] = {
@@ -191,7 +193,6 @@ def main() -> None:
     b2_group_order = []
     ids = sorted(models)
     for formalism in FORMALISMS:
-        row_by_id = {r["model_id"]: r for r in rows if r["formalism"] == formalism}
         for model_a, model_b in itertools.combinations(ids, 2):
             iso = bool(are_structures_isomorphic(
                 ces_by_formalism[formalism][model_a],

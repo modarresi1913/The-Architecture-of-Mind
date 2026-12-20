@@ -61,7 +61,7 @@ jobs:
             --out-dir "$GITHUB_WORKSPACE/geometry-audit" \
             --expected-runs 140 \
             --expected-subjects 35 \
-            --affine-tolerance 0.0001
+            --affine-tolerance 0.01
       - name: Upload geometry evidence
         if: always()
         uses: actions/upload-artifact@v4

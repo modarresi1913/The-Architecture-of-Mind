@@ -31,6 +31,8 @@ jobs:
         run: python benchmarks/pyphi-reference/experiment_004_nonzero_state.py
       - name: Run stochastic matched-pair search across two noise levels
         run: python benchmarks/pyphi-reference/experiment_005_stochastic_robustness.py
+      - name: Compare PyPhi cause-effect structures up to node relabeling
+        run: python benchmarks/pyphi-reference/experiment_006_ces_isomorphism.py
       - name: Capture exact runtime environment
         run: |
           python --version > benchmarks/pyphi-reference/results/environment.txt

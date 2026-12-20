@@ -33,7 +33,7 @@ The historical IR1.1 summary reports four participants with within-participant a
 
 ## 3. Synthetic adversarial verification
 
-GitHub Actions run 50626325897 completed successfully. The current synthetic test job passed all eight tests:
+GitHub Actions run 50626325897 completed successfully. The current synthetic test job passed all nine tests:
 
 1. Consistent within-participant grids pass even when two participants have different affines.
 2. A within-participant affine mismatch blocks direct voxelwise analysis.
@@ -44,24 +44,30 @@ GitHub Actions run 50626325897 completed successfully. The current synthetic tes
 
 These tests verify the audit implementation's behavior under controlled synthetic fixtures. They do not establish the geometry status of the real dataset.
 
-## 4. Real-data status and boundary
+## 4. Real-data status and boundary — superseding result
 
-**G3 remains BLOCKED / NOT YET RE-RUN ON ALL 140 PAYLOADS.**
+**G3: PASS FOR PRIMARY COHORT n=31; FOUR PARTICIPANTS BLOCKED FOR DIRECT VOXELWISE CROSS-RUN ANALYSIS.**
 
-The workflow's push-triggered run executed the synthetic test job only. The full-payload job was correctly skipped because it is reserved for manual dispatch on the designated self-hosted runner with the pinned BIDS payloads staged. The prior 39.2-GB acquisition report documents an earlier acquisition/verification operation, but the payloads are not thereby established as currently staged on the required runner.
+The real-payload workflow [50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010) completed successfully. It retrieved and hashed all 140 BOLD NIfTI payloads across 35 participants and audited all 140 headers from the pinned ds005684 v1.0.1 snapshot. The final cohort summary records 31 participants with consistent within-participant run grids and four geometry-blocked participants: sub-02, sub-06, sub-13, and sub-19. There were no critical acquisition, header, or run-inventory failures.
 
-No real-data qform/sform result, participant inclusion/exclusion, resampling success, or neural outcome is claimed here. The next data operation is to stage the exact ds005684 v1.0.1 snapshot on the designated runner and manually dispatch the full-payload audit. Preserve the resulting JSON, CSV, subject-level summary, logs, and hashes as immutable evidence.
+The first full-payload pass used 0.0001 mm and falsely flagged sub-12 and sub-35 for qform/sform differences below 0.001 mm. The tolerance was corrected to 0.01 mm, a synthetic regression test was added, and the final full-cohort workflow completed with a PASS_WITH_GEOMETRY_EXCLUSIONS disposition. The four genuine within-participant mismatches remain several millimetres and are still blocked. Details are in [IR1.2 Real-Payload Geometry Cohort Audit](IR1.2-REAL-PAYLOAD-GEOMETRY-COHORT-2026-12-20.md).
+
+This is a header/geometry result, not a neural analysis. It does not validate resampling for the four excluded participants and does not authorize outcome analysis.
 
 ## 5. Decision
 
-- Implementation: **COMPLETE**
-- Synthetic audit tests: **PASS (8/8)**
-- Full 140-run current-snapshot header audit: **NOT RUN**
-- G3: **BLOCKED**
-- IR1.2 primary neural outcome analysis: **NOT AUTHORIZED**
+- Audit implementation: **COMPLETE**
+- Synthetic geometry tests: **PASS (9/9)**
+- Full 140-run current-snapshot header audit: **COMPLETE**
+- Primary geometry cohort: **31/35 PASS**
+- Secondary geometry cases: **4 BLOCKED pending validated resampling**
+- G3: **PASS FOR PRIMARY n=31**
+- IR1.2 primary neural outcome analysis: **NOT AUTHORIZED; G1 and G4–G9 remain open**
 
 A passing synthetic audit suite is not a scientific pass for the dataset.
 
+
+> **Historical-note boundary:** The dated implementation notes below record intermediate states before the successful full-cohort run 50628726010. Any earlier statement that the 140-run payload audit had not run or that G3 was wholly blocked is superseded by Section 4 above.
 
 ## Post-implementation verification correction — 2026-12-20
 

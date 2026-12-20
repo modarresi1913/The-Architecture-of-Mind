@@ -2,7 +2,7 @@
 
 This ledger records the enforced epistemic status of every major research item in the program. It is the authoritative source for status labels used throughout the repository.
 
-**Last updated:** 2026-12-12
+**Last updated:** 2026-12-20
 **Authority:** This ledger supersedes any conflicting status statement in earlier documents.
 
 ---

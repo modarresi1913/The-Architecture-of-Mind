@@ -1,0 +1,105 @@
+name: ds005684 SPM12 Octave preprocessing pilot (sub-01)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ds005684-spm12-octave-preprocessing-pilot.yml"
+      - "experiments/replication/split_ds005684_sub01_for_spm.py"
+      - "experiments/replication/spm_preprocess_sub01_octave.m"
+      - "experiments/replication/qc_spm_preprocess_sub01.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preprocess-sub01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install Python data tools and DataLad
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y git-annex octave liboctave-dev gfortran build-essential patch unzip wget default-jre libfftw3-dev libblas-dev liblapack-dev
+          python -m pip install "numpy==2.1.3" "nibabel==5.3.2" "pytest==8.3.5" "datalad==1.1.0"
+          git config --global user.name "Research Automation"
+          git config --global user.email "research-automation@example.invalid"
+          octave --version | head -n 2
+
+      - name: Install exact OpenNeuro snapshot and retrieve sub-01 inputs
+        run: |
+          set -euo pipefail
+          datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
+          git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
+          test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("ds005684/dataset_description.json").read_text())
+          assert d.get("DatasetDOI") == "doi:10.18112/openneuro.ds005684.v1.0.1", d
+          assert d.get("BIDSVersion") == "1.9.0", d
+          PY
+          datalad -C ds005684 get --jobs 4 -- \
+            sub-01/ses-01/func/sub-01_ses-01_task-color_run-01_bold.nii.gz \
+            sub-01/ses-02/func/sub-01_ses-02_task-color_run-02_bold.nii.gz \
+            sub-01/ses-03/func/sub-01_ses-03_task-color_run-03_bold.nii.gz \
+            sub-01/ses-04/func/sub-01_ses-04_task-color_run-04_bold.nii.gz \
+            sub-01/anat/sub-01_T1w.nii.gz
+
+      - name: Split retained BOLD volumes and validate multiband timing
+        run: |
+          set -euo pipefail
+          python experiments/replication/split_ds005684_sub01_for_spm.py \
+            --bids-root ds005684 \
+            --work-root work
+          rm -rf ds005684
+          df -h .
+
+      - name: Install pinned SPM12 r7771 with official Octave patch
+        run: |
+          set -euo pipefail
+          wget -q https://github.com/spm/spm12/archive/r7771.zip
+          unzip -q r7771.zip
+          wget -q https://raw.githubusercontent.com/spm/spm-octave/main/spm12_r7771.patch
+          patch -p3 -d spm12-r7771 < spm12_r7771.patch
+          make -C spm12-r7771/src PLATFORM=octave
+          make -C spm12-r7771/src PLATFORM=octave install
+          octave --no-gui --quiet --eval "addpath('spm12-r7771'); spm_check_installation('basic'); spm('defaults','fmri'); spm_jobman('initcfg'); disp(spm('Ver'));"
+
+      - name: Run source-matched SPM12 preprocessing (outcome-blind)
+        run: |
+          set -euo pipefail
+          octave --no-gui --quiet --eval "addpath('experiments/replication'); spm_preprocess_sub01_octave('work','spm12-r7771');"
+
+      - name: Validate preprocessing outputs and motion QC
+        run: |
+          set -euo pipefail
+          python experiments/replication/qc_spm_preprocess_sub01.py \
+            --work-root work \
+            --out work/preprocessing-qc.json
+          cat work/preprocessing-qc.json
+
+      - name: Upload outcome-blind preprocessing evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-sub01-spm12-octave-preprocessing-pilot
+          path: |
+            work/input-manifest.json
+            work/preprocessing-qc.json
+            work/spm-preprocessing.log
+            work/3D/wBrainmask.nii
+            work/EPIs/1/rp_*.txt
+            work/EPIs/2/rp_*.txt
+            work/EPIs/3/rp_*.txt
+            work/EPIs/4/rp_*.txt
+            work/EPIs/1/mean0031.nii
+          if-no-files-found: warn
+          retention-days: 90

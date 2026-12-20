@@ -23,8 +23,10 @@ jobs:
         run: python -m pip install -r benchmarks/pyphi-reference/requirements.txt
       - name: Record PyPhi version
         run: python -c "import pyphi; print('PyPhi', pyphi.__version__)"
-      - name: Run both IIT formalisms on identical substrate
+      - name: Run both IIT formalisms on identical reference substrate
         run: python benchmarks/pyphi-reference/run_reference.py
+      - name: Run exhaustive three-node matched-pair search
+        run: python benchmarks/pyphi-reference/experiment_003_matched_pairs.py
       - name: Upload raw results
         uses: actions/upload-artifact@v4
         with:

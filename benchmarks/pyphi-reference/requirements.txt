@@ -1,4 +1,2 @@
-# PyPhi 2.0 release candidate is required for the IIT 4.0 API used here.
-# The workflow records the resolved version in its output.
-pyphi>=2.0.0rc1
-numpy
+pyphi==2.0.0rc4
+numpy==2.5.5

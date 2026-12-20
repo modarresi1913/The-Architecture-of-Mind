@@ -39,7 +39,7 @@ A passing run establishes only that these small helper primitives satisfy their 
 | Gate | Disposition | Reason |
 |---|---|---|
 | G1 — Estimand | OPEN | Primary estimand and exclusions still need a signed frozen specification. |
-| G2 — Timing provenance | BLOCKED | Display duration, event-file timing, upstream GLM event duration and scan-clock mapping are not yet reconciled from primary sources. |
+| G2 — Timing provenance | **PASS FOR IR1.2 TIMING (BOUNDED)** | Published source: 300-ms physical display and 0-s fMRI GLM regressor; all BIDS Stim rows encode duration 0; TR=1 s, 862 volumes and one 30-volume discard on the original clock are reconciled. The external contrast workbook remains unavailable, so exact original contrasts are not reproduced. |
 | G3 — Geometry | BLOCKED | Full current-snapshot affine/qform/sform and reference-space audit plus resampling validation are not complete. |
 | G4 — Fold-local construction | PARTIAL TEST ONLY | Training-only mask/scaler primitives are tested; the full analysis pipeline does not yet exist. |
 | G5 — GLM design | PARTIAL TEST ONLY | Synthetic LSS rank/recovery is tested; participant/run design matrices and event overlap are not audited. |
@@ -51,11 +51,11 @@ A passing run establishes only that these small helper primitives satisfy their 
 
 ## Next hard blockers
 
-1. Recover and hash the exact task source and the published analysis specification, then resolve display duration versus GLM event duration and the 30 s clock offset.
-2. Build an outcome-blind event/design audit from the 140 event TSVs: LSS rank, condition number, event overlap and usable trial counts by subject/run/condition/color.
-3. Define and synthetically validate spatial alignment, affine QC and exclusion rules before any neural outcome is inspected.
-4. Specify a valid exchangeability unit from the actual task randomization; simulate null calibration and known-signal power before choosing a permutation test.
-5. Implement the full pipeline only after the above decisions are resolved, then freeze code/config/seeds/environment and obtain independent review.
+1. Complete the participant/run geometry audit: qform/sform, affine, orientation, voxel size, coverage, and a pre-outcome n=31 cohort decision; keep the four geometry-affected participants out of the primary voxelwise cohort unless resampling passes.
+2. Extend the event/design screen to the final nuisance model, including event overlap, usable trials by participant/run/condition/color, and full design rank/conditioning.
+3. Specify and synthetically validate the complete preprocessing pipeline, including motion handling, slice timing, distortion correction, smoothing, filtering, censoring, and nuisance regressors.
+4. Derive a valid exchangeability unit from the actual task randomization; calibrate type-I error and power on synthetic null and known-signal data.
+5. Implement the full pipeline only after these decisions are resolved, then freeze code/config/seeds/environment and obtain independent review.
 
 **Decision:** IR1.2 remains BLOCKED. No primary neural outcome analysis is authorized.
 

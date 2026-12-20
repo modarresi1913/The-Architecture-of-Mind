@@ -1,0 +1,31 @@
+{
+  "status": "PASS_SCREEN",
+  "dataset_snapshot_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+  "runs": 140,
+  "designs_evaluated": 280,
+  "microtime_bins": [
+    1,
+    8
+  ],
+  "microtime_resolution_seconds": 0.0625,
+  "scans_per_run_after_single_discard": 832,
+  "columns_per_design": 56,
+  "rank_failures": 0,
+  "condition_number_min": 114.32059884950735,
+  "condition_number_median": 115.15241987082861,
+  "condition_number_p95": 116.22600789135831,
+  "condition_number_max": 116.34754064777414,
+  "event_model": {
+    "target_color": "BIDS Stim impulse, 18 condition x color regressors",
+    "reminder_color": "BIDS Eval impulse at observed reminder onset, 18 condition x color regressors",
+    "rating_window": "condition-specific boxcar from Stim+1.3 s to Eval-2.0 s; duration inferred per trial",
+    "cue": "condition-specific 1-s boxcar from Stim-1.0 s",
+    "post_color_fixation": "common 1-s boxcar from Stim+0.3 s",
+    "initial_reference": "inferred color-9 impulse 3 s before first BIDS Stim",
+    "motion": "six realignment parameters not included in this event-only screen; add after preprocessing",
+    "response_selection": "exact click onset unavailable; absorbed into the rating-window boxcar",
+    "drift": "128-s high-pass DCT basis plus intercept"
+  },
+  "warning": "Outcome-blind event-design feasibility screen only. It is not a fitted BOLD model, not a frozen preregistration, and not evidence for consciousness.",
+  "rank_failure_examples": []
+}

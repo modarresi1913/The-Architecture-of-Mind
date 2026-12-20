@@ -1,0 +1,4 @@
+19bf1586c44bbdacd325fbdf015fe00d518cf1e9aecaf09837d1b335b9728284  sub-22/ses-01/func/sub-22_ses-01_task-color_run-01_bold.nii.gz
+9c71614f5689cd31c3d4f3124ca23cdd879903c98ba363e0b780d6139745ea62  sub-22/ses-02/func/sub-22_ses-02_task-color_run-02_bold.nii.gz
+d56112842977af8831a018f79a29cd5e962e984a8310db1d94733e99047bbfe9  sub-22/ses-03/func/sub-22_ses-03_task-color_run-03_bold.nii.gz
+0afe46a6441835f7da508a350a7efb9f627f2e460c10656606995e4e6a6134e2  sub-22/ses-04/func/sub-22_ses-04_task-color_run-04_bold.nii.gz

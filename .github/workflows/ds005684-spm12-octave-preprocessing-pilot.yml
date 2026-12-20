@@ -87,7 +87,8 @@ jobs:
         run: |
           set -euo pipefail
           SPM_DIR="$(pwd)/spm12-r7771"
-          octave --no-gui --quiet --eval "addpath('experiments/replication'); spm_preprocess_sub01_octave('work','$SPM_DIR');"
+          REPO_DIR="$(pwd)"
+          octave --no-gui --quiet --eval "addpath('$REPO_DIR/experiments/replication'); spm_preprocess_sub01_octave('work','$SPM_DIR');"
 
       - name: Validate preprocessing outputs and motion QC
         run: |

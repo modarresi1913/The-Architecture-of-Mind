@@ -58,3 +58,19 @@ def test_rejects_wrong_multiband_factor(tmp_path):
     write_sidecar(sidecar, mb=2)
     with pytest.raises(ValueError, match="MultibandAccelerationFactor"):
         check_slice_timing(sidecar)
+
+def test_accepts_session_specific_slice_timing_without_reusing_run1_values(tmp_path):
+    run1 = tmp_path / "run1.json"
+    run2 = tmp_path / "run2.json"
+    shifted = [0.0 if x == 0 else x + 0.002 for x in TIMES]
+    write_sidecar(run1)
+    write_sidecar(run2, times=shifted)
+
+    first = check_slice_timing(run1)
+    second = check_slice_timing(run2)
+
+    assert first["slice_timing_ms"] != second["slice_timing_ms"]
+    assert second["spm_reference_time_ms"] == pytest.approx(
+        first["spm_reference_time_ms"] + 2.0
+    )
+    assert second["slice_timing_ranks_match_source"] is True

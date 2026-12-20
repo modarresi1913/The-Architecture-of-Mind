@@ -32,26 +32,30 @@ manifest = jsondecode(fileread(manifest_file));
 if numel(manifest.runs) ~= n_runs
     error('Expected timing metadata for all four runs.');
 end
-slice_order = double(manifest.runs(1).slice_timing.slice_timing_ms(:))';
-if numel(slice_order) ~= n_slices
-    error('Expected 45 per-slice acquisition times in milliseconds.');
-end
-unique_times_ms = unique(slice_order);
-if numel(unique_times_ms) ~= 15
-    error('Expected 15 unique acquisition times for multiband factor 3.');
-end
-if any(slice_order < 0 | slice_order >= tr * 1000)
-    error('BIDS slice acquisition times must lie within [0, TR) in milliseconds.');
-end
-for rr = 2:n_runs
+% Keep each session's measured BIDS timing independently. The four
+% sessions share the same multiband rank order but not identical timing values.
+% Do not transfer run-1 timing or reference time to the other sessions.
+run_slice_orders = cell(1, n_runs);
+run_reference_times = zeros(1, n_runs);
+for rr = 1:n_runs
     candidate = double(manifest.runs(rr).slice_timing.slice_timing_ms(:))';
-    if numel(candidate) ~= n_slices || any(abs(candidate - slice_order) > 1e-8)
-        error('SliceTiming differs across runs; refusing to reuse run-1 timing.');
+    if numel(candidate) ~= n_slices
+        error('Run %d: expected 45 per-slice acquisition times in milliseconds.', rr);
     end
+    unique_times_ms = unique(candidate);
+    if numel(unique_times_ms) ~= 15
+        error('Run %d: expected 15 unique acquisition times for multiband factor 3.', rr);
+    end
+    counts = arrayfun(@(x) sum(abs(candidate - x) < 1e-8), unique_times_ms);
+    if any(counts ~= 3)
+        error('Run %d: expected exactly three slices at every multiband time.', rr);
+    end
+    if any(candidate < 0 | candidate >= tr * 1000)
+        error('Run %d: BIDS slice acquisition times must lie within [0, TR) in ms.', rr);
+    end
+    run_slice_orders{rr} = candidate;
+    run_reference_times(rr) = median(unique_times_ms);
 end
-% SPM interprets this 45-value non-permutation vector as slice times in ms.
-% Use the median distinct acquisition time as the temporal reference.
-reference_slice = median(unique_times_ms);
 % TA is used by SPM's batch wrapper to reconstruct TR; in time-vector mode,
 % the per-slice timing values above determine the actual shifts.
 ta = tr - (tr / n_slices);
@@ -108,8 +112,8 @@ for r = 1:n_runs
     matlabbatch{r}.spm.temporal.st.nslices = n_slices;
     matlabbatch{r}.spm.temporal.st.tr = tr;
     matlabbatch{r}.spm.temporal.st.ta = ta;
-    matlabbatch{r}.spm.temporal.st.so = slice_order; % 45 BIDS slice times in ms
-    matlabbatch{r}.spm.temporal.st.refslice = reference_slice; % reference time in ms
+    matlabbatch{r}.spm.temporal.st.so = run_slice_orders{r}; % this run's 45 BIDS slice times in ms
+    matlabbatch{r}.spm.temporal.st.refslice = run_reference_times(r); % this run's reference time in ms
     matlabbatch{r}.spm.temporal.st.prefix = 'a';
 end
 spm_jobman('run', matlabbatch);

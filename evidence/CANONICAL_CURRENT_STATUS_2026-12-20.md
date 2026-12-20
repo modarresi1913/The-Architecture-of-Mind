@@ -28,7 +28,7 @@ The 140-run task-timing reconciliation [50628450981](https://github.com/modarres
 
 The corrected 56-column condition-level event design was screened in [run 50629824769](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50629824769): 280/280 matrices full rank across 140 runs and two microtime bins, zero rank failures, normalized condition number 114.32–116.35. This is an outcome-blind event-design screen only; six actual motion regressors were not included. See [the corrected design report](../experiments/replication/results/IR1.2-CORRECTED-EVENT-DESIGN-SCREEN-2026-12-20.md) and [the task-timing addendum](../experiments/protocols/ds005684-IR1.2-task-timing-reconciliation-2026-12-20.md).
 
-The SPM12/Octave sub-01 preprocessing pilot is still in progress/under repair; no successful preprocessing or neural outcome analysis is claimed. IR1.2 remains a design draft and the primary neural run remains unauthorized.
+The SPM12 r7771 + GNU Octave installation and MEX compilation succeeded; the real sub-01 preprocessing job is now running on the pinned BOLD/T1w payloads ([workflow 50630521646](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646)). No preprocessing QC pass or neural outcome analysis is claimed yet. IR1.2 remains a design draft and the primary neural run remains unauthorized.
 
 ## IR1.0 / IR1.1: exact scope of the evidence
 
@@ -62,7 +62,7 @@ The complete implementation-level findings and test-quality audit are preserved 
 | G3 — Geometry | All 140 current-snapshot BOLD headers audited; primary within-participant run-grid cohort fixed | **PASS FOR PRIMARY n=31; FOUR SECONDARY PARTICIPANTS BLOCKED** pending validated resampling |
 | G4 — Leakage | Masking and all feature selection fit inside training folds, or an independently justified anatomical mask is frozen; adversarial leakage tests pass | OPEN |
 | G5 — GLM design | Corrected 56-column condition-level event design rank/conditioning screened across all 140 runs | OPEN — 280/280 event-only matrices full rank; actual motion regressors and beta-recovery tests remain pending |
-| G6 — Confounds/preprocessing | Motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC fully specified and validated | OPEN — sub-01 SPM12/Octave preprocessing pilot is being debugged; no successful preprocessing claimed |
+| G6 — Confounds/preprocessing | Motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC fully specified and validated | OPEN — SPM12 r7771 + Octave setup passes; sub-01 real-data preprocessing is running, QC not yet passed |
 | G7 — Statistics/outcome separation | Exchangeability, permutation unit/count, plus-one p-value, multiplicity family, intervals, type-I/power calibration, and confirmatory/exploratory boundaries fixed | OPEN |
 | G8 — Software/end-to-end tests | Synthetic known-signal, null, timing, affine, leakage, rank/conditioning and reproducibility tests pass end to end | OPEN — geometry and event-design primitives pass; complete neural pipeline tests remain |
 | G9 — Freeze/provenance | Protocol, code, environment, dataset manifest, seeds and analysis configuration hashed and frozen before outcomes | OPEN |

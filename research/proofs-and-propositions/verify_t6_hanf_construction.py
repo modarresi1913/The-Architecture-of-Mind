@@ -103,8 +103,30 @@ def type_counts(rho, graph):
     )
 
 
+
+def has_mixed_cycle(succ, color):
+    finished = set()
+    for start in succ:
+        if start in finished:
+            continue
+        position = {}
+        order = []
+        node = start
+        while node not in position and node not in finished:
+            position[node] = len(order)
+            order.append(node)
+            node = succ[node]
+        if node in position:
+            cycle = order[position[node]:]
+            if len({color[v] for v in cycle}) > 1:
+                return True
+        finished.update(order)
+    return False
+
 def check_case(rho, q):
     p, a, b = build_pair(rho, q)
+    assert has_mixed_cycle(a[0], a[1]) is True
+    assert has_mixed_cycle(b[0], b[1]) is False
     ca, cb = type_counts(rho, a), type_counts(rho, b)
     all_types = set(ca) | set(cb)
     for t in all_types:

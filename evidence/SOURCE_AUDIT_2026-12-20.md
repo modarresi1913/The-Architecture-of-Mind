@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Six external records were checked against publisher or PubMed metadata; two open full-text articles were read at the level needed for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
+This is a **targeted sample audit**, not a full verification of all entries in `source-register.csv`. Seven external records were checked against publisher or PubMed metadata; two open full-text articles were read at the level needed for the limited descriptive claims recorded below. A bibliographic match is not treated as proof that a source supports every claim to which it is linked.
 
 The source register now separates:
 1. bibliographic identity;

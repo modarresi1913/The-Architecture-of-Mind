@@ -135,7 +135,7 @@ jobs:
           from pathlib import Path
           root=Path("cohort-evidence")
           rows=[]
-          for p in sorted(root.glob("ds005684-v1.0.1-sub-*/geometry/geometry-audit.json")):
+          for p in sorted(root.rglob("geometry-audit.json")):
               d=json.loads(p.read_text())
               rows.append({
                   "artifact": p.parent.parent.name,

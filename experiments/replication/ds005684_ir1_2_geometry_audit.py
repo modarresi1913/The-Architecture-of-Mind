@@ -73,7 +73,7 @@ def inspect_nifti(path: Path) -> dict:
     }
 
 
-def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: float = 1e-4, expected_subjects: int = 35) -> dict:
+def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: float = 1e-4, expected_subjects: int = 35, expected_runs_per_subject: int = 4) -> dict:
     root = root.resolve()
     files = sorted(root.glob("sub-*/ses-*/func/*_bold.nii.gz"))
     rows = []
@@ -142,9 +142,12 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
                 reasons.append("orientation")
             if reasons:
                 mismatches.append({"run": item.get("run"), "reasons": reasons})
+        if len(items) != expected_runs_per_subject:
+            mismatches.append({"run": None, "reasons": [f"expected_{expected_runs_per_subject}_runs_found_{len(items)}"]})
         subject_results.append({
             "subject": sub,
             "runs_checked": len(items),
+            "expected_runs": expected_runs_per_subject,
             "within_subject_grid_consistent": not mismatches,
             "reference_run": reference.get("run"),
             "mismatches": mismatches,
@@ -166,6 +169,7 @@ def audit(root: Path, expected_runs: int = EXPECTED_RUNS, affine_tolerance: floa
         "observed_runs": len(files),
         "subjects_observed": len(groups),
         "subject_count_expected": expected_subjects,
+        "expected_runs_per_subject": expected_runs_per_subject,
         "affine_tolerance": affine_tolerance,
         "checks": {
             "complete_run_inventory": run_count_ok,
@@ -193,8 +197,9 @@ def main() -> int:
     ap.add_argument("--expected-runs", type=int, default=EXPECTED_RUNS)
     ap.add_argument("--affine-tolerance", type=float, default=1e-4)
     ap.add_argument("--expected-subjects", type=int, default=35)
+    ap.add_argument("--expected-runs-per-subject", type=int, default=4)
     args = ap.parse_args()
-    result = audit(args.bids_root, args.expected_runs, args.affine_tolerance, args.expected_subjects)
+    result = audit(args.bids_root, args.expected_runs, args.affine_tolerance, args.expected_subjects, args.expected_runs_per_subject)
     out = args.out_dir
     out.mkdir(parents=True, exist_ok=True)
     (out / "geometry-audit.json").write_text(json.dumps(result, indent=2) + "\n")

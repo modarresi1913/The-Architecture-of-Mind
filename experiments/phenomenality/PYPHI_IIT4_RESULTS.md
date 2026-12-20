@@ -1,9 +1,9 @@
 # PyPhi IIT 4.0 benchmark — verified computational results
 
-**Execution:** GitHub Actions run [#22](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580591844)  
-**Run commit:** `27437d92604f22a20005a675855f1bf73ac9e99d`  
-**Artifact:** [pyphi-reference-results.zip](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50580591844/artifacts/17347521414)  
-**Artifact SHA-256:** `7cf98392ef3e606e95577d4d50bdaec41135830043ca88785464782557b5d10e`  
+**Latest complete execution:** GitHub Actions run [#25](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50582649428)  
+**Run commit:** `da97b041d8f568439d977879d22e1b03b9f0d3bb`  
+**Artifact:** [pyphi-reference-results.zip](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50582649428/artifacts/17348765067)  
+**Artifact SHA-256:** `be193120545f256ac92f31207c507db60b559529448fe143305304959c23c198`  
 **Environment:** Python 3.13.18; PyPhi 2.0.0rc4; NumPy 2.5.5. Full package freeze: [environment.lock.txt](../../benchmarks/pyphi-reference/environment.lock.txt).  
 **Result:** all benchmark steps completed successfully; the exact Python 3.13.18 and package lock was verified; CSV and JSON outputs were uploaded.
 

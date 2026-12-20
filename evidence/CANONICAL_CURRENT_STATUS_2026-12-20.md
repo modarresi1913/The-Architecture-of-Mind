@@ -7,18 +7,26 @@
 
 ## Executive status
 
-The repository is an active research and audit infrastructure. It is not a settled or fully independently replicated evidence base. The hard problem of consciousness and E1, E2, and E3 remain unresolved. Infrastructure checks and computational outputs do not establish a physical-to-phenomenal bridge.
+The repository is an active research program, not a settled or fully independently replicated evidence base. The hard problem of consciousness and E1, E2, and E3 remain unresolved. Recent work has moved beyond synthetic-only checks: all 140 real BOLD payloads have been retrieved and geometry-audited, the primary geometry cohort is now fixed at n=31, and the task event semantics have been corrected. No neural outcome analysis has yet been run under the corrected model. Infrastructure, design-matrix rank, and data provenance do not establish a physical-to-phenomenal bridge.
 
 ## ds005684: acquisition and data provenance
 
 | Item | Current defensible status | Boundary |
 |---|---|---|
-| Dataset identity | OpenNeuro ds005684 v1.0.1; source mirror commit and event-file manifest are recorded in the dataset record | v1.0.0 T1w files were reported corrupted upstream; v1.0.1 replaces T1w for all 35 subjects. Current T1w payloads must be version-pinned to v1.0.1. Metadata identity is not analysis validation |
-| Event TSV files | 140/140 acquired and audited; per-file hashes and summaries are committed | Event QA is not a reproduction of published behavioral statistics |
-| BOLD NIfTI payloads | 140/140 recorded as SHA-256 verified against git-annex keys; 36.20 GiB | Verified on scratch storage; payloads are not committed to this repository; a clean independent rerun of the full acquisition/hash audit is not documented |
-| T1w payloads | 35 reported present in the acquisition audit; current source version is v1.0.1 | v1.0.1 contains the upstream replacement T1w files; v1.0.0 T1w payloads are invalidated. Same scratch-storage and independent-rerun limitations |
+| Dataset identity | OpenNeuro ds005684 v1.0.1 pinned to source commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`; DOI and BIDSVersion verified in the full-payload workflow | BIDS metadata identity is verified; complete T1w provenance for every analysis participant and a durable in-repository BOLD hash manifest remain pending |
+| Event TSV files | 140/140 audited; 11,340 Stim/Eval pairs reconciled; source task and preprocessing scripts retrieved and hashed | BIDS `Eval` is the post-evaluation reminder, not the rating-screen onset; one delayed reminder event is retained. Original `regressors.xlsm` contrast workbook is unavailable |
+| BOLD NIfTI payloads | 140/140 retrieved and SHA-256 hashed in clean GitHub-hosted jobs; 36.20 GiB; [full-cohort run 50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010) | Payloads are not committed to Git. Per-run hashes and geometry evidence are in the workflow artifact; durable in-repository manifest is still pending |
+| T1w payloads | Session-01 T1w for sub-01 retrieved for the preprocessing pilot | Full T1w acquisition/hash manifest for all 35 subjects (or the final n=31 primary cohort) is not yet complete; source v1.0.1 must be used |
 | Canonical BIDS validation | **BLOCKED** | Custom structural checks and path-pattern checks do not substitute for canonical dataset-level validation |
 | BZ-248 behavioral statistics | **PROVISIONAL / NOT EXACTLY REPRODUCED** | Candidate reconstruction differs from target values; original estimand, pair set, aggregation, hue metric, split-half and bootstrap definitions remain unresolved |
+
+## Superseding task-timing and event-design update — 2026-12-20
+
+The 140-run task-timing reconciliation [50628450981](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628450981) passed: 140/140 event files, 11,340 paired Stim/Eval events, 11,339 nominal reminder offsets, and one delayed reminder retained (sub-15, run-03, pair 28; offset 8.324514 s). BIDS `Eval` is the post-evaluation reminder, not the rating-screen onset. The rating screen starts at inferred Stim+1.3 s; exact response-selection onset is not deposited.
+
+The corrected 56-column condition-level event design was screened in [run 50629824769](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50629824769): 280/280 matrices full rank across 140 runs and two microtime bins, zero rank failures, normalized condition number 114.32–116.35. This is an outcome-blind event-design screen only; six actual motion regressors were not included. See [the corrected design report](../experiments/replication/results/IR1.2-CORRECTED-EVENT-DESIGN-SCREEN-2026-12-20.md) and [the task-timing addendum](../experiments/protocols/ds005684-IR1.2-task-timing-reconciliation-2026-12-20.md).
+
+The SPM12/Octave sub-01 preprocessing pilot is still in progress/under repair; no successful preprocessing or neural outcome analysis is claimed. IR1.2 remains a design draft and the primary neural run remains unauthorized.
 
 ## IR1.0 / IR1.1: exact scope of the evidence
 
@@ -48,10 +56,10 @@ The complete implementation-level findings and test-quality audit are preserved 
 | Gate | Required preflight evidence | Current status |
 |---|---|---|
 | G1 — Estimand | One primary estimand, population, unit, contrast, target, exclusions and decision rule frozen | OPEN |
-| G2 — Timing provenance | 300-ms physical display, 0-s GLM regressor, 0-s BIDS duration, TR and single 30-volume discard reconciled | **PASS FOR IR1.2 TIMING**; original contrast workbook unavailable |
-| G3 — Spatial alignment | All 140 current-snapshot NIfTI headers audited; qform/sform and within-participant run-grid consistency established; any transform validated before use | **BLOCKED — implementation ready, real-payload audit not run** |
+| G2 — Timing provenance | Physical display, GLM impulse duration, BIDS event timing, TR, single discard, and Stim/Eval semantics reconciled | **PASS WITH SEMANTIC CORRECTION**; exact response-selection onset and original contrast workbook unavailable |
+| G3 — Spatial alignment | All 140 current-snapshot BOLD headers audited; primary within-participant run-grid cohort fixed | **PASS FOR PRIMARY n=31; FOUR SECONDARY PARTICIPANTS BLOCKED** pending validated resampling |
 | G4 — Fold-local construction | Masking and all feature selection fit inside training folds, or an independently justified anatomical mask is frozen; adversarial leakage tests pass | OPEN |
-| G5 — Preprocessing | Full pipeline specified, including motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC; unavailable tools declared | OPEN |
+| G5 — Preprocessing | Full pipeline specified, including motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC; unavailable tools declared | OPEN — corrected event design screen passes rank; actual motion regressors and preprocessing pilot remain pending |
 | G6 — Inference calibration | Exchangeability, permutation unit/count, plus-one p-value, multiplicity family, intervals and synthetic type-I/power calibration fixed | OPEN |
 | G7 — Outcome separation | Confirmatory decoding distinguished from exploratory RSA; RSA remains exploratory unless a validated behavioral DSM is available | OPEN |
 | G8 — End-to-end tests | Synthetic known-signal, null, timing, affine, leakage, rank/conditioning and reproducibility tests pass | OPEN |
@@ -60,19 +68,21 @@ The complete implementation-level findings and test-quality audit are preserved 
 
 No IR1.2 primary outcome should be computed, inspected, or reported before the gates are closed and the pre-outcome freeze is recorded.
 
-### G3 implementation update (2026-12-20)
+### G3 implementation and real-payload result (2026-12-20)
 
-An outcome-blind NIfTI header audit, adversarial synthetic tests, and a GitHub Actions workflow have been added:
+The outcome-blind audit implementation and synthetic suite are complete:
 - [Geometry audit implementation](../experiments/replication/ds005684_ir1_2_geometry_audit.py)
-- [Synthetic geometry tests](../experiments/replication/test_ds005684_ir1_2_geometry_audit.py)
-- [Implementation and synthetic verification report](../experiments/replication/results/IR1.2-GEOMETRY-AUDIT-IMPLEMENTATION-2026-12-20.md)
-- [GitHub Actions workflow](../.github/workflows/ds005684-ir1.2-geometry-audit.yml)
+- [Nine synthetic geometry tests](../experiments/replication/test_ds005684_ir1_2_geometry_audit.py)
+- [Implementation report](../experiments/replication/results/IR1.2-GEOMETRY-AUDIT-IMPLEMENTATION-2026-12-20.md)
+- [Real-payload cohort report](../experiments/replication/results/IR1.2-REAL-PAYLOAD-GEOMETRY-COHORT-2026-12-20.md)
+- [Full-cohort workflow](../.github/workflows/ds005684-full-cohort-geometry.yml)
+- [Successful real-payload run 50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010)
 
-The current synthetic workflow passed 8/8 adversarial tests in [run 50626325897](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50626325897), including within-subject affine, qform/sform, exact session/run inventory, TR-consistency, and pinned dataset-identity checks. The workflow's manual full-payload job remains unexecuted. It checks that within-participant grid mismatches, coded qform/sform disagreement, and incomplete run inventories are detected. This is implementation evidence only; it is not a real-data G3 pass. The full 140-run audit was not run because it requires the pinned BOLD payloads staged on the designated self-hosted runner.
+All 140 BOLD payloads were retrieved and hashed. The final audit used a 0.01-mm affine tolerance; the earlier 0.0001-mm tolerance falsely flagged sub-12 and sub-35 for sub-micrometre qform/sform rounding. The final result is 31/35 participants passing within-participant run-grid consistency and four blocked (sub-02, sub-06, sub-13, sub-19) for multi-millimetre within-participant affine differences. No critical acquisition, header, or run-inventory failures occurred.
 
-**Methodological correction:** affine equality across participants is not required for participant-level decoding followed by group inference on scalar participant metrics. The relevant direct voxelwise comparison is across runs within each participant, unless a separately validated within-participant transform is used. Do not exclude a participant solely because their affine differs from another participant's. The historical IR1.1 summary's four within-participant inconsistencies remain flags to recheck, not newly confirmed IR1.2 exclusions.
+**Methodological correction:** affine equality across participants is not required for participant-level decoding followed by group inference on scalar participant metrics. The relevant direct voxelwise comparison is across runs within each participant, unless a separately validated within-participant transform is used. The four blocked participants remain excluded from direct voxelwise analysis until validated resampling is demonstrated.
 
-G3 therefore remains **BLOCKED**. No IR1.2 participant inclusion/exclusion decision is newly confirmed, and no primary neural outcome analysis is authorized.
+G3 is **PASS FOR PRIMARY n=31; FOUR SECONDARY PARTICIPANTS BLOCKED**. This does not authorize neural outcome analysis.
 
 
 ## CI and repository checks

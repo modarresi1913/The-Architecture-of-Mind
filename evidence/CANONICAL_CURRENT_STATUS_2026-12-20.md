@@ -15,7 +15,7 @@ The repository is an active research program, not a settled or fully independent
 |---|---|---|
 | Dataset identity | OpenNeuro ds005684 v1.0.1 pinned to source commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`; DOI and BIDSVersion verified in the full-payload workflow | BIDS metadata identity is verified; complete T1w provenance for every analysis participant and a durable in-repository BOLD hash manifest remain pending |
 | Event TSV files | 140/140 audited; 11,340 Stim/Eval pairs reconciled; source task and preprocessing scripts retrieved and hashed | BIDS `Eval` is the post-evaluation reminder, not the rating-screen onset; one delayed reminder event is retained. Original `regressors.xlsm` contrast workbook is unavailable |
-| BOLD NIfTI payloads | 140/140 retrieved and SHA-256 hashed in clean GitHub-hosted jobs; 36.20 GiB; [full-cohort run 50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010) | Payloads are not committed to Git. Per-run hashes and geometry evidence are in the workflow artifact; durable in-repository manifest is still pending |
+| BOLD NIfTI payloads | 140/140 retrieved and SHA-256 hashed in clean GitHub-hosted jobs; 36.20 GiB; [full-cohort run 50628726010](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50628726010) | Per-run hashes and geometry JSON/CSV are now committed under [ds005684 IR1.2 evidence](../experiments/replication/results/ds005684_ir1_2_evidence_2026-12-20/). Raw payloads are not committed to Git |
 | T1w payloads | Session-01 T1w for sub-01 retrieved for the preprocessing pilot | Full T1w acquisition/hash manifest for all 35 subjects (or the final n=31 primary cohort) is not yet complete; source v1.0.1 must be used |
 | Canonical BIDS validation | **BLOCKED** | Custom structural checks and path-pattern checks do not substitute for canonical dataset-level validation |
 | BZ-248 behavioral statistics | **PROVISIONAL / NOT EXACTLY REPRODUCED** | Candidate reconstruction differs from target values; original estimand, pair set, aggregation, hue metric, split-half and bootstrap definitions remain unresolved |
@@ -55,15 +55,15 @@ The complete implementation-level findings and test-quality audit are preserved 
 
 | Gate | Required preflight evidence | Current status |
 |---|---|---|
-| G1 — Estimand | One primary estimand, population, unit, contrast, target, exclusions and decision rule frozen | OPEN |
-| G2 — Timing provenance | Physical display, GLM impulse duration, BIDS event timing, TR, single discard, and Stim/Eval semantics reconciled | **PASS WITH SEMANTIC CORRECTION**; exact response-selection onset and original contrast workbook unavailable |
-| G3 — Spatial alignment | All 140 current-snapshot BOLD headers audited; primary within-participant run-grid cohort fixed | **PASS FOR PRIMARY n=31; FOUR SECONDARY PARTICIPANTS BLOCKED** pending validated resampling |
-| G4 — Fold-local construction | Masking and all feature selection fit inside training folds, or an independently justified anatomical mask is frozen; adversarial leakage tests pass | OPEN |
-| G5 — Preprocessing | Full pipeline specified, including motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC; unavailable tools declared | OPEN — corrected event design screen passes rank; actual motion regressors and preprocessing pilot remain pending |
-| G6 — Inference calibration | Exchangeability, permutation unit/count, plus-one p-value, multiplicity family, intervals and synthetic type-I/power calibration fixed | OPEN |
-| G7 — Outcome separation | Confirmatory decoding distinguished from exploratory RSA; RSA remains exploratory unless a validated behavioral DSM is available | OPEN |
-| G8 — End-to-end tests | Synthetic known-signal, null, timing, affine, leakage, rank/conditioning and reproducibility tests pass | OPEN |
-| G9 — Freeze and provenance | Protocol, code, environment, dataset manifest, seeds and analysis configuration hashed and frozen before outcomes | OPEN |
+| G1 — Dataset/source identity | Pinned v1.0.1 snapshot, immutable BOLD/event/source manifests, and all input hashes (including T1w) verified | OPEN — 140 BOLD hashes and event/source evidence committed; full primary-cohort T1w hashes still pending |
+| G2 — Source/timing | Physical display, GLM impulse duration, BIDS event timing, TR, single discard, and Stim/Eval semantics reconciled | **PASS WITH SEMANTIC CORRECTION**; exact response-selection onset and original contrast workbook unavailable |
+| G3 — Geometry | All 140 current-snapshot BOLD headers audited; primary within-participant run-grid cohort fixed | **PASS FOR PRIMARY n=31; FOUR SECONDARY PARTICIPANTS BLOCKED** pending validated resampling |
+| G4 — Leakage | Masking and all feature selection fit inside training folds, or an independently justified anatomical mask is frozen; adversarial leakage tests pass | OPEN |
+| G5 — GLM design | Corrected 56-column condition-level event design rank/conditioning screened across all 140 runs | OPEN — 280/280 event-only matrices full rank; actual motion regressors and beta-recovery tests remain pending |
+| G6 — Confounds/preprocessing | Motion, slice timing, nuisance regressors, smoothing, normalization, censoring and QC fully specified and validated | OPEN — sub-01 SPM12/Octave preprocessing pilot is being debugged; no successful preprocessing claimed |
+| G7 — Statistics/outcome separation | Exchangeability, permutation unit/count, plus-one p-value, multiplicity family, intervals, type-I/power calibration, and confirmatory/exploratory boundaries fixed | OPEN |
+| G8 — Software/end-to-end tests | Synthetic known-signal, null, timing, affine, leakage, rank/conditioning and reproducibility tests pass end to end | OPEN — geometry and event-design primitives pass; complete neural pipeline tests remain |
+| G9 — Freeze/provenance | Protocol, code, environment, dataset manifest, seeds and analysis configuration hashed and frozen before outcomes | OPEN |
 | G10 — Independent check | Clean-checkout rerun or genuinely independent implementation arranged and documented | OPEN |
 
 No IR1.2 primary outcome should be computed, inspected, or reported before the gates are closed and the pre-outcome freeze is recorded.

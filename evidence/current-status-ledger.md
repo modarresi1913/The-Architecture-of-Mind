@@ -200,3 +200,14 @@ No book files were changed. These corrections concern proof visibility, formal s
 - ds005684 acquisition-safety tests: **PASS** on current main head, run [50619278167](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50619278167).
 
 These runs verify repository structure, internal links, and the existing acquisition-safety test suite. They do not independently verify sources, prove T6, reproduce BZ-014/BZ-253 independently, or validate a phenomenal bridge.
+
+
+## Source and dataset provenance audit round 3 (2026-12-20)
+
+- Targeted source audit: **21 external records**, including nine accessible full texts. This is not a full audit of all 101 source-register records; unreviewed entries remain `NOT_ASSESSED`.
+- Bibliographic corrections: Frankish (2016) title corrected to *Illusionism as a Theory of Consciousness*; Tsuchiya & van Boxtel (2010) title corrected; additional DOIs added for Levine (1983), Loar (1990), Perry (1979), Tononi (2004), and Shoemaker (1982).
+- ds005684: OpenNeuro v1.0.1 is the current pinned source. Its 2026-04-14 change log says T1w images for all 35 subjects were replaced because v1.0.0 files were corrupted. The current acquisition record uses v1.0.1; v1.0.0 T1w must not be used. The mirror describes four BIDS sessions per participant, each with a corresponding run label.
+- COGITATE: Experiment 2 BIDS data DOI `10.17617/1.nnma-zh62`, raw-data DOI `10.17617/1.2hd2-sa80`, analysis repository `cogitate-msp2`, and acquisition-code repository `cogitate-experiment-code` are now separate source records. The repository README/metadata discrepancy is retained as unresolved. Archive download and decoder rerun remain **NOT DONE**.
+- The source register now has 101 data records and 11 columns; the claim register has 49 data records and 12 columns. CSV validation passed after correction of two comma-containing notes fields.
+
+See [Source Audit — 2026-12-20](SOURCE_AUDIT_2026-12-20.md) and [ds005684 dataset provenance](../experiments/datasets/ds005684.md). These provenance checks do not constitute scientific replication or validation of a consciousness theory.

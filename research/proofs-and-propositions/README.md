@@ -15,7 +15,7 @@ This directory holds formal results with their theorem-status register. Each res
 - [`P.13-cut-influence.md`](P.13-cut-influence.md) — Proposition P.13.
 - [`P.14-perturbation-bound.md`](P.14-perturbation-bound.md) — Proposition P.14.
 - [`J.2-observational-equivalence.md`](J.2-observational-equivalence.md) — Proposition J.2.
-- [`BZ-022V.2-definability.md`](BZ-022V.2-definability.md) — T6 (BZ-022V.2), currently OPEN / NOT AUDITABLE until definitions, proof, and exact Hanf-locality application are supplied.
+- [`BZ-022V.2-definability.md`](BZ-022V.2-definability.md) — T6 (BZ-022V.2), conditional finite-model-theoretic proof using Libkin (2004), Theorem 4.24; finite construction regression included.
 - [`BZ-014-interval-correction.md`](BZ-014-interval-correction.md) — the corrected cross-condition interval.
 - [`Jcut-definition.md`](Jcut-definition.md) — formal definition of $J_{\mathrm{cut}}$.
 - [`vanishing-coupling-correction.md`](vanishing-coupling-correction.md) — historical correction record.
@@ -31,7 +31,7 @@ This directory holds formal results with their theorem-status register. Each res
 | Proposition P.13 (positive cut influence) | PROVED-IN-FRAMEWORK |
 | Proposition P.14 (perturbation bound) | PROVED-IN-FRAMEWORK |
 | Proposition J.2 (observational equivalence) | PROVED-IN-FRAMEWORK (conditional on screening-off) |
-| Theorem T6 (BZ-022V.2) | OPEN / NOT AUDITABLE FROM REPOSITORY |
+| Theorem T6 (BZ-022V.2) | PROVED-IN-FRAMEWORK (conditional on threshold-Hanf Theorem 4.24) |
 | Theorem 3.1 (invariance) | PROVED-IN-FRAMEWORK |
 | Theorem 4.1 (bounded self-model) | PROVED-IN-FRAMEWORK (conditional on equivariance) |
 | BZ-014 interval correction | COMPUTED-UNVERIFIED (internal recomputation; no independent rerun) |

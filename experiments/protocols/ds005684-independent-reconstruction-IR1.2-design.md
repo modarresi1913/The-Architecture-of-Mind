@@ -196,7 +196,7 @@ Any other analyses (univariate contrasts, alternative classifiers, alternative m
 | G9 Preregistration freeze | Protocol, code, config, seeds, environment, manifest, and checksums committed before outcomes | BLOCK |
 | G10 Independent rerun plan | Clean-checkout reproduction procedure and independent reviewer identified | Required before REPLICATED status |
 
-**No primary neural run until G1–G9 pass.** G3 now passes for the declared primary cohort n=31 only. G1 remains open pending durable full-input provenance (including the T1w files actually used); G4–G9 remain open. G10 is required before any claim of independent replication.
+**No primary neural run until G1–G9 pass.** G1 now passes for the pinned BOLD/event/source/T1w inputs, and G3 passes for the declared primary cohort n=31 only. G4–G9 remain open; the SPM preprocessing pilot and actual-motion design screen must pass before any neural outcome analysis. G10 is required before any claim of independent replication.
 
 ## 12. Required test suite
 

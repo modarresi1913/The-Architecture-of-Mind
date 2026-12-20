@@ -301,6 +301,8 @@ Machine-readable 65-record audit: [internal-artifact-audit.csv](evidence/interna
 
 ### Current automated checks
 
+- **IR1.2 event/design preflight:** all 140 pinned event files audited; 11,340 candidate LSS matrices full rank under a preliminary impulse-HRF design, max normalized condition number 3.34677 ([run 50623107673](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50623107673)). This is not final GLM validation. [Full report](experiments/replication/results/IR1.2-EVENT-DESIGN-AUDIT-2026-12-20.md).
+
 - **IR1.2 synthetic preflight:** 10/10 outcome-blind synthetic primitive tests passed ([run 50622503306](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503306)); this does not authorize or validate the full neural analysis. [Preflight report](experiments/replication/results/IR1.2-SYNTHETIC-PREFLIGHT-2026-12-20.md).
 
 [![Repository Consistency](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/repository-consistency.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/repository-consistency.yml)

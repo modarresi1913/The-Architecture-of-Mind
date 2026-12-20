@@ -290,3 +290,13 @@ The next benchmark layer compares IIT structures directly up to node relabeling 
 The single superseding record for ds005684 acquisition, BZ-248, IR1.1, IR1.2 preflight gates, and current CI status is [Canonical Current Evidence Status — 2026-12-20](evidence/CANONICAL_CURRENT_STATUS_2026-12-20.md). Older status statements remain as historical snapshots and must not be read as current where they conflict with that record.
 
 **IR1.1 is a limited computational reconstruction, not a reproduction of the original neural analysis and not an independent replication.** Its decoding null is specific to its pipeline and does not establish absence of neural information or experience. The hard problem and E1/E2/E3 remain unresolved.
+
+
+### Current automated checks
+
+[![Repository Consistency](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/repository-consistency.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/repository-consistency.yml)
+[![Markdown Link Check](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/markdown-link-check.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/markdown-link-check.yml)
+[![CSV Structure Validation](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/csv-validation.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/csv-validation.yml)
+[![ds005684 Acquisition Safety](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/ds005684-acquisition-tests.yml/badge.svg?branch=main)](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/workflows/ds005684-acquisition-tests.yml)
+
+These badges report workflow state on `main`; they are software/process checks, not scientific validation.

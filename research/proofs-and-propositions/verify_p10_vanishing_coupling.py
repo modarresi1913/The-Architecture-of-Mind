@@ -2,9 +2,7 @@
 """Exact finite-state checks for Proposition P.10; Python standard library only."""
 from __future__ import annotations
 
-import math
-
-STATES = ((0, 0), (0, 1), (1, 0), (1, 1))
+from itertools import combinations, permutations
 
 
 def transition_matrix(epsilon: float):
@@ -27,7 +25,27 @@ def matvec_row(vector, matrix):
     return tuple(sum(vector[i] * matrix[i][j] for i in range(4)) for j in range(4))
 
 
-def close(a, b, tol=1e-12):
+def determinant(matrix):
+    n = len(matrix)
+    total = 0.0
+    for perm in permutations(range(n)):
+        inversions = sum(perm[i] > perm[j] for i in range(n) for j in range(i+1, n))
+        term = (-1.0 if inversions % 2 else 1.0)
+        for i in range(n):
+            term *= matrix[i][perm[i]]
+        total += term
+    return total
+
+
+def principal_minor_sum(matrix, order):
+    total = 0.0
+    for idx in combinations(range(len(matrix)), order):
+        minor = tuple(tuple(matrix[i][j] for j in idx) for i in idx)
+        total += determinant(minor)
+    return total
+
+
+def close(a, b, tol=1e-11):
     return abs(a-b) <= tol
 
 
@@ -39,17 +57,23 @@ def verify(epsilon: float):
     assert all(close(a, b) for a, b in zip(matvec_row(pi, p), pi))
     assert close(sum(pi), 1.0)
 
-    # The exact characteristic roots for this symmetric kernel are
-    # 1, 0, 4*epsilon**2, and -2*epsilon.
-    eigenvalues = (1.0, 0.0, 4.0*epsilon*epsilon, -2.0*epsilon)
-    assert close(sum(eigenvalues), sum(p[i][i] for i in range(4)))
-    # Check the second elementary symmetric polynomial against the
-    # coefficient of lambda**2 in the characteristic polynomial.
-    pair_sum = sum(eigenvalues[i]*eigenvalues[j]
-                   for i in range(4) for j in range(i+1, 4))
-    trace_square = sum(p[i][j]*p[j][i] for i in range(4) for j in range(4))
-    expected_pair_sum = (sum(p[i][i] for i in range(4))**2 - trace_square) / 2.0
-    assert close(pair_sum, expected_pair_sum)
+    # Characteristic polynomial coefficients from principal minors.
+    # Claimed roots: 1, 0, 4*epsilon**2, -2*epsilon.
+    roots = (1.0, 0.0, 4.0*epsilon*epsilon, -2.0*epsilon)
+    expected = (
+        sum(roots),
+        sum(roots[i]*roots[j] for i in range(4) for j in range(i+1, 4)),
+        sum(roots[i]*roots[j]*roots[k]
+            for i, j, k in combinations(range(4), 3)),
+        roots[0]*roots[1]*roots[2]*roots[3],
+    )
+    observed = (
+        sum(p[i][i] for i in range(4)),
+        principal_minor_sum(p, 2),
+        principal_minor_sum(p, 3),
+        determinant(p),
+    )
+    assert all(close(a, b) for a, b in zip(observed, expected)), (observed, expected)
 
     directed_12 = (0.5 + epsilon) - (0.5 - epsilon)
     directed_21 = (0.5 + epsilon) - (0.5 - epsilon)
@@ -57,7 +81,7 @@ def verify(epsilon: float):
     assert close(directed_21, 2.0*epsilon)
     j_cut = min(directed_12, directed_21)
     assert close(j_cut, 2.0*epsilon)
-    spectral_gap = 1.0 - max(abs(v) for v in eigenvalues if v != 1.0)
+    spectral_gap = 1.0 - max(abs(v) for v in roots if v != 1.0)
     assert close(spectral_gap, 1.0 - 2.0*epsilon)
     assert spectral_gap > 0.0
     return j_cut
@@ -71,7 +95,8 @@ def main():
     print("P.10 verification: PASS")
     print("epsilon grid:", ", ".join(f"{e:g}" for e in grid))
     print("J_cut values:", ", ".join(f"{v:.12g}" for v in values))
-    print("All transition entries positive; stationary and spectral identities pass.")
+    print("Transition positivity, stochasticity, stationarity, characteristic polynomial,")
+    print("spectral gap, directed influences and cut value: PASS")
 
 
 if __name__ == "__main__":

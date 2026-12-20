@@ -1,0 +1,60 @@
+# IR1.2 Synthetic Preflight — First Adversarial Test Layer
+
+**Record ID:** `IR12-SYNTH-PREFLIGHT-001`
+**Date:** 2026-12-20
+**Status:** Synthetic primitives implemented; CI result recorded separately. No participant-level data or neural outcomes were loaded.
+**Scope:** Timing/discard behavior, LSS design construction, run-group separation, train-only feature selection/scaling, and synthetic signal/null controls.
+
+## Why this is the next step
+
+IR1.1 contains documented defects that invalidate a clean confirmatory interpretation: hard-coded 3.5 s event duration, all-run common masking, four participants with affine mismatch, and a permutation scheme whose exchangeability was not established. IR1.2 must not repeat these choices. Before any outcome analysis, the implementation needs tests that fail when timing, fold separation, or test-data leakage is deliberately mishandled.
+
+## New executable files
+
+- `experiments/replication/ds005684_ir1_2_preflight.py`
+- `experiments/replication/test_ds005684_ir1_2_preflight.py`
+- `.github/workflows/ds005684-ir1.2-synthetic-preflight.yml`
+
+The tests use only synthetic arrays and do not read ds005684 participant data.
+
+## Test coverage
+
+1. Event regressors are placed on the original run clock; the 30-volume discard is applied once after convolution.
+2. An event at 30 s maps to the first retained volume, while a pre-discard event can retain its HRF tail.
+3. An event after the discard boundary is not shifted twice.
+4. An LSS target/other-event design recovers known coefficients in a noiseless full-rank synthetic case.
+5. Invalid LSS target indices are rejected.
+6. Cross-validation train/test partitions are disjoint by complete run.
+7. A feature carrying signal only in held-out data cannot enter a mask fit exclusively on training data.
+8. Training standardization parameters are invariant to held-out distribution shifts.
+9. A known synthetic multivariate signal is decoded at high accuracy.
+10. A synthetic null does not create an implausibly large decoding score.
+
+## Interpretation boundary
+
+A passing run establishes only that these small helper primitives satisfy their synthetic acceptance tests. It does **not** validate a complete LSS neural pipeline, BOLD preprocessing, spatial registration, task timing provenance, permutation exchangeability, type-I error calibration, power, or the scientific estimand. It does not close IR1.2 G4 or G8 by itself, and it does not authorize outcome analysis.
+
+## Gate disposition after this layer
+
+| Gate | Disposition | Reason |
+|---|---|---|
+| G1 — Estimand | OPEN | Primary estimand and exclusions still need a signed frozen specification. |
+| G2 — Timing provenance | BLOCKED | Display duration, event-file timing, upstream GLM event duration and scan-clock mapping are not yet reconciled from primary sources. |
+| G3 — Geometry | BLOCKED | Full current-snapshot affine/qform/sform and reference-space audit plus resampling validation are not complete. |
+| G4 — Fold-local construction | PARTIAL TEST ONLY | Training-only mask/scaler primitives are tested; the full analysis pipeline does not yet exist. |
+| G5 — GLM design | PARTIAL TEST ONLY | Synthetic LSS rank/recovery is tested; participant/run design matrices and event overlap are not audited. |
+| G6 — Preprocessing | OPEN | Complete preprocessing/QC specification and tool availability remain unresolved. |
+| G7 — Inference | OPEN | Exchangeability and permutation calibration have not been established. |
+| G8 — End-to-end tests | PARTIAL TEST ONLY | Ten synthetic primitive tests; no complete end-to-end pipeline test. |
+| G9 — Freeze/provenance | OPEN | No preregistration or outcome-blind analysis freeze. |
+| G10 — Independent check | OPEN | No independent implementation or clean external rerun. |
+
+## Next hard blockers
+
+1. Recover and hash the exact task source and the published analysis specification, then resolve display duration versus GLM event duration and the 30 s clock offset.
+2. Build an outcome-blind event/design audit from the 140 event TSVs: LSS rank, condition number, event overlap and usable trial counts by subject/run/condition/color.
+3. Define and synthetically validate spatial alignment, affine QC and exclusion rules before any neural outcome is inspected.
+4. Specify a valid exchangeability unit from the actual task randomization; simulate null calibration and known-signal power before choosing a permutation test.
+5. Implement the full pipeline only after the above decisions are resolved, then freeze code/config/seeds/environment and obtain independent review.
+
+**Decision:** IR1.2 remains BLOCKED. No primary neural outcome analysis is authorized.

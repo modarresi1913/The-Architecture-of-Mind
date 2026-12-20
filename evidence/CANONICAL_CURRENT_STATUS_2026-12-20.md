@@ -159,3 +159,9 @@ Current `main` head at this snapshot: `551186d15fb713f22ea364cbc5e443a5669aecc6`
 - T6's dedicated finite neighborhood-construction regression passed (run [50621549331](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50621549331)).
 
 These checks validate repository/process structure and the finite construction regression. They do not constitute full scientific review of all 65 internal artifacts, independent reproduction of BZ-014/BZ-253/BZ-293/BZ-298/BZ-301, COGITATE decoder reproduction, or a phenomenal bridge.
+
+## IR1.2 synthetic preflight update — 2026-12-20
+
+A new outcome-blind synthetic test layer was added for timing/discard primitives, LSS coefficient recovery, run-group separation, training-only mask/scaler behavior, and synthetic signal/null controls. The corrected suite passed 10/10 tests in [GitHub Actions run 50622503306](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503306); repository consistency [50622503243](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503243) and acquisition safety [50622503231](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50622503231) also passed.
+
+This closes no full IR1.2 gate. G4 and G8 have only primitive-level synthetic tests; G2 timing provenance, G3 geometry, G5 participant-level LSS feasibility, G6 preprocessing, G7 exchangeability/calibration, G9 preregistration freeze and G10 independent review remain open or blocked. No participant-level data or neural outcomes were read in this preflight, and no primary outcome analysis is authorized. See [IR1.2 Synthetic Preflight](../experiments/replication/results/IR1.2-SYNTHETIC-PREFLIGHT-2026-12-20.md).

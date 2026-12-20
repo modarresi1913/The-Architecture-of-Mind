@@ -7,6 +7,8 @@ on:
       - ".github/workflows/ds005684-task-timing-reconciliation.yml"
       - "experiments/replication/ds005684_task_timing_reconciliation.py"
       - "experiments/replication/test_ds005684_task_timing_reconciliation.py"
+      - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
+      - "experiments/replication/test_ds005684_ir1_2_corrected_design_audit.py"
   workflow_dispatch:
 
 permissions:
@@ -29,7 +31,9 @@ jobs:
 
       - name: Run adversarial synthetic tests
         working-directory: experiments/replication
-        run: python -m unittest -v test_ds005684_task_timing_reconciliation.py
+        run: |
+          python -m unittest -v test_ds005684_task_timing_reconciliation.py
+          python -m unittest -v test_ds005684_ir1_2_corrected_design_audit.py
 
       - name: Retrieve exact pinned BIDS event files
         run: |
@@ -51,6 +55,12 @@ jobs:
             --bids-root ds005684 \
             --out-dir timing-evidence \
             --expected-subjects 35
+
+      - name: Screen corrected full event model (outcome-blind)
+        run: |
+          python experiments/replication/ds005684_ir1_2_corrected_design_audit.py \
+            --dataset-root ds005684 \
+            --output-dir timing-evidence/corrected-design
 
       - name: Upload timing reconciliation evidence
         if: always()

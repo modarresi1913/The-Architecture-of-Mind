@@ -97,3 +97,16 @@ The active reference pilot is **50728553596**, commit `08b3d9765e992f8a4828205f3
 The design-validation workflow **50728622729** has passed its independent comparator preflight tests and is waiting for the successful artifact from pilot 50728553596. It has not yet generated SPM-native matrices. The earlier references to 50724482134 and 50727911681 above are retained as execution history only; they are not the current gate dependency.
 
 A README reconciliation was committed on `main` as `89c7d37cf94b9c8ee0558aad40048737d5078645`. This gate remains **NOT PASSED / BLOCKED ON CURRENT PILOT ARTIFACT**. The design-only mean-EPI placeholder remains prohibited for GLM estimation or voxelwise analysis.
+
+## Critical timing-origin audit and correction — 2026-12-21
+
+A source-to-source audit found a material implementation mismatch before SPM-native matrices were generated: the independent Python event model correctly subtracts the 30 discarded seconds from BIDS event onsets, because its first design row represents original volume 31, but the initial MATLAB SPM generator passed original BIDS onsets unchanged. That would have shifted every SPM task event by 30 seconds relative to the retained scan series and invalidated the intended comparison.
+
+Correction committed on `main`:
+- `80ddaffd662199d10a9edc5e67a9fab40d4eb9d7`: SPM condition onsets now subtract `discard * TR` for target, reminder, rating-window, cue, post-fixation, and initial-reference events. Exported metadata records the original BIDS time origin and 30-second retained-series offset.
+- `e79442d8c4027e70e169bd3059e4e981d41c2088`: independent comparator now expresses expected event-manifest times relative to retained volume 31.
+- `0fcdb9eff12996bc4293f12399320ce4fcaa9710`: regression test asserts the 30-second shift for all event classes, including negative pre-run events.
+
+A fresh design-validation workflow run **50729733885** was triggered from the corrected implementation. Its comparator tests must pass before it waits for the current pilot artifact. The earlier design run 50728622729 was triggered before this correction and is superseded for design evidence. The current preprocessing pilot 50728553596 is independent of this design-only correction and remains in its SPM execution step.
+
+This finding demonstrates why the design gate is necessary: the original comparison would have been temporally misaligned. No SPM-native matrix comparison from the uncorrected generator may be used. Gate status remains **NOT PASSED** until the corrected run generates and independently audits all eight matrices.

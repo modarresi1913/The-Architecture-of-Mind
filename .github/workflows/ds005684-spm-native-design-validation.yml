@@ -8,6 +8,7 @@ on:
       - 'experiments/replication/ir12_generate_spm_native_designs.m'
       - 'experiments/replication/compare_ir12_spm_native_design.py'
       - 'experiments/replication/test_ir12_spm_native_design.py'
+      - 'experiments/replication/ds005684_ir1_2_corrected_design_audit.py'
   workflow_dispatch:
     inputs:
       pilot_run_id:

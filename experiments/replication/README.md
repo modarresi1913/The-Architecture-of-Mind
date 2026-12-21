@@ -61,3 +61,6 @@ The documentation reconciliation was committed directly to `main`. The following
 The sub-01 workflow has been refactored to accept a two-digit BIDS subject label through `workflow_dispatch` (default `01`). The BIDS splitter, SPM12 entry point, QC metadata, and motion-aware event-design audit now accept a subject identifier; the MATLAB preprocessing entry point is `spm_preprocess_subject_octave.m`. The workflow retrieves the four session BOLD files and session-01 T1w for the selected subject from the pinned ds005684 v1.0.1 snapshot.
 
 This is an implementation milestone, **not yet a validated multi-subject pipeline**. The first run triggered by the refactor is currently executing with the default subject 01. A second eligible participant must be run independently and pass the full 3,328-volume payload QC plus the 8-design actual-motion screen before the pipeline can be treated as validated beyond sub-01. The workflow must not be interpreted as a cohort-wide run; no cohort matrix has been launched.
+
+
+The subject-selectable workflow accepts `workflow_dispatch` input `subject`. For the second-subject pilot, the push-trigger selector also recognizes `[pilot-subject:NN]` in the commit message. This selector is only a run-routing mechanism; it does not confer validation status. The next eligible pilot is sub-03.

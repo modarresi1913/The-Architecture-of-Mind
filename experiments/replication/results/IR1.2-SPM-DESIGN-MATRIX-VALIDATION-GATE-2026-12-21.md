@@ -173,3 +173,14 @@ The event/design workflow [50834381893](https://github.com/modarresi1913/The-Arc
 This is a full-cohort **event-only** feasibility screen. It does not include participant-specific motion regressors, does not fit BOLD GLMs, and does not inspect neural outcomes. It is not a final model preregistration or a scientific pass for the hypothesis. The same workflow also retained the earlier candidate LSS screen (11,340 candidate fits, zero rank failures); that separate screen uses a nearest-TR impulse approximation and remains explicitly a candidate diagnostic, not the source-matched microtime model.
 
 The machine-readable corrected output is preserved in artifact [17451909681](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834381893/artifacts/17451909681). The next cohort-level gate is to add actual participant motion regressors and apply a prespecified motion-censoring/sensitivity policy; sub-01 alone is not sufficient for that gate.
+
+
+### Corrected sub-01 SPM-native comparison — 2026-12-21
+
+The source-matched rerun [50833847087](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50833847087) completed successfully and regenerated all eight SPM-native designs. The corrected comparator reported zero blocked designs, zero global errors, and no per-design errors. Across all eight designs, task-subspace maximum principal angles fell to 1.91 × 10⁻⁶–2.70 × 10⁻⁶ degrees; the high-pass basis maximum angle was approximately 1.48 × 10⁻⁶ degrees. Event manifests and motion provenance remained matched.
+
+I additionally replayed the pinned SPM12 stimulus-function, HRF, convolution, and acquisition-time sampling equations against the exported design matrices. Across all 8 × 42 task columns, the maximum absolute elementwise difference was 5.01 × 10⁻¹³. This is consistent with the CSV export's finite decimal precision and confirms that the earlier 1.184°–1.325° discrepancy came from the former approximate Python discretization, not from event-file or motion provenance mismatches.
+
+The comparator at that time still emitted `REVIEW_REQUIRED` for every equal-rank comparison because it had no explicit numerical-equivalence acceptance threshold. I have therefore added declared parity criteria (maximum task-subspace angle 10⁻⁴ degrees; maximum absolute task-matrix difference 10⁻⁸; corresponding high-pass and motion/provenance checks) and tests that distinguish numerical equivalence from a substantive mismatch. The updated comparator rerun [50834931921](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834931921) is now running. Its status, not the earlier unconditional review label, will determine whether the **numerical implementation-parity gate** can be closed.
+
+Even if that gate passes, it will not validate the inferred rating-window/cue assumptions, the scientific hypothesis, motion censoring, or cohort-wide SPM models. Those remain separate gates.

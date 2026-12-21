@@ -9,7 +9,7 @@
 
 ## Execution result
 
-<badge>Not applicable</badge>
+**Execution status: SUCCESS**
 
 The GitHub Actions job completed successfully. All stages passed:
 

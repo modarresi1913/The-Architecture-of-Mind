@@ -164,8 +164,8 @@ def main() -> int:
                 "spm_full_highpass_filtered_rank": int(np.linalg.matrix_rank(Xhp)),
                 "task_column_mapping_errors": task_errors,
                 "motion_column_mapping_errors": motion_errors,
-                "motion_exact_match": False,
-                "motion_max_abs_error": None,
+                "motion_mean_centered_match": False,
+                "motion_max_abs_error_after_spm_detrend": None,
                 "task_subspace": None,
                 "status": "BLOCKED" if local_errors else "REVIEW_REQUIRED",
             }
@@ -174,11 +174,12 @@ def main() -> int:
                 row["task_subspace"] = subspace_comparison(py_task, spm_task)
             if len(motion_indexes) == 6:
                 spm_motion = Xspm[:, motion_indexes]
-                max_error = float(np.max(np.abs(spm_motion - motion)))
-                row["motion_max_abs_error"] = max_error
-                row["motion_exact_match"] = bool(np.allclose(spm_motion, motion, rtol=1e-7, atol=1e-8))
-                if not row["motion_exact_match"]:
-                    local_errors.append(f"motion columns differ from source by max abs {max_error:.9g}")
+                expected_spm_motion = motion - np.mean(motion, axis=0, keepdims=True)
+                max_error = float(np.max(np.abs(spm_motion - expected_spm_motion)))
+                row["motion_max_abs_error_after_spm_detrend"] = max_error
+                row["motion_mean_centered_match"] = bool(np.allclose(spm_motion, expected_spm_motion, rtol=1e-7, atol=1e-8))
+                if not row["motion_mean_centered_match"]:
+                    local_errors.append(f"SPM motion columns differ from mean-centred source by max abs {max_error:.9g}")
             row["errors"] = local_errors
             if local_errors:
                 row["status"] = "BLOCKED"

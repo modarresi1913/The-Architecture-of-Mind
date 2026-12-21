@@ -72,7 +72,7 @@ def test_header_validator_rejects_nonfinite_voxel_payload(tmp_path):
     path = tmp_path / "nan.nii"
     data = np.ones(EXPECTED_SHAPE, dtype=np.float32)
     data[0, 0, 0] = np.nan
-    nib.save(nib.Nifti1Image(data, np.diag([2.0, 2.0, 2.0, 1.0])), path)
+    nib.save(nib.Nifti1Image(data, EXPECTED_AFFINE), path)
     with pytest.raises(ValueError, match="voxel payload contains NaN"):
         validate_image_header(path)
 

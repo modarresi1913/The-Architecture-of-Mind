@@ -31,39 +31,63 @@ N_COLORS = 9
 
 
 def spm_hrf(dt: float, length: float = 32.0) -> np.ndarray:
-    t = np.arange(0.0, length, dt)
+    """Canonical SPM12 HRF sampled on SPM's microtime grid.
+
+    SPM12 r7771 calls spm_hrf(RT=dt, T=16): it evaluates the two Gamma
+    densities on the finer dt/16 grid, samples every 16th point through
+    32 seconds (inclusive), and normalizes the sampled kernel by its sum.
+    Evaluating the equivalent Gamma densities directly at those sample times
+    avoids changing the kernel's discrete support or endpoint.
+    """
+    n = int(math.floor(length / dt))
+    t = np.arange(n + 1, dtype=float) * dt
     g6 = np.where(t > 0, t**5 * np.exp(-t) / math.factorial(5), 0.0)
     g16 = np.where(t > 0, t**15 * np.exp(-t) / math.factorial(15), 0.0)
     h = g6 - g16 / 6.0
-    peak = float(np.max(h))
-    if peak <= 0:
+    total = float(np.sum(h))
+    if not math.isfinite(total) or total <= 0:
         raise ValueError("Invalid canonical HRF")
-    return h / peak
+    return h / total
+
+
+def _matlab_round(value: float) -> int:
+    """MATLAB round semantics (half away from zero), unlike Python round."""
+    return int(math.floor(value + 0.5)) if value >= 0 else int(math.ceil(value - 0.5))
 
 
 def convolved_regressor(events: list[tuple[float, float]], microtime_bin: int) -> np.ndarray:
-    """SPM-like HRF convolution at 16x microtime, sampled at the chosen bin."""
+    """Reproduce SPM12 r7771's spm_get_ons -> spm_Volterra sampling path.
+
+    BIDS onsets use original-volume-1 time. SPM scan 1 is volume 31, so the
+    30-second prefix is removed before constructing the microtime stimulus.
+    The 32-bin leading offset, separate rounding of onset and duration,
+    duration endpoint (+1), and acquisition-time sample index follow the
+    pinned SPM12 source. The event-model implementation remains independent
+    Python code, but is no longer merely an approximate SPM convolution.
+    """
     dt = TR / OVERSAMPLING
-    n_micro = (N_SCANS + 40) * OVERSAMPLING
-    neural = np.zeros(n_micro, dtype=float)
+    n_micro = N_SCANS * OVERSAMPLING + 32
+    stimulus = np.zeros(n_micro, dtype=float)
+    all_zero_duration = all(float(duration) == 0.0 for _, duration in events)
+    amplitude = 1.0 / dt if all_zero_duration else 1.0
+
     for onset, duration in events:
         onset_rel = float(onset) - DISCARD
-        start = int(round(onset_rel / dt))
-        if start < 0:
-            continue
-        if start >= n_micro:
-            continue
-        if duration <= 0:
-            neural[start] += 1.0
-        else:
-            end = min(n_micro, int(round((onset_rel + duration) / dt)))
-            if end <= start:
-                neural[start] += 1.0
-            else:
-                neural[start:end] += 1.0
-    hrf = spm_hrf(dt)
-    conv = np.convolve(neural, hrf, mode="full")[:n_micro]
-    sample_idx = np.arange(N_SCANS) * OVERSAMPLING + (microtime_bin - 1)
+        duration = float(duration)
+        ton = _matlab_round(onset_rel / dt) + 32
+        tof = _matlab_round(duration / dt) + ton + 1
+        # spm_get_ons clamps both indices to MATLAB index 1.
+        ton = max(ton, 0)
+        tof = max(tof, 0)
+        if stimulus.size > ton:
+            stimulus[ton] += amplitude
+        if stimulus.size > tof:
+            stimulus[tof] -= amplitude
+
+    stimulus = np.cumsum(stimulus)
+    conv = np.convolve(stimulus, spm_hrf(dt), mode="full")[:n_micro]
+    # MATLAB: X((0:(k-1))*fMRI_T + fMRI_T0 + 32, :)
+    sample_idx = np.arange(N_SCANS) * OVERSAMPLING + microtime_bin + 31
     return conv[sample_idx]
 
 

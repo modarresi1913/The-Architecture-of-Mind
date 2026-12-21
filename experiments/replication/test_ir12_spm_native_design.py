@@ -2,7 +2,10 @@
 """Unit tests for IR1.2 SPM-native design comparison helpers."""
 from __future__ import annotations
 
+import hashlib
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -12,6 +15,7 @@ from compare_ir12_spm_native_design import (
     subspace_comparison,
     compare_motion_columns,
     expected_condition_events,
+    verify_motion_source_hash,
 )
 from ds005684_ir1_2_corrected_design_audit import build_design, dct_drift_basis
 
@@ -55,6 +59,33 @@ class NativeDesignComparatorTests(unittest.TestCase):
         matched, error = compare_motion_columns(spm_columns, source)
         self.assertTrue(matched)
         self.assertLess(error, 1e-8)
+
+    def test_motion_source_sha256_is_independently_verified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "rp_run.txt"
+            source.write_bytes(b"motion-source\\n")
+            digest = hashlib.sha256(source.read_bytes()).hexdigest()
+            manifest = root / "motion-source-sha256.txt"
+            manifest.write_text(f"{digest}  {source.name}\\n", encoding="utf-8")
+            result = verify_motion_source_hash(manifest, source)
+            self.assertTrue(result["verified"])
+            self.assertTrue(result["filename_match"])
+            source.write_bytes(b"tampered-motion-source\\n")
+            result = verify_motion_source_hash(manifest, source)
+            self.assertFalse(result["verified"])
+            self.assertEqual(result["reason"], "sha256_mismatch")
+
+    def test_motion_source_sha256_rejects_malformed_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "rp_run.txt"
+            source.write_bytes(b"motion-source\\n")
+            manifest = root / "motion-source-sha256.txt"
+            manifest.write_text("not-a-sha256  rp_run.txt\\n", encoding="utf-8")
+            result = verify_motion_source_hash(manifest, source)
+            self.assertFalse(result["verified"])
+            self.assertEqual(result["reason"], "malformed_hash_manifest")
 
     def test_motion_columns_are_mapped_in_order(self):
         names = [f"Sn(1) R{k}*bf(1)" for k in range(1, 7)]

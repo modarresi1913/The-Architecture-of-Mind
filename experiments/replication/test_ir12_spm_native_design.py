@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Unit tests for IR1.2 SPM-native design comparison helpers."""
+from __future__ import annotations
+
+import unittest
+
+import numpy as np
+
+from compare_ir12_spm_native_design import (
+    match_motion_columns,
+    match_task_columns,
+    subspace_comparison,
+)
+from ds005684_ir1_2_corrected_design_audit import build_design
+
+
+class NativeDesignComparatorTests(unittest.TestCase):
+    def test_identical_subspaces_have_zero_principal_angle(self):
+        rng = np.random.default_rng(42)
+        x = rng.normal(size=(120, 8))
+        result = subspace_comparison(x, x.copy())
+        self.assertEqual(result["rank_python"], 8)
+        self.assertEqual(result["rank_spm"], 8)
+        self.assertLess(result["max_principal_angle_degrees"], 1e-5)
+
+    def test_orthogonal_subspaces_have_ninety_degree_angle(self):
+        a = np.eye(12)[:, :3]
+        b = np.eye(12)[:, 3:6]
+        result = subspace_comparison(a, b)
+        self.assertAlmostEqual(result["max_principal_angle_degrees"], 90.0, places=6)
+
+    def test_rank_mismatch_is_not_silently_accepted(self):
+        a = np.eye(10)[:, :4]
+        b = np.eye(10)[:, :3]
+        result = subspace_comparison(a, b)
+        self.assertEqual(result["status"], "RANK_MISMATCH")
+
+    def test_named_task_columns_are_mapped_once(self):
+        expected = ["target_Report_color_1", "rating_window_No_Report"]
+        names = [
+            "Sn(1) target_Report_color_1*bf(1)",
+            "Sn(1) rating_window_No_Report*bf(1)",
+            "Sn(1) R1*bf(1)",
+        ]
+        indexes, errors = match_task_columns(names, expected)
+        self.assertEqual(indexes, [0, 1])
+        self.assertEqual(errors, [])
+
+    def test_motion_columns_are_mapped_in_order(self):
+        names = [f"Sn(1) R{k}*bf(1)" for k in range(1, 7)]
+        indexes, errors = match_motion_columns(names)
+        self.assertEqual(indexes, list(range(6)))
+        self.assertEqual(errors, [])
+
+    def test_python_comparator_model_has_42_task_regressors(self):
+        stim = []
+        reminder = []
+        onset = 5.0
+        # Four repetitions of each report x colour cell, then nine balanced extras.
+        trials = [(report, color) for report in ("Report", "No_Report") for color in range(1, 10)] * 4
+        trials += [("Report" if i % 2 == 0 else "No_Report", (i % 9) + 1) for i in range(9)]
+        for report, color in trials:
+            s = {
+                "onset": f"{onset:.3f}", "duration": "0.0",
+                "timing_type": "Stim", "color_type": str(color),
+                "report_type": report, "score_eval": "1",
+            }
+            e = dict(s)
+            e["onset"] = f"{onset + 8.0:.3f}"
+            e["timing_type"] = "Eval"
+            stim.append(s)
+            reminder.append(e)
+            onset += 10.0
+        matrix, names, _ = build_design(stim, reminder, 8)
+        self.assertEqual(names.index("intercept"), 42)
+        self.assertEqual(matrix.shape[1], 42 + 1 + 13)
+
+
+if __name__ == "__main__":
+    unittest.main()

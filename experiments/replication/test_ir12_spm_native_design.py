@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,7 +21,9 @@ from compare_ir12_spm_native_design import (
     expected_condition_events,
     verify_motion_source_hash,
 )
-from ds005684_ir1_2_corrected_design_audit import build_design, dct_drift_basis
+from ds005684_ir1_2_corrected_design_audit import (
+    build_design, dct_drift_basis, convolved_regressor, spm_hrf,
+)
 
 
 class NativeDesignComparatorTests(unittest.TestCase):
@@ -184,6 +187,49 @@ class NativeDesignComparatorTests(unittest.TestCase):
         self.assertTrue(any("T0" in error for error in errors))
         errors = validate_metadata(metadata, 2, 8, "unrecognized placeholder")
         self.assertTrue(any("scan_source" in error for error in errors))
+
+
+    def test_spm_hrf_uses_pinned_spm12_microtime_support_and_normalization(self):
+        hrf = spm_hrf(1.0 / 16.0)
+        self.assertEqual(hrf.shape, (513,))  # includes the 32-second endpoint
+        self.assertAlmostEqual(float(np.sum(hrf)), 1.0, places=13)
+        self.assertAlmostEqual(int(np.argmax(hrf)) / 16.0, 5.0, delta=0.1)
+
+    def test_event_convolution_matches_spm12_rounding_and_boxcar_endpoint(self):
+        # Includes a half-microtime onset, a half-microtime duration, and an
+        # event beginning before retained volume 31. These expose Python's
+        # banker's-rounding and endpoint differences from SPM12 r7771.
+        events = [(31.03125, 4.71875), (45.0, 0.0), (29.9, 0.5)]
+        dt = 1.0 / 16.0
+        n_micro = 832 * 16 + 32
+        stimulus = np.zeros(n_micro, dtype=float)
+        amplitude = 1.0  # mixed-duration input: SPM does not apply event 1/dt scaling
+        for onset, duration in events:
+            relative_onset = onset - 30.0
+            onset_bins = relative_onset / dt
+            duration_bins = duration / dt
+            ton = (int(np.floor(onset_bins + 0.5)) if onset_bins >= 0
+                   else int(np.ceil(onset_bins - 0.5))) + 32
+            tof = (int(np.floor(duration_bins + 0.5)) if duration_bins >= 0
+                   else int(np.ceil(duration_bins - 0.5))) + ton + 1
+            ton, tof = max(ton, 0), max(tof, 0)
+            if stimulus.size > ton:
+                stimulus[ton] += amplitude
+            if stimulus.size > tof:
+                stimulus[tof] -= amplitude
+        stimulus = np.cumsum(stimulus)
+
+        # Independent direct evaluation of the SPM12 r7771 Gamma mixture.
+        t = np.arange(513, dtype=float) * dt
+        g6 = np.where(t > 0, t**5 * np.exp(-t) / math.factorial(5), 0.0)
+        g16 = np.where(t > 0, t**15 * np.exp(-t) / math.factorial(15), 0.0)
+        hrf = g6 - g16 / 6.0
+        hrf = hrf / np.sum(hrf)
+        expected = np.convolve(stimulus, hrf, mode="full")[:n_micro]
+        expected = expected[np.arange(832) * 16 + 8 + 31]
+
+        actual = convolved_regressor(events, microtime_bin=8)
+        np.testing.assert_allclose(actual, expected, rtol=1e-12, atol=1e-12)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@ on:
       - ".github/workflows/ds005684-spm12-octave-preprocessing-pilot.yml"
       - "experiments/replication/split_ds005684_sub01_for_spm.py"
       - "experiments/replication/spm_preprocess_sub01_octave.m"
+      - "experiments/replication/spm_preprocess_subject_octave.m"
       - "experiments/replication/qc_spm_preprocess_sub01.py"
       - "experiments/replication/audit_ds005684_design_with_motion_sub01.py"
       - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
@@ -19,7 +20,7 @@ permissions:
   contents: read
 
 jobs:
-  preprocess-sub01:
+  preprocess-subject:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
@@ -43,7 +44,7 @@ jobs:
           set -euo pipefail
           pytest -q experiments/replication/test_ds005684_spm_multiband_timing.py experiments/replication/test_qc_spm_preprocess_sub01.py
 
-      - name: Install exact OpenNeuro snapshot and retrieve sub-01 inputs
+      - name: Install exact OpenNeuro snapshot and retrieve selected subject inputs
         run: |
           set -euo pipefail
           datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
@@ -85,7 +86,7 @@ jobs:
           SPM_DIR="$(pwd)/spm12-r7771"
           octave --no-gui --quiet --eval "addpath('$SPM_DIR'); spm_check_installation('basic'); spm('defaults','fmri'); spm_jobman('initcfg'); disp(spm('Ver'));"
 
-      - name: Run source-matched SPM12 preprocessing (outcome-blind)
+      - name: Run source-matched SPM12 preprocessing for selected subject (outcome-blind)
         run: |
           set -euo pipefail
           SPM_DIR="$(pwd)/spm12-r7771"
@@ -109,7 +110,7 @@ jobs:
             --output-dir work/design-with-motion
           cat work/design-with-motion/sub01-design-with-motion-summary.json
 
-      - name: Upload outcome-blind preprocessing evidence
+      - name: Upload outcome-blind preprocessing evidence for selected subject
         if: always()
         uses: actions/upload-artifact@v4
         with:

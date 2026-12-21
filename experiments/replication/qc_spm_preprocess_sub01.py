@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outcome-blind, full-series and full-payload QC for the sub-01 SPM pilot.
+"""Outcome-blind, full-series and full-payload QC for one SPM subject.
 
 Every smoothed NIfTI header and every voxel payload is read. The audit checks
 spatial geometry, finite voxel values, intensity summaries, and motion files.
@@ -182,7 +182,10 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work-root", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--subject", default="01", help="BIDS subject label without sub- (default: 01)")
     args = ap.parse_args()
+    if not args.subject.isdigit() or len(args.subject) != 2:
+        ap.error("--subject must be a two-digit BIDS subject label, e.g. 01 or 07")
     runs = [inspect_run(args.work_root / "EPIs" / str(r), r) for r in range(1, 5)]
 
     affines = [np.asarray(r["first_image"]["affine"], dtype=float) for r in runs]
@@ -218,7 +221,7 @@ def main() -> int:
 
     result = {
         "status": "PASS",
-        "subject": "sub-01",
+        "subject": f"sub-{args.subject}",
         "pipeline": "SPM12 r7771 patched for GNU Octave; independent execution of pinned source settings",
         "spm_preprocessing_script": "experiments/replication/spm_preprocess_sub01_octave.m",
         "runs": runs,

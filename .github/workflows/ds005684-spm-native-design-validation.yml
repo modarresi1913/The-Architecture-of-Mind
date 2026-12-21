@@ -56,7 +56,7 @@ jobs:
           test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
           for run in 1 2 3 4; do
             ses="$(printf '%02d' "$run")"
-            rel="sub-01/ses-$ses/func/sub-01_ses-$ses_task-color_run-$ses_events.tsv"
+            rel="sub-01/ses-${ses}/func/sub-01_ses-${ses}_task-color_run-${ses}_events.tsv"
             datalad -C ds005684 get -- "$rel"
             mkdir -p "work/bids-events/sub-01/ses-$ses/func"
             cp "ds005684/$rel" "work/bids-events/sub-01/ses-$ses/func/"

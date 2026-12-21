@@ -65,6 +65,14 @@ The pinned SPM12 r7771 source shows that `spm_fMRI_design` creates `SPM.xX.X`, m
 
 The workflow is triggered by validation-code changes but first waits for the referenced preprocessing run to finish successfully and upload its artifact. It must not start cohort-wide processing.
 
+
+
+### Execution update — 2026-12-21
+
+- Comparator preflight on commit `b591dce2315270c48df13ae003cec9b2a95914c5`: **11/11 unit tests passed** in GitHub Actions run [50727911681](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50727911681). This includes independent motion-source SHA-256 verification, filename matching, and tamper rejection.
+- The same design-validation run is currently waiting for preprocessing pilot run [50724482134](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50724482134). The pilot has reached the source-matched SPM12 preprocessing step; no completed pilot artifact is available yet.
+- Consequently, no SPM-native matrices have yet been generated or compared, and the gate remains **NOT PASSED / BLOCKED ON PILOT ARTIFACT**. The successful unit tests validate comparator behavior only; they are not empirical design validation.
+
 ## Current boundary
 
 The sub-01 preprocessing pilot and its event-plus-motion screen remain feasibility evidence only. The strengthened full-voxel-payload QC rerun is still a separate pending execution. Cohort-wide SPM preprocessing and the SPM-native design-matrix comparison have not been completed.

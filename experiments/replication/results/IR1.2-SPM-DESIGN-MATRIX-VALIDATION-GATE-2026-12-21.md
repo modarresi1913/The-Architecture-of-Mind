@@ -46,6 +46,25 @@ Any unexplained mismatch in scan indexing, event timing, task-regressor identity
 
 A successful gate establishes only that the declared design can be reconstructed consistently. It does not establish neural decoding, representational alignment, phenomenal experience, or a solution to the hard problem.
 
+## Implementation added on 2026-12-21
+
+The following implementation is now committed, but has **not yet been executed** against the completed pilot artifact:
+
+- `experiments/replication/ir12_generate_spm_native_designs.m` builds each run through SPM12's `spm_jobman` first-level specification path. It exports `SPM.xX.X`, SPM's high-pass DCT basis `SPM.xX.K(1).X0`, the high-pass-filtered design from `spm_filter`, SPM column names, condition names, model settings, and SHA-256 provenance for the six motion parameters.
+- `experiments/replication/compare_ir12_spm_native_design.py` matches task regressors by explicit condition labels, checks all six motion columns against their source file, and compares task and high-pass subspaces using principal angles. It returns `REVIEW_REQUIRED`, not an automatic PASS, when structural checks complete without a detected block.
+- `experiments/replication/test_ir12_spm_native_design.py` tests comparator mapping, principal-angle behavior, rank-mismatch handling, and the expected Python high-pass basis dimensions.
+- `.github/workflows/ds005684-spm-native-design-validation.yml` is a separate manual workflow. It consumes the completed pilot artifact and does not rerun the six-hour preprocessing job.
+
+### Important design-only constraint
+
+The pilot artifact preserves the mean EPI and motion files but not all 3,328 smoothed BOLD volumes. For design construction only, the generator therefore permits the same existing mean-EPI header to be listed 832 times when no complete smoothed series is present. This does not change the SPM event/design calculation, which is determined by scan count, timing, conditions, nuisance regressors, and filter settings; it is explicitly recorded in the output metadata. It must never be used for GLM estimation or voxelwise analysis. Partial actual scan series are rejected rather than mixed with placeholders.
+
+### SPM source-level correction
+
+The pinned SPM12 r7771 source shows that `spm_fMRI_design` creates `SPM.xX.X`, and `spm_fmri_spm_ui` constructs the high-pass filter in `SPM.xX.K`. The filtered design is therefore exported by applying `spm_filter(SPM.xX.K, SPM.xX.X)`. AR(1) whitening is not claimed: it belongs to the estimation path and is not executed by this design-only workflow.
+
+The manual workflow is intentionally not triggered by a push. It must be run only after the referenced preprocessing run has completed and uploaded its artifact.
+
 ## Current boundary
 
 The sub-01 preprocessing pilot and its event-plus-motion screen remain feasibility evidence only. The strengthened full-voxel-payload QC rerun is still a separate pending execution. Cohort-wide SPM preprocessing and the SPM-native design-matrix comparison have not been completed.

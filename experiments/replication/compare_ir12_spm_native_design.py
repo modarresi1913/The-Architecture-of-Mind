@@ -18,6 +18,7 @@ from ds005684_ir1_2_corrected_design_audit import (
     MICROTIME_BINS,
     build_design,
     pair_events,
+    dct_drift_basis,
 )
 
 
@@ -140,8 +141,8 @@ def main() -> int:
             if Xspm.shape[0] != 832 or Xspm.shape[1] != len(spm_names):
                 errors.append(f"run-{run:02d} T0={mt}: SPM matrix/name dimensions disagree: {Xspm.shape}, {len(spm_names)}")
                 continue
-            if X0.shape[0] != 832:
-                errors.append(f"run-{run:02d} T0={mt}: high-pass basis has {X0.shape[0]} rows, expected 832")
+            if X0.shape[0] != 832 or Xhp.shape[0] != 832:
+                errors.append(f"run-{run:02d} T0={mt}: high-pass/filtered matrix row mismatch: X0={X0.shape}, Xhp={Xhp.shape}")
                 continue
 
             Xpy, py_names, py_metrics = build_design(stim, reminder, mt)
@@ -156,6 +157,8 @@ def main() -> int:
                 "python_task_columns": int(n_task),
                 "spm_columns": int(Xspm.shape[1]),
                 "spm_highpass_columns": int(X0.shape[1]),
+                "python_highpass_columns": int(dct_drift_basis().shape[1]),
+                "highpass_subspace": subspace_comparison(dct_drift_basis(), X0),
                 "python_event_rank": int(np.linalg.matrix_rank(py_task)),
                 "spm_full_raw_rank": int(np.linalg.matrix_rank(Xspm)),
                 "spm_full_highpass_filtered_rank": int(np.linalg.matrix_rank(Xhp)),

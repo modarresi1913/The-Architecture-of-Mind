@@ -106,6 +106,8 @@ for mt = microtime_bins
         end
         write_names(fullfile(outdir,'SPM-column-names.tsv'),SPM.xX.name);
         write_names(fullfile(outdir,'SPM-condition-names.tsv'),cond_names);
+        write_names(fullfile(outdir,'SPM-scan-list.txt'),scans);
+        write_condition_events(fullfile(outdir,'SPM-condition-events.tsv'),conds);
         fid=fopen(fullfile(outdir,'motion-source-sha256.txt'),'w');
         fprintf(fid,'%s  %s\n',motion_hash,motion_files(1).name); fclose(fid);
         fid=fopen(fullfile(outdir,'SPM-design-metadata.txt'),'w');

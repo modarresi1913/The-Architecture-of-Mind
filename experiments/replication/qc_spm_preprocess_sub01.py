@@ -45,12 +45,25 @@ def validate_image_header(path: Path) -> tuple[np.ndarray, dict]:
         raise ValueError(f"{path}: invalid/non-finite affine")
     if abs(float(np.linalg.det(affine[:3, :3]))) < 1e-8:
         raise ValueError(f"{path}: singular spatial affine")
+    # Read the complete voxel payload; header validity alone cannot detect
+    # corrupt payloads or non-finite floating-point image values.
+    data = np.asanyarray(img.dataobj)
+    if data.shape != EXPECTED_SHAPE:
+        raise ValueError(f"{path}: voxel payload shape {data.shape} differs from header {EXPECTED_SHAPE}")
+    if not bool(np.all(np.isfinite(data))):
+        raise ValueError(f"{path}: voxel payload contains NaN or infinite values")
     return affine, {
         "file": path.name,
         "shape": list(shape),
         "voxel_sizes_mm": list(zooms),
         "affine": affine.tolist(),
         "bytes": path.stat().st_size,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": int(data.size),
+        "nonzero_voxels": int(np.count_nonzero(data)),
+        "intensity_min": float(np.min(data)),
+        "intensity_max": float(np.max(data)),
+        "intensity_mean": float(np.mean(data, dtype=np.float64)),
     }
 
 
@@ -75,8 +88,7 @@ def inspect_run(run_dir: Path, run: int) -> dict:
     reference_affine = None
     first_record = last_record = None
     max_affine_delta = 0.0
-    # Inspect every header, not just the first and last image. nib.load validates
-    # the NIfTI header and file mapping; image voxel payloads are not fully read.
+    # Inspect every header and read every voxel payload, not just first/last files.
     for index, path in enumerate(images):
         affine, record = validate_image_header(path)
         if reference_affine is None:
@@ -103,7 +115,7 @@ def inspect_run(run_dir: Path, run: int) -> dict:
         "run": run,
         "smoothed_volumes": len(images),
         "image_header_validation": "all 832 headers opened and checked",
-        "voxel_payload_validation": "not performed; this is a header/grid audit",
+        "voxel_payload_validation": "all voxel values read and checked for finiteness",
         "first_image": first_record,
         "last_image": last_record,
         "max_within_run_affine_delta": max_affine_delta,
@@ -175,9 +187,9 @@ def main() -> int:
             "grid_note": "1-mm anatomical grid; intentionally validated separately from 2-mm EPI grid",
         },
         "normalized_cross_run_grid_max_affine_delta": cross_run_affine_delta,
-        "qc_scope": "All 3,328 smoothed-volume headers and all 4 motion matrices; image voxel payloads not exhaustively scanned.",
+        "qc_scope": "All 3,328 smoothed-volume headers and complete voxel payloads, plus all 4 motion matrices.",
         "outcome_blind": True,
-        "interpretation": "Preprocessing and QC only. No GLM, decoding, RSA, or neural outcome analysis was run.",
+        "interpretation": "Preprocessing and data-integrity QC only. No GLM, decoding, RSA, or neural outcome analysis was run.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

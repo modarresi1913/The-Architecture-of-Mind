@@ -18,6 +18,21 @@ import numpy as np
 EXPECTED_VOLUMES = 832
 EXPECTED_SHAPE = (79, 95, 79)
 EXPECTED_VOXELS = (2.0, 2.0, 2.0)
+# SPM12 r7771 spm_get_matdim.m forces canonical orientation (negative x).
+# Derived from bb=[-78 -112 -70; 78 76 85] and vox=[2 2 2].
+EXPECTED_AFFINE = np.array([
+    [-2.0, 0.0, 0.0, 80.0],
+    [0.0, 2.0, 0.0, -114.0],
+    [0.0, 0.0, 2.0, -72.0],
+    [0.0, 0.0, 0.0, 1.0],
+])
+EXPECTED_MASK_SHAPE = (157, 189, 156)
+EXPECTED_MASK_AFFINE = np.array([
+    [-1.0, 0.0, 0.0, 79.0],
+    [0.0, 1.0, 0.0, -113.0],
+    [0.0, 0.0, 1.0, -71.0],
+    [0.0, 0.0, 0.0, 1.0],
+])
 AFFINE_ATOL = 1e-4
 FD_ROTATION_RADIUS_MM = 50.0
 
@@ -46,6 +61,12 @@ def validate_image_header(path: Path) -> tuple[np.ndarray, dict]:
         raise ValueError(f"{path}: invalid/non-finite affine")
     if abs(float(np.linalg.det(affine[:3, :3]))) < 1e-8:
         raise ValueError(f"{path}: singular spatial affine")
+    if not np.allclose(affine, EXPECTED_AFFINE, rtol=0, atol=AFFINE_ATOL):
+        delta = float(np.max(np.abs(affine - EXPECTED_AFFINE)))
+        raise ValueError(
+            f"{path}: affine does not match the declared SPM MNI grid "
+            f"(max absolute delta {delta}; expected {EXPECTED_AFFINE.tolist()}, found {affine.tolist()})"
+        )
     # Read the complete voxel payload; header validity alone cannot detect
     # corrupt payloads or non-finite floating-point image values.
     data = np.asanyarray(img.dataobj)
@@ -179,8 +200,13 @@ def main() -> int:
     mask_img = nib.load(str(mask_path))
     mask_affine = np.asarray(mask_img.affine, dtype=float)
     mask_zooms = tuple(float(x) for x in mask_img.header.get_zooms()[:3])
-    if len(mask_img.shape) != 3 or not np.all(np.isfinite(mask_affine)):
-        raise ValueError("Anatomical mask has invalid dimensionality or affine")
+    if tuple(int(x) for x in mask_img.shape) != EXPECTED_MASK_SHAPE:
+        raise ValueError(f"Anatomical mask expected shape {EXPECTED_MASK_SHAPE}, found {mask_img.shape}")
+    if not np.all(np.isfinite(mask_affine)):
+        raise ValueError("Anatomical mask has non-finite affine")
+    if not np.allclose(mask_affine, EXPECTED_MASK_AFFINE, rtol=0, atol=AFFINE_ATOL):
+        delta = float(np.max(np.abs(mask_affine - EXPECTED_MASK_AFFINE)))
+        raise ValueError(f"Anatomical mask affine differs from declared 1-mm SPM MNI grid by {delta}")
     if not np.all(np.isfinite(mask_zooms)) or not np.allclose(mask_zooms, (1, 1, 1), atol=1e-6, rtol=0):
         raise ValueError(f"Expected 1-mm anatomical mask, found voxel sizes {mask_zooms}")
     mask = np.asanyarray(mask_img.dataobj)
@@ -202,7 +228,8 @@ def main() -> int:
             "voxel_sizes_mm": list(mask_zooms),
             "nonzero_voxels": mask_voxels,
             "sha256": sha256(mask_path),
-            "grid_note": "1-mm anatomical grid; intentionally validated separately from 2-mm EPI grid",
+            "affine": mask_affine.tolist(),
+            "grid_note": "1-mm anatomical grid; exact SPM canonical orientation and bounding-box affine validated separately from 2-mm EPI grid",
         },
         "normalized_cross_run_grid_max_affine_delta": cross_run_affine_delta,
         "qc_scope": "All 3,328 smoothed-volume headers and complete voxel payloads, plus all 4 motion matrices.",

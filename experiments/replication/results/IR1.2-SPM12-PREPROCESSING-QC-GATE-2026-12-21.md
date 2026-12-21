@@ -1,7 +1,7 @@
 # IR1.2 — stricter sub-01 preprocessing QC gate
 
 **Date:** 2026-12-21  
-**Status:** CORRECTED AFTER EMPIRICAL EXECUTION; STRICT QC RERUN REQUIRED  
+**Status:** STRICT SUB-01 PREPROCESSING AND FULL-SERIES QC PASS (RUN 50772365086)  
 **Scope:** Outcome-blind file integrity and spatial-grid validation; no neural outcome analysis.
 
 ## What the SPM source actually implies
@@ -54,3 +54,12 @@ The corrected constants and workflow changes were committed to main as b51842979
 ## Scientific boundary
 
 This gate checks data integrity and reproducibility of preprocessing, not whether the preprocessing is scientifically optimal. It does not test a consciousness hypothesis. No GLM, decoding, RSA, participant-level neural outcome analysis, or independent replication has been completed by this run.
+
+
+## Strict rerun result — 2026-12-21
+
+The corrected strict pilot [50772365086](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772365086) completed with job conclusion `success`. The source-matched SPM12 r7771 preprocessing stage completed, followed by the full QC step. The QC step checked all 3,328 smoothed-volume files (832 per run), including exact filenames `swar0031.nii` through `swar0862.nii`, every image header, and the complete voxel payload of every image for finite values. All runs shared the expected normalized EPI grid; the corrected SPM affine was observed exactly. All four motion files were finite 832 × 6 matrices. The normalized anatomical mask was also validated on the expected 1-mm SPM grid.
+
+The run's outcome-blind event-design-plus-motion screen evaluated eight designs (four runs × T0=1/8): `PASS_SCREEN`, zero rank failures, zero errors, and condition numbers from 147.38 to 168.40 (median 163.53). This screen concerns event-design and actual SPM realignment confounds only; it did not read BOLD voxel arrays, fit GLMs, or analyze neural outcomes.
+
+The outcome-blind preprocessing artifact is available at [artifact 17428906173](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772365086/artifacts/17428906173). The QC result is now an executed pass for **sub-01 only**. It does not establish cohort-wide preprocessing readiness or scientific validity of the preprocessing choices. No participant-level neural outcome analysis, decoding, RSA, or consciousness inference was performed.

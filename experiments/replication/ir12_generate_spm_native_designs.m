@@ -27,7 +27,9 @@ for mt = microtime_bins
         event_file = fullfile(event_root,ses,'func',sprintf('sub-01_%s_task-color_run-%02d_events.tsv',ses,run));
         if ~exist(event_file,'file'), error('Missing events: %s',event_file); end
         [stim,evals] = read_and_pair_events(event_file);
-        [conds,cond_names] = make_conditions(stim,evals);
+        % BIDS event times are referenced to original volume 1. SPM scan 1 is
+        % original volume 31, so shift every onset by the 30-s discarded prefix.
+        [conds,cond_names] = make_conditions(stim,evals,discard*TR);
 
         run_dir = fullfile(epi_root,num2str(run));
         scans = cell(nscan,1);
@@ -113,6 +115,8 @@ for mt = microtime_bins
         fid=fopen(fullfile(outdir,'SPM-design-metadata.txt'),'w');
         fprintf(fid,'SPM_version\t%s\n',spm('Ver'));
         fprintf(fid,'scan_source\t%s\n',scan_source);
+        fprintf(fid,'event_time_origin\tBIDS original run onset; shifted to retained-volume-31 origin\n');
+        fprintf(fid,'discarded_initial_volumes\t%d\ndiscarded_initial_seconds\t%.9f\n',discard,discard*TR);
         fprintf(fid,'run\t%d\nT0\t%d\nfmri_t\t%d\nTR_seconds\t%.9f\nscans\t%d\n',run,mt,microtime_resolution,TR,nscan);
         fprintf(fid,'high_pass_seconds\t128\nbasis\tcanonical HRF; derivatives [0 0]\nserial_correlation\tAR(1)\nmotion_columns\t6\nmotion_transform\tSPM spm_detrend p=0 (column mean-centering)\nmotion_sha256\t%s\n',motion_hash);
         fprintf(fid,'raw_design_rank\t%d\nraw_design_columns\t%d\nhighpass_filtered_rank\t%d\nhighpass_filtered_columns\t%d\n',rank(X),size(X,2),rank(Xfiltered),size(Xfiltered,2));
@@ -168,7 +172,7 @@ for k=1:81
 end
 end
 
-function [conds,names] = make_conditions(stim,evals)
+function [conds,names] = make_conditions(stim,evals,discard_seconds)
 conds=struct('name',{},'onset',{},'duration',{},'tmod',{},'pmod',{},'orth',{});
 names={};
 for event_type=1:2
@@ -180,7 +184,7 @@ for event_type=1:2
             onset=[]; duration=[];
             for k=1:numel(source)
                 if strcmp(source(k).report,report)&&source(k).color==color
-                    onset(end+1)=source(k).onset; duration(end+1)=0;
+                    onset(end+1)=source(k).onset-discard_seconds; duration(end+1)=0;
                 end
             end
             if isempty(onset), error('Missing events for %s',label); end
@@ -192,7 +196,7 @@ for report_cell={'Report','No_Report'}
     report=report_cell{1}; onset=[]; duration=[];
     for k=1:numel(stim)
         if strcmp(stim(k).report,report)
-            onset(end+1)=stim(k).onset+1.3;
+            onset(end+1)=stim(k).onset+1.3-discard_seconds;
             duration(end+1)=evals(k).onset-stim(k).onset-3.3;
         end
     end
@@ -201,13 +205,13 @@ end
 for report_cell={'Report','No_Report'}
     report=report_cell{1}; onset=[]; duration=[];
     for k=1:numel(stim)
-        if strcmp(stim(k).report,report), onset(end+1)=stim(k).onset-1.0; duration(end+1)=1.0; end
+        if strcmp(stim(k).report,report), onset(end+1)=stim(k).onset-1.0-discard_seconds; duration(end+1)=1.0; end
     end
     label=['pre_stimulus_cue_' report]; conds(end+1)=new_condition(label,onset,duration); names{end+1}=label;
 end
-onset=[stim.onset]+0.3; duration=ones(size(onset));
+onset=[stim.onset]+0.3-discard_seconds; duration=ones(size(onset));
 conds(end+1)=new_condition('post_color_fixation',onset,duration); names{end+1}='post_color_fixation';
-conds(end+1)=new_condition('initial_reference_color_9',stim(1).onset-3.0,0.3); names{end+1}='initial_reference_color_9';
+conds(end+1)=new_condition('initial_reference_color_9',stim(1).onset-3.0-discard_seconds,0.3); names{end+1}='initial_reference_color_9';
 end
 
 function c = new_condition(name,onset,duration)

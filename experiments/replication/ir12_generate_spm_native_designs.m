@@ -84,6 +84,11 @@ for mt = microtime_bins
         end
         write_matrix(fullfile(outdir,'SPM-xX-X.csv'),X);
         write_matrix(fullfile(outdir,'SPM-xKXs-X-filtered-whitened.csv'),Xfiltered);
+        if isfield(SPM.xX,'K') && isfield(SPM.xX.K(1),'X0')
+            write_matrix(fullfile(outdir,'SPM-highpass-X0.csv'),full(SPM.xX.K(1).X0));
+        else
+            error('SPM high-pass DCT basis unavailable in SPM.xX.K(1).X0');
+        end
         write_names(fullfile(outdir,'SPM-column-names.tsv'),SPM.xX.name);
         write_names(fullfile(outdir,'SPM-condition-names.tsv'),cond_names);
         fid=fopen(fullfile(outdir,'motion-source-sha256.txt'),'w');

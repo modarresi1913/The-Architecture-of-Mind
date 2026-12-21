@@ -7,6 +7,7 @@ import pytest
 
 from qc_spm_preprocess_sub01 import (
     EXPECTED_SHAPE,
+    EXPECTED_AFFINE,
     expected_smoothed_volume_names,
     power_framewise_displacement,
     validate_image_header,
@@ -35,10 +36,10 @@ def test_power_fd_rejects_wrong_shape():
 
 def test_header_validator_accepts_expected_grid(tmp_path):
     path = tmp_path / "volume.nii"
-    affine = np.diag([2.0, 2.0, 2.0, 1.0])
+    affine = EXPECTED_AFFINE.copy()
     nib.save(nib.Nifti1Image(np.zeros(EXPECTED_SHAPE, dtype=np.int16), affine), path)
     found_affine, record = validate_image_header(path)
-    assert np.allclose(found_affine, affine)
+    assert np.allclose(found_affine, EXPECTED_AFFINE)
     assert record["shape"] == list(EXPECTED_SHAPE)
 
 
@@ -51,7 +52,8 @@ def test_header_validator_rejects_wrong_shape(tmp_path):
 
 def test_header_validator_rejects_wrong_voxel_size(tmp_path):
     path = tmp_path / "wrong-zooms.nii"
-    affine = np.diag([3.0, 2.0, 2.0, 1.0])
+    affine = EXPECTED_AFFINE.copy()
+    affine[0, 0] = -3.0
     nib.save(nib.Nifti1Image(np.zeros(EXPECTED_SHAPE, dtype=np.int16), affine), path)
     with pytest.raises(ValueError, match="2-mm voxels"):
         validate_image_header(path)
@@ -59,7 +61,7 @@ def test_header_validator_rejects_wrong_voxel_size(tmp_path):
 def test_header_validator_reads_and_reports_full_voxel_payload(tmp_path):
     path = tmp_path / "finite.nii"
     data = np.ones(EXPECTED_SHAPE, dtype=np.float32)
-    nib.save(nib.Nifti1Image(data, np.diag([2.0, 2.0, 2.0, 1.0])), path)
+    nib.save(nib.Nifti1Image(data, EXPECTED_AFFINE), path)
     _, record = validate_image_header(path)
     assert record["voxel_payload_validation"] == "all voxel values read and finite"
     assert record["voxel_count"] == int(np.prod(EXPECTED_SHAPE))
@@ -81,3 +83,12 @@ def test_expected_smoothed_volume_names_are_exact_and_contiguous():
     assert names[0] == "swar0031.nii"
     assert names[-1] == "swar0862.nii"
     assert names == [f"swar{volume:04d}.nii" for volume in range(31, 863)]
+
+
+def test_header_validator_rejects_shifted_but_internally_valid_grid(tmp_path):
+    path = tmp_path / "shifted.nii"
+    affine = EXPECTED_AFFINE.copy()
+    affine[0, 3] += 2.0
+    nib.save(nib.Nifti1Image(np.zeros(EXPECTED_SHAPE, dtype=np.int16), affine), path)
+    with pytest.raises(ValueError, match="declared SPM MNI grid"):
+        validate_image_header(path)

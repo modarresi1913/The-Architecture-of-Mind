@@ -4,6 +4,8 @@ This directory contains executable audit and reconstruction packages for the emp
 
 ## Current status
 
+- SPM-native design comparator now independently recomputes each motion source SHA-256 and checks it against the SPM export manifest; tampering and malformed-manifest cases are covered by unit tests. The updated comparator and tests are committed to `main`; the rerun is queued behind the existing artifact-dependent workflow. No design-validation PASS is claimed until the run completes and the exported evidence is reviewed.
+
 - ds005684 v1.0.1 event-file QA: executed for all 140 event TSVs; reports and per-file hashes are committed under `results/ds005684-event-audit/`.
 - ds005684 candidate behavioral reconstruction: executed, but **not an exact BZ-248/BZ-257 reproduction** because the original estimand and analysis specification have not yet been recovered.
 - ds005684 real-payload acquisition and geometry: **COMPLETED outcome-blind for all 35 participants**. The pinned v1.0.1 snapshot yielded 140/140 BOLD payloads retrieved and SHA-256 hashed; all 140 headers were readable. Within-participant geometry supports a primary direct voxelwise cohort of n=31; sub-02, sub-06, sub-13, and sub-19 remain blocked for direct cross-run voxelwise analysis pending validated registration/resampling. See [the full-cohort geometry report](results/IR1.2-REAL-PAYLOAD-GEOMETRY-COHORT-2026-12-20.md).

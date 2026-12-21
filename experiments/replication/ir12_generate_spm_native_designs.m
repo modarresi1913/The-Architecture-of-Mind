@@ -235,3 +235,15 @@ fid=fopen(path,'w');
 for k=1:numel(names), fprintf(fid,'%d\t%s\n',k,names{k}); end
 fclose(fid);
 end
+
+
+function write_condition_events(path,conds)
+fid=fopen(path,'w');
+fprintf(fid,'condition\t onset_seconds\t duration_seconds\n');
+for k=1:numel(conds)
+    for j=1:numel(conds(k).onset)
+        fprintf(fid,'%s\t%.9f\t%.9f\n',conds(k).name,conds(k).onset(j),conds(k).duration(j));
+    end
+end
+fclose(fid);
+end

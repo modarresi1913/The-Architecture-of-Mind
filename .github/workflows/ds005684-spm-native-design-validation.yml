@@ -59,7 +59,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: ds005684-sub01-spm12-octave-preprocessing-pilot
-          run-id: ${{ inputs.pilot_run_id }}
+          run-id: ${{ env.PILOT_RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: pilot-artifact
 

@@ -85,6 +85,11 @@ These labels are used for empirical and computational claims that do not fit the
 | **SYNTHESIS** | New research developed after the recovered text ends; not recovered original content. |
 | **OPEN / NOT AUDITABLE** | A formal claim whose exact definitions, proof, or external theorem application are not exposed sufficiently for repository-level checking. This is not a refutation. |
 
+| **PASS_SCREEN** | A specified mechanical or design-feasibility screen passed within its stated scope. It does not validate scientific assumptions or a hypothesis. |
+| **PASS_NUMERICAL_EQUIVALENCE** | Two implementations agree within declared numerical tolerances for the tested inputs. This establishes implementation parity only, not scientific-model validity. |
+| **REVIEW_REQUIRED** | Structural checks completed without a hard block, but at least one declared acceptance criterion has not been passed or interpreted. |
+| **BLOCKED** | A required input, provenance check, rank condition, or other mandatory gate failed; downstream claims are withheld. |
+
 ---
 
 ## Prohibited labels

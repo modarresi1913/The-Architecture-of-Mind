@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Outcome-blind corrected event-design screen with real SPM motion parameters for sub-01."""
+"""Outcome-blind corrected event-design screen with real SPM motion parameters for one subject."""
 from __future__ import annotations
 
 import argparse
@@ -36,12 +36,15 @@ def main() -> int:
     ap.add_argument("--dataset-root", required=True, type=Path)
     ap.add_argument("--motion-root", required=True, type=Path)
     ap.add_argument("--output-dir", required=True, type=Path)
+    ap.add_argument("--subject", default="01", help="two-digit BIDS subject label")
     args = ap.parse_args()
+    if len(args.subject) != 2 or not args.subject.isdigit():
+        ap.error("--subject must be a two-digit BIDS label, e.g. 01 or 07")
 
     rows = []
     errors = []
     for run in range(1, 5):
-        sub = "sub-01"
+        sub = f"sub-{args.subject}"
         ses = f"ses-{run:02d}"
         event_path = args.dataset_root / sub / ses / "func" / f"{sub}_{ses}_task-color_run-{run:02d}_events.tsv"
         event_rows = list(csv.DictReader(event_path.open(encoding="utf-8"), delimiter="\t"))
@@ -84,7 +87,7 @@ def main() -> int:
             })
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = args.output_dir / "sub01-design-with-motion.csv"
+    csv_path = args.output_dir / f"sub-{args.subject}-design-with-motion.csv"
     if rows:
         with csv_path.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -94,8 +97,8 @@ def main() -> int:
     rank_failures = [r for r in rows if not r["full_rank"]]
     finite = [float(r["condition_number"]) for r in rows if np.isfinite(float(r["condition_number"]))]
     summary = {
-        "audit_id": "IR12-DESIGN-WITH-MOTION-SUB01-001",
-        "subject": "sub-01",
+        "audit_id": f"IR12-DESIGN-WITH-MOTION-SUB-{args.subject}-001",
+        "subject": f"sub-{args.subject}",
         "runs_expected": 4,
         "designs_expected": 8,
         "designs_evaluated": len(rows),
@@ -111,7 +114,7 @@ def main() -> int:
         "interpretation": "Event-design plus actual SPM realignment confounds only; no BOLD voxel arrays, GLM betas, decoding scores, or neural outcomes were read.",
         "limitation": "One-subject design-with-motion feasibility only. The full primary cohort still requires motion parameters and the same screen for every included participant.",
     }
-    (args.output_dir / "sub01-design-with-motion-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (args.output_dir / f"sub-{args.subject}-design-with-motion-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
     return 0 if summary["status"] == "PASS_SCREEN" else 2
 

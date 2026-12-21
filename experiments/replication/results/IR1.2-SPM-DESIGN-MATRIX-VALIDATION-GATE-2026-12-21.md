@@ -114,3 +114,14 @@ This finding demonstrates why the design gate is necessary: the original compari
 ### Corrected timing implementation preflight result
 
 The fresh workflow [50729733885](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50729733885) has now completed the independent comparator unit-test step successfully, including the expanded event-time-origin assertions. It is waiting for pilot 50728553596. This validates the tested Python correction logic and MATLAB source has been patched; it does not yet execute the MATLAB SPM generator or compare empirical SPM exports. The older run 50728622729 was cancelled by the workflow concurrency policy after the corrected run started and must not be cited as current evidence.
+
+
+## Comparator diagnostics hardening — 2026-12-21
+
+The comparator has been extended to make several acceptance criteria executable rather than leaving them solely to manual review. For every exported raw design, high-pass basis, and high-pass-filtered design it now records finite-value status, matrix shape, singular-value spectrum, rank after declared column normalization, column norms, zero/near-zero column indices, and a column-scaled condition number. The comparator also parses and checks the exported SPM metadata for run/T0, TR, scan count, microtime resolution, discarded-volume time origin, HRF basis, high-pass cutoff, serial-correlation declaration, six motion columns, and the SPM motion-detrending convention. Only the two explicitly declared scan-source modes are accepted; the repeated mean-EPI mode remains design-only and is not an estimation input.
+
+New regression coverage includes finite/non-finite matrix diagnostics, zero-column detection, singular-value/condition reporting, tab-delimited metadata parsing, and rejection of mismatched model metadata.
+
+The first CI attempt of this added test set, run [50731828200](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50731828200), failed in the metadata-parser test because the test fixture encoded literal backslash sequences instead of actual tab/newline characters. The parser itself was then made explicit using character codes, and the fixture now writes actual tab/newline characters. Corrected CI run [50731904719](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50731904719) is the current software preflight.
+
+This hardening does not change the empirical status: the preprocessing pilot [50728553596](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728553596) remains in SPM preprocessing, the full-series QC has not run, no pilot artifact is available, and no SPM-native matrices have been generated. The gate remains **NOT PASSED**. A software-test pass will still not establish agreement between the actual SPM matrices and the independent event model.

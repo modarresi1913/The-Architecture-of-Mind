@@ -1,6 +1,13 @@
 name: IR1.2 SPM-native design-matrix validation (design-only)
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ds005684-spm-native-design-validation.yml'
+      - 'experiments/replication/ir12_generate_spm_native_designs.m'
+      - 'experiments/replication/compare_ir12_spm_native_design.py'
+      - 'experiments/replication/test_ir12_spm_native_design.py'
   workflow_dispatch:
     inputs:
       pilot_run_id:
@@ -15,12 +22,38 @@ permissions:
 jobs:
   spm-native-design:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 360
+    env:
+      PILOT_RUN_ID: ${{ inputs.pilot_run_id || '50724482134' }}
     steps:
       - name: Checkout research repository
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Wait for successful preprocessing pilot artifact
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+          for attempt in $(seq 1 330); do
+            run_json="$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api/actions/runs/$PILOT_RUN_ID")"
+            status="$(python -c 'import json,sys; print(json.load(sys.stdin)["status"])' <<<"$run_json")"
+            conclusion="$(python -c 'import json,sys; print(json.load(sys.stdin).get("conclusion") or "")' <<<"$run_json")"
+            artifact_json="$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$api/actions/runs/$PILOT_RUN_ID/artifacts")"
+            ready="$(python -c 'import json,sys; d=json.load(sys.stdin); print(any(a.get("name")=="ds005684-sub01-spm12-octave-preprocessing-pilot" and not a.get("expired",True) and a.get("size_in_bytes",0)>0 for a in d.get("artifacts",[])))' <<<"$artifact_json")"
+            if [[ "$status" == "completed" ]]; then
+              [[ "$conclusion" == "success" ]] || { echo "Pilot run ended with conclusion=$conclusion; refusing design validation."; exit 1; }
+              [[ "$ready" == "True" ]] || { echo "Pilot succeeded but its required artifact is absent."; exit 1; }
+              echo "Successful pilot artifact is available."
+              exit 0
+            fi
+            echo "Pilot run $PILOT_RUN_ID is $status; waiting for its artifact (attempt $attempt/330)."
+            sleep 60
+          done
+          echo "Timed out waiting for the preprocessing pilot artifact."
+          exit 1
 
       - name: Download completed preprocessing pilot artifact
         uses: actions/download-artifact@v4

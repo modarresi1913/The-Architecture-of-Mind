@@ -1,0 +1,99 @@
+name: IR1.2 SPM-native design-matrix validation (design-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pilot_run_id:
+        description: Completed sub-01 preprocessing pilot run ID containing motion and mean-EPI artifacts
+        required: true
+        default: "50724482134"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  spm-native-design:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download completed preprocessing pilot artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ds005684-sub01-spm12-octave-preprocessing-pilot
+          run-id: ${{ inputs.pilot_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: pilot-artifact
+
+      - name: Restore design inputs from pilot artifact
+        run: |
+          set -euo pipefail
+          MANIFEST="$(find pilot-artifact -name input-manifest.json -print -quit)"
+          test -n "$MANIFEST"
+          ART_ROOT="$(dirname "$MANIFEST")"
+          mkdir -p work
+          cp -a "$ART_ROOT"/. work/
+          test -s work/input-manifest.json
+          test -s work/EPIs/1/mean0031.nii
+          for run in 1 2 3 4; do
+            test "$(find "work/EPIs/$run" -maxdepth 1 -name 'rp_*.txt' | wc -l)" -eq 1
+          done
+          echo "Pilot artifact restored; no BOLD voxel outcome files are used."
+
+      - name: Install pinned event files from OpenNeuro snapshot
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y git-annex octave octave-dev gfortran build-essential patch unzip wget default-jre libfftw3-dev libblas-dev liblapack-dev
+          python -m pip install "numpy==2.1.3" "datalad==1.1.0"
+          datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
+          git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
+          test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+          for run in 1 2 3 4; do
+            ses="$(printf '%02d' "$run")"
+            rel="sub-01/ses-$ses/func/sub-01_ses-$ses_task-color_run-$ses_events.tsv"
+            datalad -C ds005684 get -- "$rel"
+            mkdir -p "work/bids-events/sub-01/ses-$ses/func"
+            cp "ds005684/$rel" "work/bids-events/sub-01/ses-$ses/func/"
+          done
+
+      - name: Install pinned SPM12 r7771 with official Octave patch
+        run: |
+          set -euo pipefail
+          wget -q https://github.com/spm/spm12/archive/r7771.zip
+          unzip -q r7771.zip
+          wget -q https://raw.githubusercontent.com/spm/spm-octave/main/spm12_r7771.patch
+          patch -p3 -d spm12-r7771 < spm12_r7771.patch
+          make -C spm12-r7771/src PLATFORM=octave
+          make -C spm12-r7771/src PLATFORM=octave install
+          SPM_DIR="$(pwd)/spm12-r7771"
+          octave --no-gui --quiet --eval "addpath('$SPM_DIR'); spm_check_installation('basic'); spm('defaults','fmri'); spm_jobman('initcfg'); disp(spm('Ver'));"
+
+      - name: Generate SPM-native designs for both microtime settings
+        run: |
+          set -euo pipefail
+          SPM_DIR="$(pwd)/spm12-r7771"
+          REPO_DIR="$(pwd)"
+          octave --no-gui --quiet --eval "addpath('$REPO_DIR/experiments/replication'); ir12_generate_spm_native_designs('work','$SPM_DIR','work/spm-native-designs');"
+
+      - name: Compare SPM-native designs with independent Python event model
+        run: |
+          set -euo pipefail
+          python experiments/replication/compare_ir12_spm_native_design.py             --dataset-root work/bids-events             --motion-root work             --spm-design-root work/spm-native-designs             --output work/spm-native-design-comparison.json
+          cat work/spm-native-design-comparison.json
+
+      - name: Upload SPM-native design validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ir12-spm-native-design-validation
+          path: |
+            work/spm-native-designs/
+            work/spm-native-design-comparison.json
+          if-no-files-found: warn
+          retention-days: 90

@@ -54,3 +54,21 @@ def test_header_validator_rejects_wrong_voxel_size(tmp_path):
     nib.save(nib.Nifti1Image(np.zeros(EXPECTED_SHAPE, dtype=np.int16), affine), path)
     with pytest.raises(ValueError, match="2-mm voxels"):
         validate_image_header(path)
+
+def test_header_validator_reads_and_reports_full_voxel_payload(tmp_path):
+    path = tmp_path / "finite.nii"
+    data = np.ones(EXPECTED_SHAPE, dtype=np.float32)
+    nib.save(nib.Nifti1Image(data, np.diag([2.0, 2.0, 2.0, 1.0])), path)
+    _, record = validate_image_header(path)
+    assert record["voxel_payload_validation"] == "all voxel values read and finite"
+    assert record["voxel_count"] == int(np.prod(EXPECTED_SHAPE))
+    assert record["nonzero_voxels"] == record["voxel_count"]
+
+
+def test_header_validator_rejects_nonfinite_voxel_payload(tmp_path):
+    path = tmp_path / "nan.nii"
+    data = np.ones(EXPECTED_SHAPE, dtype=np.float32)
+    data[0, 0, 0] = np.nan
+    nib.save(nib.Nifti1Image(data, np.diag([2.0, 2.0, 2.0, 1.0])), path)
+    with pytest.raises(ValueError, match="voxel payload contains NaN"):
+        validate_image_header(path)

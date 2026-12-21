@@ -1,7 +1,7 @@
 # IR1.2 — SPM12 design-matrix validation gate
 
 **Date:** 2026-12-21  
-**Status:** REQUIRED BEFORE COHORT-WIDE PREPROCESSING IS PROMOTED TO ANALYSIS-READY  
+**Status:** SUB-01 PREPROCESSING QC PASS; INITIAL SPM DESIGN COMPARISON REVIEW REQUIRED; SOURCE-MATCHED COMPARATOR CORRECTION COMMITTED; RERUN PENDING  
 **Scope:** Outcome-blind model-construction validation; no BOLD outcome analysis.
 
 ## Why this gate is required
@@ -129,3 +129,33 @@ This hardening does not change the empirical status: the preprocessing pilot [50
 ## Repository-level checks after execution-status reconciliation — 2026-12-21
 
 The documentation reconciliation was committed directly to `main`. The following repository checks completed successfully on the resulting commit sequence: acquisition safety tests (run `50774175430`), repository consistency check (`50774175446`), and Markdown link check (`50774175552`). These checks validate repository hygiene and acquisition safeguards only. They do not validate SPM preprocessing, image QC, or SPM-native design matrices.
+
+
+## Executed pilot and first SPM-native comparison — 2026-12-21
+
+The strict preprocessing pilot [50772365086](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772365086) completed successfully (job conclusion: `success`). It executed SPM12 r7771 preprocessing and then passed the strict QC step. The QC report covered all 3,328 smoothed BOLD volumes (832 per run): exact retained-volume filename sequences, all image headers, complete voxel payloads checked for finite values, cross-run grid equality, four finite 832-by-6 motion matrices, and the 1-mm anatomical mask. The normalized/smoothed EPI grid was 79 × 95 × 79 at 2-mm isotropic resolution; the mask grid was 157 × 189 × 156 at 1-mm isotropic resolution. The expected SPM affine was observed exactly. The outcome-blind design-with-motion screen evaluated all eight run-by-T0 designs, with zero rank failures and no errors; its condition-number range was 147.38–168.40 (median 163.53).
+
+The first SPM-native design workflow [50772492526](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772492526) also completed successfully and generated all eight SPM-native designs (four runs × T0=1/8). The independent comparator found:
+- 8/8 designs compared; zero blocked designs and zero structural/provenance errors.
+- 42 task columns and rank 42 in both the Python and SPM task matrices for every design.
+- High-pass basis rank 13 in both implementations; maximum principal angle approximately 1.71 × 10⁻⁶ degrees.
+- All 406 event-manifest rows matched; maximum onset/duration discrepancy 1.14 × 10⁻¹³ seconds.
+- All four motion-source SHA-256 checks matched, and SPM mean-centred motion columns matched the source parameters with maximum absolute residual below 5.0 × 10⁻¹².
+- The task-subspace maximum principal angles were 1.184°–1.325° across the eight designs.
+
+The initial comparator status is therefore **REVIEW_REQUIRED**, not PASS. The structural checks passed, but the task-subspace difference needed explanation. No BOLD voxel values were used by the design-only generator: its metadata explicitly identifies the repeated mean-EPI placeholder, and GLM estimation is prohibited in this mode. No GLM, decoding, RSA, or neural outcome analysis was run.
+
+### Source-level diagnosis and correction
+
+A targeted audit of the pinned SPM12 r7771 implementations of `spm_get_ons.m`, `spm_hrf.m`, `spm_get_bf.m`, `spm_Volterra.m`, and `spm_fMRI_design.m` identified two differences in the earlier Python approximation: the HRF support/normalization did not exactly follow SPM's sampled 32-second kernel, and boxcar event endpoints were rounded differently from SPM's separate onset/duration binning and +1 offset. MATLAB's half-away-from-zero rounding also differs from Python's built-in banker's rounding.
+
+The independent Python event model was corrected to reproduce these pinned discrete-time conventions, including the 32-bin leading offset and SPM acquisition-time sampling. Regression tests were added for the inclusive HRF support, normalization, half-bin rounding, and boxcar endpoint behavior. These changes were committed directly to `main`:
+- `a03edfb` — source-matched event/HRF convolution.
+- `4ca10a4` — regression tests for SPM12 timing semantics.
+- `f2f94e1` — ensure changes to the event-model source trigger the SPM-native validation workflow.
+
+The corrected implementation's CI rerun is [50833831921](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50833831921). Its result must be inspected before the corrected design comparison is promoted. The earlier 1.184°–1.325° comparison remains valid historical evidence of the original approximation, not the final corrected comparator result.
+
+### Current interpretation boundary
+
+The strict sub-01 preprocessing and image-integrity QC gate has passed. The first SPM-native design generation completed, but its original comparator result remains under review and is superseded for final comparison by the source-matched correction now being tested. This is still a one-participant, outcome-blind feasibility stage. It does not validate the full cohort, the event assumptions as ground truth, the behavioral reconstruction, the neural hypothesis, or any claim about phenomenal consciousness. Cohort-wide preprocessing and participant-level neural outcome analysis remain outstanding.

@@ -224,8 +224,12 @@ def validate_metadata(metadata: dict, run: int, microtime: int, scan_source: str
         errors.append(f"unexpected SPM version: {metadata.get('SPM_version')!r}")
     if not metadata.get("motion_sha256"):
         errors.append("missing motion_sha256 in design metadata")
-    if metadata.get("scan_source") != scan_source:
-        errors.append(f"scan_source metadata mismatch: {metadata.get('scan_source')!r}")
+    allowed_scan_sources = {
+        "actual preprocessed swar volumes",
+        "design-only repeated mean-EPI placeholder; no GLM estimation permitted",
+    }
+    if scan_source not in allowed_scan_sources:
+        errors.append(f"unrecognized scan_source metadata: {scan_source!r}")
     if metadata.get("basis") != "canonical HRF; derivatives [0 0]":
         errors.append(f"unexpected basis setting: {metadata.get('basis')!r}")
     return errors

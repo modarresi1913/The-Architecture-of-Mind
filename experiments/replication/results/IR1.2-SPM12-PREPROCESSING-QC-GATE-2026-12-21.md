@@ -63,3 +63,17 @@ The corrected strict pilot [50772365086](https://github.com/modarresi1913/The-Ar
 The run's outcome-blind event-design-plus-motion screen evaluated eight designs (four runs × T0=1/8): `PASS_SCREEN`, zero rank failures, zero errors, and condition numbers from 147.38 to 168.40 (median 163.53). This screen concerns event-design and actual SPM realignment confounds only; it did not read BOLD voxel arrays, fit GLMs, or analyze neural outcomes.
 
 The outcome-blind preprocessing artifact is available at [artifact 17428906173](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772365086/artifacts/17428906173). The QC result is now an executed pass for **sub-01 only**. It does not establish cohort-wide preprocessing readiness or scientific validity of the preprocessing choices. No participant-level neural outcome analysis, decoding, RSA, or consciousness inference was performed.
+
+
+### Motion diagnostics — interpretation limitation
+
+Power framewise displacement (FD; 50-mm rotation radius) was computed across 831 frame-to-frame transitions per run. These values are descriptive QC outputs; this preprocessing gate did not apply a censoring or participant-exclusion threshold.
+
+| Run | Mean FD (mm) | Median FD (mm) | Maximum FD (mm) | Frames >0.5 mm | Frames >1.0 mm |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.198 | 0.179 | 0.841 | 16 | 0 |
+| 2 | 0.191 | 0.165 | 1.144 | 20 | 1 |
+| 3 | 0.197 | 0.177 | 2.542 | 12 | 4 |
+| 4 | 0.211 | 0.184 | 1.532 | 23 | 3 |
+
+Run 3 contains the largest observed displacement (2.542 mm); run 4 also has a maximum above 1 mm. This does not invalidate the file-integrity QC pass, but it does mean the later first-level analysis must define and apply a justified, outcome-blind motion censoring/sensitivity policy before neural results are interpreted. The six motion regressors alone should not be assumed to neutralize high-motion outlier volumes.

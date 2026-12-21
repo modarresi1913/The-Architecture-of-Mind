@@ -34,3 +34,13 @@ The exact EPI affine is checked on **all 3,328 smoothed-volume headers**; the ma
 The active preprocessing run [50728553596](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728553596) checked out its code before this affine hardening was committed. Its result, if it completes, cannot be cited as having executed this new affine gate. A fresh pilot execution against the updated `main` code is required before the stricter QC can be declared passed. Do not start a duplicate run while the current one is active; after it terminates, run the updated pilot and require all QC checks to pass.
 
 This is a software/QC implementation improvement only. It is not evidence that the current images pass, that the preprocessing is scientifically optimal, or that any consciousness hypothesis is supported.
+
+
+## CI preflight failure and correction — 2026-12-21
+
+The first two runs that exercised the new affine invariant (runs [50734248828](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50734248828) and [50734253083](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50734253083)) both stopped at the unit-test stage, before dataset retrieval or SPM processing. The failure was in one synthetic non-finite-payload test fixture: it still used an identity-oriented affine, so the new spatial-grid check correctly rejected the fixture before the test could reach its intended NaN assertion. The validator's affine rejection was expected behavior; the fixture was stale.
+
+Correction committed on `main`:
+- `007af21a55227269270a11e2dd71b35c10783415`: the non-finite-payload fixture now uses the declared SPM affine, allowing the test to reach and test the voxel-payload NaN condition.
+
+The corrected test has not yet been observed passing in a fresh Actions run. Therefore the exact-affine QC implementation is **not yet CI-verified**, and no run that failed at the test stage provides preprocessing evidence. The earlier active pilot [50728553596](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728553596) checked out the pre-affine-QC implementation and cannot satisfy this new gate.

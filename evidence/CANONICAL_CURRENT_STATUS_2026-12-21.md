@@ -97,3 +97,8 @@ The comparator was then extended with explicit numerical-equivalence criteria (t
 5. Arrange an independent clean-checkout rerun before any confirmatory neural interpretation.
 
 No participant-level neural outcome analysis, decoding, RSA, or consciousness inference has been run under the corrected IR1.2 pipeline. The hard problem remains **UNRESOLVED**; E1, E2, and E3 remain **OPEN**.
+
+
+### Preprocessing artifact retention boundary
+
+The successful preprocessing artifact preserves QC JSON, input manifest, logs, anatomical mask, mean EPI, four motion matrices, and event-design-with-motion outputs. It does not archive all 3,328 processed BOLD volumes. The full voxel payloads were read and checked inside the successful hosted job before artifact upload. A reviewer who needs to inspect the full processed image series must rerun the pinned workflow from the immutable inputs. The result is an executed in-job QC pass with preserved summaries and provenance, not an independently re-read archive of every processed volume.

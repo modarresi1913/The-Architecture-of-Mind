@@ -159,3 +159,17 @@ The corrected implementation's CI rerun is [50833831921](https://github.com/moda
 ### Current interpretation boundary
 
 The strict sub-01 preprocessing and image-integrity QC gate has passed. The first SPM-native design generation completed, but its original comparator result remains under review and is superseded for final comparison by the source-matched correction now being tested. This is still a one-participant, outcome-blind feasibility stage. It does not validate the full cohort, the event assumptions as ground truth, the behavioral reconstruction, the neural hypothesis, or any claim about phenomenal consciousness. Cohort-wide preprocessing and participant-level neural outcome analysis remain outstanding.
+
+
+## Full-cohort corrected event-design screen — 2026-12-21
+
+The event/design workflow [50834381893](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834381893) completed successfully against the pinned OpenNeuro snapshot. The newly added source-matched corrected event model evaluated **280 designs** (35 participants × 4 runs × T0=1/8):
+- Status: `PASS_SCREEN`.
+- All 280 designs had rank 56/56; zero rank failures and no zero columns.
+- Column-scaled condition number: minimum 115.179, median 115.892, 95th percentile 116.915, maximum 117.018.
+- The highest condition number occurred in sub-33, run 4, T0=1.
+- The two microtime settings had closely aligned condition-number ranges (T0=1 max 117.018; T0=8 max 116.969).
+
+This is a full-cohort **event-only** feasibility screen. It does not include participant-specific motion regressors, does not fit BOLD GLMs, and does not inspect neural outcomes. It is not a final model preregistration or a scientific pass for the hypothesis. The same workflow also retained the earlier candidate LSS screen (11,340 candidate fits, zero rank failures); that separate screen uses a nearest-TR impulse approximation and remains explicitly a candidate diagnostic, not the source-matched microtime model.
+
+The machine-readable corrected output is preserved in artifact [17451909681](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834381893/artifacts/17451909681). The next cohort-level gate is to add actual participant motion regressors and apply a prespecified motion-censoring/sensitivity policy; sub-01 alone is not sufficient for that gate.

@@ -2,7 +2,7 @@
 
 This ledger records the enforced epistemic status of every major research item in the program. It is the authoritative source for status labels used throughout the repository.
 
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-21
 **Authority:** This ledger supersedes any conflicting status statement in earlier documents.
 
 ---
@@ -80,7 +80,7 @@ This ledger records the enforced epistemic status of every major research item i
 | BZ-293 RMSE values | UNVERIFIED-IN-SOURCE | Code and seed registry absent. |
 | BZ-298 Mahalanobis schedules | UNVERIFIED-IN-SOURCE | Same. |
 | BZ-301 RBF OOD values | UNVERIFIED-IN-SOURCE | Same. |
-| ds005684 participant-level neural analysis | NOT DONE (explicit) | Public mirror contains 140 BOLD annex pointer entries; payloads not acquired/hash-verified in project workspace. |
+| ds005684 participant-level neural outcome analysis | NOT DONE (explicit) | All 140 BOLD payloads have been retrieved and SHA-256 hashed, and geometry supports primary n=31; no corrected IR1.2 GLM, decoding, RSA, or neural outcome analysis has been run. |
 | COGITATE EXP2 decoding | NOT DONE (explicit) | Archive not downloaded; decoder not rerun. |
 | BZ-307 / BZ-406 EDS protocol | RESEARCH PROGRAM | Not executed. |
 | BZ-410 Experiments A–D | RESEARCH PROGRAM | Not executed. |
@@ -147,7 +147,9 @@ The IR1.1 results do **not** establish that the brain lacks color information, t
 
 ---
 
-## Canonical current evidence record (2026-12-20)
+## Historical canonical evidence record (2026-12-20) — superseded
+
+The 2026-12-20 snapshot is retained as historical evidence. The current authoritative record is [Canonical Current Evidence Status — 2026-12-21](CANONICAL_CURRENT_STATUS_2026-12-21.md).
 
 For the current, reconciled ds005684 acquisition, IR1.1, IR1.2 preflight, and CI status, see **[Canonical Current Evidence Status — 2026-12-20](CANONICAL_CURRENT_STATUS_2026-12-20.md)**. This dated record supersedes conflicting earlier status statements while preserving them as historical entries. Do not treat IR1.1 as a reproduction or independent replication; its null findings are pipeline-specific. E1, E2, E3, and the hard problem remain unresolved.
 
@@ -256,3 +258,16 @@ These checks validate repository/process structure and the finite construction r
 ## IR1.2 timing provenance resolution — 2026-12-20
 
 G2 is **PASS for the primary timing convention**. Hirao et al. (2025), *Scientific Data* 12:389 ([DOI 10.1038/s41597-025-04511-0](https://doi.org/10.1038/s41597-025-04511-0)), specifies a 300-ms physical target display and 0-s duration for each of the 40 original fMRI GLM regressors. All 11,340 Stim rows in the pinned event TSVs also have duration 0. The acquisition configuration specifies TR=1 s and 30 initial volumes discarded; event onsets remain on the original run clock. IR1.2's primary model uses zero-duration impulses and applies the 30-volume discard once after convolution. The missing `regressors.xlsm` workbook prevents exact reproduction of the original contrast matrix, not resolution of the event duration. IR1.2 remains blocked by other gates.
+
+
+## Latest IR1.2 evidence update — 2026-12-21
+
+The authoritative current ds005684/IR1.2 status is now [Canonical Current Evidence Status — 2026-12-21](CANONICAL_CURRENT_STATUS_2026-12-21.md). Key changes since the 2026-12-20 snapshot:
+
+- All 140 BOLD payloads have been retrieved and SHA-256 hashed; within-participant geometry supports primary n=31, with four participants blocked for direct cross-run voxelwise analysis.
+- Strict SPM12 r7771 preprocessing and full 3,328-volume file-integrity QC passed for sub-01 only.
+- Full-cohort corrected event-only design screen passed 280/280 designs at rank 56/56; no participant motion regressors were included.
+- Corrected sub-01 SPM-native design matrices show numerical agreement with the source-matched Python reconstruction; the explicit numerical-equivalence CI classification is pending.
+- Motion censoring/sensitivity policy, cohort-wide preprocessing, G4/G7/G9/G10, and participant-level neural outcome analysis remain open or not done.
+
+These results do not validate the scientific event assumptions, any consciousness hypothesis, or a physical-to-phenomenal bridge. E1, E2, E3, unrestricted Theorem 8.9, and the hard problem remain unresolved.

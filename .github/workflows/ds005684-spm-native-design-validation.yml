@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
-      PILOT_RUN_ID: ${{ inputs.pilot_run_id || '50728553596' }}
+      PILOT_RUN_ID: ${{ inputs.pilot_run_id || '50734398750' }}
     steps:
       - name: Checkout research repository
         uses: actions/checkout@v4
@@ -100,6 +100,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git-annex octave octave-dev gfortran build-essential patch unzip wget default-jre libfftw3-dev libblas-dev liblapack-dev
           python -m pip install "numpy==2.1.3" "datalad==1.1.0"
+          git config --global user.name "Research Automation"
+          git config --global user.email "research-automation@example.invalid"
           datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
           git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
           test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"

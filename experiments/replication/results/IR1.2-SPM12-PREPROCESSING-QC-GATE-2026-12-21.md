@@ -1,46 +1,56 @@
 # IR1.2 — stricter sub-01 preprocessing QC gate
 
 **Date:** 2026-12-21  
-**Status:** IMPLEMENTATION HARDENED; NOT YET EXECUTED IN THE ACTIVE PILOT  
+**Status:** CORRECTED AFTER EMPIRICAL EXECUTION; STRICT QC RERUN REQUIRED  
 **Scope:** Outcome-blind file integrity and spatial-grid validation; no neural outcome analysis.
 
-## Additional spatial-grid invariant
+## What the SPM source actually implies
 
-A review of the QC implementation found that checking only voxel dimensions, nonsingular affines, and agreement across runs was insufficient. Four runs could share the same incorrectly translated or flipped grid and still pass. The QC now checks every smoothed image against the exact SPM canonical MNI grid implied by the preprocessing script's declared bounding box and voxel size.
+The initial affine constants in this gate were wrong by one voxel along each axis. The first strict end-to-end execution exposed the error: SPM12 preprocessing completed for all four sub-01 runs, but QC rejected the first normalized/smoothed EPI volume because the expected affine was displaced by 2 mm in x, y, and z.
 
-Pinned source: [SPM12 r7771 `spm_get_matdim.m`](https://github.com/spm/spm12/blob/r7771/spm_get_matdim.m). This function documents that when a bounding box and voxel size are specified, SPM uses canonical transverse orientation with the first voxel axis forced negative. Applying that source implementation to:
+The source-level derivation has now been recalculated directly from the pinned SPM12 r7771 implementation in `spm_get_matdim.m`:
 
 - EPI: `bb=[-78 -112 -70; 78 76 85]`, `vox=[2 2 2]`
 - Anatomical mask: same bounding box, `vox=[1 1 1]`
+- SPM computes `mn = vx .* min(bb ./ repmat(vx,2,1))`, and `mx = vx .* round(max(bb ./ repmat(vx,2,1)) )`; its matrix maps voxel coordinate [1 1 1] to `mn`.
 
-gives the following expected output geometry:
+The corrected expected geometry is:
 
-| Output | Dimensions | Voxel sizes | Expected voxel-to-world affine |
+| Output | Dimensions | Voxel sizes | Correct expected voxel-to-world affine |
 |---|---:|---:|---|
-| Normalized/smoothed EPI | 79 × 95 × 79 | 2 mm isotropic | `[-2 0 0 80; 0 2 0 -114; 0 0 2 -72; 0 0 0 1]` |
-| Normalized anatomical mask | 157 × 189 × 156 | 1 mm isotropic | `[-1 0 0 79; 0 1 0 -113; 0 0 1 -71; 0 0 0 1]` |
+| Normalized/smoothed EPI | 79 × 95 × 79 | 2 mm isotropic | `[-2 0 0 78; 0 2 0 -112; 0 0 2 -70; 0 0 0 1]` |
+| Normalized anatomical mask | 157 × 189 × 156 | 1 mm isotropic | `[-1 0 0 78; 0 1 0 -112; 0 0 1 -70; 0 0 0 1]` |
 
-The exact EPI affine is checked on **all 3,328 smoothed-volume headers**; the mask shape and affine are checked independently on its 1-mm grid. Cross-run affine equality remains as a separate check. This prevents a common but wrongly located grid, an x-axis flip, or a translated grid from passing merely because all runs agree with one another.
+Source: [SPM12 r7771 spm_get_matdim.m](https://github.com/spm/spm12/blob/r7771/spm_get_matdim.m). The source documents canonical transverse orientation and a negative first voxel axis when a bounding box and voxel dimensions are supplied.
 
-## Regression coverage added
+## Empirical execution and failure
 
-- Expected SPM MNI affine is used by the valid synthetic-image fixture.
-- A shifted but otherwise nonsingular and internally consistent image affine is rejected.
-- Wrong voxel size and wrong image shape remain separately tested.
-- Full voxel-payload finite-value checks and exact retained filename sequence checks remain in place.
+Strict pilot run [50734398750](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50734398750) checked out the corrected test fixture and passed:
+- multiband slice-timing reconstruction tests;
+- pinned OpenNeuro snapshot retrieval and sub-01 input preparation;
+- SPM12 r7771 installation and compatibility setup;
+- SPM preprocessing for all four runs (realignment, slice timing, coregistration, segmentation, normalization, smoothing).
 
-## Execution boundary
+The QC step then failed at the first smoothed EPI image, `work/EPIs/1/swar0031.nii`. The observed affine was:
 
-The active preprocessing run [50728553596](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728553596) checked out its code before this affine hardening was committed. Its result, if it completes, cannot be cited as having executed this new affine gate. A fresh pilot execution against the updated `main` code is required before the stricter QC can be declared passed. Do not start a duplicate run while the current one is active; after it terminates, run the updated pilot and require all QC checks to pass.
+```
+[-2 0 0 78
+  0 2 0 -112
+  0 0 2 -70
+  0 0 0 1]
+```
 
-This is a software/QC implementation improvement only. It is not evidence that the current images pass, that the preprocessing is scientifically optimal, or that any consciousness hypothesis is supported.
+The previous expected affine had translation [80, -114, -72]. This is a QC-specification error, not evidence that the SPM output grid is invalid. However, the run is **FAILED**, and none of its preprocessing/QC output is promoted to a PASS. The exact sequence, all 3,328 voxel payloads, and motion QC have not yet completed validation because the affine check stopped at the first image.
 
+## Corrections now required on main
 
-## CI preflight failure and correction — 2026-12-21
+1. Correct EPI and mask affine constants to the exact source-derived values above.
+2. Keep the independent checks for image shape, voxel dimensions, full payload finiteness, exact 832-file sequence, motion matrices, and cross-run grid equality.
+3. Correct the design workflow's push-trigger fallback pilot ID. Previously, a workflow-dispatch default had been changed, but the push-trigger expression still fell back to the older run ID. The fallback is now set to the strict pilot ID.
+4. Initialize Git author identity before DataLad installation in the design workflow. The failed design run showed that git-annex initialization could not create its metadata commit because author identity was unset.
 
-The first two runs that exercised the new affine invariant (runs [50734248828](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50734248828) and [50734253083](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50734253083)) both stopped at the unit-test stage, before dataset retrieval or SPM processing. The failure was in one synthetic non-finite-payload test fixture: it still used an identity-oriented affine, so the new spatial-grid check correctly rejected the fixture before the test could reach its intended NaN assertion. The validator's affine rejection was expected behavior; the fixture was stale.
+The corrected constants and workflow changes are being committed together. A fresh strict pilot and a fresh design-validation workflow are required; neither can be assumed to pass merely because these source-level corrections are now in place.
 
-Correction committed on `main`:
-- `007af21a55227269270a11e2dd71b35c10783415`: the non-finite-payload fixture now uses the declared SPM affine, allowing the test to reach and test the voxel-payload NaN condition.
+## Scientific boundary
 
-The corrected test has not yet been observed passing in a fresh Actions run. Therefore the exact-affine QC implementation is **not yet CI-verified**, and no run that failed at the test stage provides preprocessing evidence. The earlier active pilot [50728553596](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728553596) checked out the pre-affine-QC implementation and cannot satisfy this new gate.
+This gate checks data integrity and reproducibility of preprocessing, not whether the preprocessing is scientifically optimal. It does not test a consciousness hypothesis. No GLM, decoding, RSA, participant-level neural outcome analysis, or independent replication has been completed by this run.

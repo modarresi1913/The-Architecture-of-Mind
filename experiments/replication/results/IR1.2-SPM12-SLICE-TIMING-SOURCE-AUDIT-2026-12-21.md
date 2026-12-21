@@ -42,6 +42,10 @@ This finding is deliberately narrow. It does **not** establish that the realigne
 
 ## Execution state observed during this audit
 
-- Preprocessing pilot run [50724482134](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50724482134): job `preprocess-sub01` remained in progress at the source-matched SPM12 preprocessing step. No completed artifact was available.
-- Design-only validation run [50727911681](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50727911681): 11/11 independent comparator unit tests had passed; the job remained waiting for the pilot artifact.
-- Therefore, the empirical preprocessing/QC gate and SPM-native design-matrix gate remain **NOT PASSED**. No cohort-wide processing or neural-outcome analysis is authorized by this audit.
+The static source audit remains valid, but the workflow identifiers and execution state below were refreshed on **2026-12-21 05:08 UTC**:
+
+- Current stricter outcome-blind preprocessing pilot [50728553596](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728553596): job `preprocess-sub01` has completed input acquisition, retained-volume preparation, multiband slice-timing checks, and pinned SPM12 installation. It is still executing the source-matched SPM12 preprocessing step. The complete 832-volume sequence check, full voxel-payload finite-value QC, motion QC, and artifact upload have not yet run.
+- Current SPM-native design validation [50731904719](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50731904719): the expanded independent comparator preflight passed 15/15 tests. The job remains at the step waiting for the current preprocessing pilot artifact. No SPM-native design matrices have been generated or compared.
+- Repository consistency, Markdown link, and ds005684 acquisition-safety checks for current `main` commit [019f951882fab885ec05573215fce111b03bd2e6](https://github.com/modarresi1913/The-Architecture-of-Mind/commit/019f951882fab885ec05573215fce111b03bd2e6) completed successfully.
+
+Therefore, the static slice-timing interface audit is **PASS within its stated scope only**. The empirical preprocessing/QC gate and SPM-native design-matrix gate remain **NOT PASSED**. No cohort-wide processing or neural-outcome analysis is authorized by this audit.

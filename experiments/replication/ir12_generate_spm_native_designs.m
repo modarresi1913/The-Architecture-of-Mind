@@ -141,7 +141,7 @@ line_no=1;
 while true
     line=fgetl(fid); if ~ischar(line), break; end
     line_no=line_no+1; if isempty(strtrim(line)), continue; end
-    cells=strsplit(line,sprintf('\t'));
+    cells=strsplit(line,sprintf('\t'),'collapsedelimiters',false);
     if numel(cells)<max(idx), fclose(fid); error('Malformed TSV row %d',line_no); end
     onset=str2double(cells{idx(1)}); duration=str2double(cells{idx(2)});
     kind=cells{idx(3)}; color=str2double(cells{idx(4)}); report=cells{idx(5)};

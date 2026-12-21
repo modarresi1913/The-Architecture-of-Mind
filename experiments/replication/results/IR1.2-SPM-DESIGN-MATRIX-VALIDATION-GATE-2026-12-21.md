@@ -184,3 +184,19 @@ I additionally replayed the pinned SPM12 stimulus-function, HRF, convolution, an
 The comparator at that time still emitted `REVIEW_REQUIRED` for every equal-rank comparison because it had no explicit numerical-equivalence acceptance threshold. I have therefore added declared parity criteria (maximum task-subspace angle 10⁻⁴ degrees; maximum absolute task-matrix difference 10⁻⁸; corresponding high-pass and motion/provenance checks) and tests that distinguish numerical equivalence from a substantive mismatch. The updated comparator rerun [50834931921](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834931921) is now running. Its status, not the earlier unconditional review label, will determine whether the **numerical implementation-parity gate** can be closed.
 
 Even if that gate passes, it will not validate the inferred rating-window/cue assumptions, the scientific hypothesis, motion censoring, or cohort-wide SPM models. Those remain separate gates.
+
+
+### Numerical implementation-parity gate — PASS
+
+The explicit-threshold rerun [50834931921](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834931921) completed successfully. The comparator classified **8/8 designs as `PASS_NUMERICAL_EQUIVALENCE`**, with zero blocked designs and zero global or per-design errors. Across all eight designs:
+
+- Maximum task-subspace principal angle: 2.96 × 10⁻⁶ degrees (acceptance limit 10⁻⁴ degrees).
+- Maximum absolute elementwise task-matrix difference: 5.01 × 10⁻¹³ (acceptance limit 10⁻⁸).
+- High-pass basis maximum principal angle: 1.71 × 10⁻⁶ degrees.
+- Motion mean-centering maximum absolute difference: 5.00 × 10⁻¹².
+- Event-manifest maximum onset/duration difference: 1.14 × 10⁻¹³ seconds.
+- All four motion-source SHA-256 checks verified.
+
+The machine-readable result is preserved in artifact [17451439294](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834931921/artifacts/17451439294).
+
+**Gate interpretation:** sub-01 numerical implementation parity between the independently coded Python event model and SPM12 r7771 is now closed. This does not close the scientific GLM-design gate for the cohort. The full-cohort event-only screen did not include participant-specific motion; the sub-01 parity check did not estimate a GLM or AR(1) whitening; inferred rating-window/cue assumptions remain assumptions; motion censoring remains unfrozen; and no BOLD outcomes were analyzed.

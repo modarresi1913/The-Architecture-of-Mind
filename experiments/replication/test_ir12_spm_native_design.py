@@ -109,6 +109,16 @@ class NativeDesignComparatorTests(unittest.TestCase):
         rows = expected_condition_events(stim, reminder)
         self.assertEqual(len(rows), 406)
         self.assertEqual(len({name for name, _, _ in rows}), 42)
+        first_target = next(onset for name, onset, _ in rows if name == "target_Report_color_1")
+        first_rating = next(onset for name, onset, _ in rows if name == "rating_window_Report")
+        first_cue = next(onset for name, onset, _ in rows if name == "pre_stimulus_cue_Report")
+        first_fixation = next(onset for name, onset, _ in rows if name == "post_color_fixation")
+        initial_reference = next(onset for name, onset, _ in rows if name == "initial_reference_color_9")
+        self.assertAlmostEqual(first_target, -25.0)
+        self.assertAlmostEqual(first_rating, -23.7)
+        self.assertAlmostEqual(first_cue, -26.0)
+        self.assertAlmostEqual(first_fixation, -24.7)
+        self.assertAlmostEqual(initial_reference, -28.0)
 
     def test_python_comparator_model_has_42_task_regressors(self):
         stim = []

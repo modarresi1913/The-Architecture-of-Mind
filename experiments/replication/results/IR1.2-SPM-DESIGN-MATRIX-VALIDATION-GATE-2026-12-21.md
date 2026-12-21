@@ -89,3 +89,11 @@ Current execution state at the time of this update:
 - A prior pilot attempt [50728549119](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728549119) is also in progress from the preceding QC commit.
 - Design validation is configured to wait for run 50728553596, not the stale earlier run 50724482134.
 - No completed pilot artifact or SPM-native design matrix is available yet. The empirical gate remains **NOT PASSED**.
+
+## Live execution reconciliation — 2026-12-21 (supersedes earlier run pointers above)
+
+The active reference pilot is **50728553596**, commit `08b3d9765e992f8a4828205f3520dc35c7e41695`. The current GitHub Actions job has completed dataset snapshot verification and retrieval, 832-volume split/timing validation, and pinned SPM12 r7771 installation. It is currently executing the source-matched SPM12 preprocessing stage. The stricter full-series QC (exact `swar0031.nii`–`swar0862.nii` sequence, all voxel payloads finite, motion QC) has not yet started. No artifact is available from this run.
+
+The design-validation workflow **50728622729** has passed its independent comparator preflight tests and is waiting for the successful artifact from pilot 50728553596. It has not yet generated SPM-native matrices. The earlier references to 50724482134 and 50727911681 above are retained as execution history only; they are not the current gate dependency.
+
+A README reconciliation was committed on `main` as `89c7d37cf94b9c8ee0558aad40048737d5078645`. This gate remains **NOT PASSED / BLOCKED ON CURRENT PILOT ARTIFACT**. The design-only mean-EPI placeholder remains prohibited for GLM estimation or voxelwise analysis.

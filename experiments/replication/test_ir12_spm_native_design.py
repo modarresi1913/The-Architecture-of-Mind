@@ -64,14 +64,14 @@ class NativeDesignComparatorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "rp_run.txt"
-            source.write_bytes(b"motion-source\\n")
+            source.write_bytes(b"motion-source\n")
             digest = hashlib.sha256(source.read_bytes()).hexdigest()
             manifest = root / "motion-source-sha256.txt"
-            manifest.write_text(f"{digest}  {source.name}\\n", encoding="utf-8")
+            manifest.write_text(f"{digest}  {source.name}\n", encoding="utf-8")
             result = verify_motion_source_hash(manifest, source)
             self.assertTrue(result["verified"])
             self.assertTrue(result["filename_match"])
-            source.write_bytes(b"tampered-motion-source\\n")
+            source.write_bytes(b"tampered-motion-source\n")
             result = verify_motion_source_hash(manifest, source)
             self.assertFalse(result["verified"])
             self.assertEqual(result["reason"], "sha256_mismatch")
@@ -80,9 +80,9 @@ class NativeDesignComparatorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "rp_run.txt"
-            source.write_bytes(b"motion-source\\n")
+            source.write_bytes(b"motion-source\n")
             manifest = root / "motion-source-sha256.txt"
-            manifest.write_text("not-a-sha256  rp_run.txt\\n", encoding="utf-8")
+            manifest.write_text("not-a-sha256  rp_run.txt\n", encoding="utf-8")
             result = verify_motion_source_hash(manifest, source)
             self.assertFalse(result["verified"])
             self.assertEqual(result["reason"], "malformed_hash_manifest")

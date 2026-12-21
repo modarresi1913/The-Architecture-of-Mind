@@ -81,10 +81,25 @@ def power_framewise_displacement(motion: np.ndarray) -> np.ndarray:
     return np.sum(delta[:, :3], axis=1) + FD_ROTATION_RADIUS_MM * np.sum(delta[:, 3:], axis=1)
 
 
+def expected_smoothed_volume_names() -> list[str]:
+    """Exact retained-volume filenames; count alone cannot detect an omitted index."""
+    return [f"swar{volume:04d}.nii" for volume in range(31, 863)]
+
+
 def inspect_run(run_dir: Path, run: int) -> dict:
-    images = sorted(run_dir.glob("swar*.nii"))
-    if len(images) != EXPECTED_VOLUMES:
-        raise ValueError(f"Run {run}: expected {EXPECTED_VOLUMES} smoothed volumes, found {len(images)}")
+    expected_names = expected_smoothed_volume_names()
+    expected_set = set(expected_names)
+    actual_names = sorted(path.name for path in run_dir.glob("swar*.nii"))
+    if actual_names != expected_names:
+        actual_set = set(actual_names)
+        missing = sorted(expected_set - actual_set)
+        unexpected = sorted(actual_set - expected_set)
+        raise ValueError(
+            f"Run {run}: smoothed-volume sequence mismatch; "
+            f"expected exact retained indices 0031-0862 ({EXPECTED_VOLUMES} files), "
+            f"found {len(actual_names)}; missing={missing[:10]}, unexpected={unexpected[:10]}"
+        )
+    images = [run_dir / name for name in expected_names]
 
     reference_affine = None
     first_record = last_record = None
@@ -115,6 +130,8 @@ def inspect_run(run_dir: Path, run: int) -> dict:
     return {
         "run": run,
         "smoothed_volumes": len(images),
+        "smoothed_volume_index_range": [31, 862],
+        "smoothed_volume_sequence": "exact filenames swar0031.nii through swar0862.nii",
         "image_header_validation": "all 832 headers opened and checked",
         "voxel_payload_validation": "all voxel values read and checked for finiteness",
         "first_image": first_record,

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -89,6 +90,26 @@ def match_motion_columns(names: list[str]) -> tuple[list[int], list[str]]:
         else:
             indexes.append(hits[0])
     return indexes, errors
+
+
+def verify_motion_source_hash(hash_path: Path, source_path: Path) -> dict:
+    """Independently verify the source-file SHA-256 recorded by the SPM exporter."""
+    if not hash_path.is_file():
+        return {"verified": False, "reason": "missing_hash_manifest", "expected_sha256": None, "actual_sha256": None}
+    fields = hash_path.read_text(encoding="utf-8").strip().split()
+    if len(fields) < 2 or not re.fullmatch(r"[0-9a-fA-F]{64}", fields[0]):
+        return {"verified": False, "reason": "malformed_hash_manifest", "expected_sha256": None, "actual_sha256": None}
+    expected = fields[0].lower()
+    actual = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    return {
+        "verified": expected == actual,
+        "reason": "match" if expected == actual else "sha256_mismatch",
+        "expected_sha256": expected,
+        "actual_sha256": actual,
+        "manifest_filename": fields[1],
+        "source_filename": source_path.name,
+        "filename_match": fields[1] == source_path.name,
+    }
 
 
 def compare_motion_columns(spm_motion: np.ndarray, source_motion: np.ndarray) -> tuple[bool, float]:
@@ -184,7 +205,8 @@ def main() -> int:
             event_manifest_path = folder / "SPM-condition-events.tsv"
             scan_list_path = folder / "SPM-scan-list.txt"
             metadata_path = folder / "SPM-design-metadata.txt"
-            if not all(p.is_file() for p in (matrix_path, names_path, highpass_path, filtered_path, event_manifest_path, scan_list_path, metadata_path)):
+            motion_hash_path = folder / "motion-source-sha256.txt"
+            if not all(p.is_file() for p in (matrix_path, names_path, highpass_path, filtered_path, event_manifest_path, scan_list_path, metadata_path, motion_hash_path)):
                 errors.append(f"run-{run:02d} T0={mt}: incomplete SPM export in {folder}")
                 continue
             Xspm = np.loadtxt(matrix_path, delimiter=",", ndmin=2)
@@ -202,6 +224,7 @@ def main() -> int:
             n_task = py_names.index("intercept")
             py_task = Xpy[:, :n_task]
             event_manifest = compare_event_manifest(event_manifest_path, expected_condition_events(stim, reminder))
+            motion_hash = verify_motion_source_hash(motion_hash_path, motion_candidates[0])
             scan_lines = scan_list_path.read_text(encoding="utf-8").splitlines()
             scan_indices = [int(line.split("\t", 1)[0]) for line in scan_lines if "\t" in line]
             scan_list_valid = len(scan_lines) == 832 and scan_indices == list(range(1, 833))
@@ -212,6 +235,8 @@ def main() -> int:
                 local_errors.append("SPM condition onset/duration manifest differs from independent reconstruction")
             if not scan_list_valid:
                 local_errors.append("SPM scan list is not exactly 832 sequential entries")
+            if not motion_hash["verified"] or not motion_hash.get("filename_match", False):
+                local_errors.append(f"motion source SHA-256 provenance failed: {motion_hash['reason']}")
             row: dict = {
                 "run": run,
                 "microtime_bin": mt,
@@ -228,6 +253,7 @@ def main() -> int:
                 "scan_list_valid": scan_list_valid,
                 "scan_list_rows": len(scan_lines),
                 "motion_column_mapping_errors": motion_errors,
+                "motion_source_sha256": motion_hash,
                 "motion_mean_centered_match": False,
                 "motion_max_abs_error_after_spm_detrend": None,
                 "task_subspace": None,

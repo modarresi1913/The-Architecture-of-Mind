@@ -182,7 +182,7 @@ def main() -> int:
             row["errors"] = local_errors
             if local_errors:
                 row["status"] = "BLOCKED"
-            elif row["task_subspace"] and row["task_subspace"]["status"] == "RANK_MISMATCH":
+            elif (row["task_subspace"] and row["task_subspace"]["status"] == "RANK_MISMATCH") or row["highpass_subspace"]["status"] == "RANK_MISMATCH":
                 row["status"] = "BLOCKED"
             all_rows.append(row)
 

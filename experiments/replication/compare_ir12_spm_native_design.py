@@ -15,6 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
+DISCARDED_INITIAL_SECONDS = 30.0  # 30 volumes x TR=1.0 s; SPM scan 1 is original volume 31.
+
 from ds005684_ir1_2_corrected_design_audit import (
     MICROTIME_BINS,
     build_design,
@@ -128,18 +130,18 @@ def expected_condition_events(stim: list[dict], reminder: list[dict]) -> list[tu
             for color in range(1, 10):
                 label = f"{prefix}_{report}_color_{color}"
                 selected = [x for x in source if x["report_type"] == report and int(float(x["color_type"])) == color]
-                rows.extend((label, float(x["onset"]), 0.0) for x in selected)
+                rows.extend((label, float(x["onset"]) - DISCARDED_INITIAL_SECONDS, 0.0) for x in selected)
     for report in ("Report", "No_Report"):
         for s, e in zip(stim, reminder):
             if s["report_type"] == report:
-                rows.append((f"rating_window_{report}", float(s["onset"]) + 1.3,
+                rows.append((f"rating_window_{report}", float(s["onset"]) + 1.3 - DISCARDED_INITIAL_SECONDS,
                              float(e["onset"]) - float(s["onset"]) - 3.3))
     for report in ("Report", "No_Report"):
         for s in stim:
             if s["report_type"] == report:
-                rows.append((f"pre_stimulus_cue_{report}", float(s["onset"]) - 1.0, 1.0))
-    rows.extend(("post_color_fixation", float(s["onset"]) + 0.3, 1.0) for s in stim)
-    rows.append(("initial_reference_color_9", float(stim[0]["onset"]) - 3.0, 0.3))
+                rows.append((f"pre_stimulus_cue_{report}", float(s["onset"]) - 1.0 - DISCARDED_INITIAL_SECONDS, 1.0))
+    rows.extend(("post_color_fixation", float(s["onset"]) + 0.3 - DISCARDED_INITIAL_SECONDS, 1.0) for s in stim)
+    rows.append(("initial_reference_color_9", float(stim[0]["onset"]) - 3.0 - DISCARDED_INITIAL_SECONDS, 0.3))
     return rows
 
 

@@ -164,6 +164,73 @@ def compare_event_manifest(path: Path, expected: list[tuple[str, float, float]])
     return {"match": maximum <= 1e-8, "actual_rows": len(actual_rows), "expected_rows": len(expected_sorted), "max_abs_error": float(maximum)}
 
 
+
+def matrix_diagnostics(matrix: np.ndarray) -> dict:
+    """Report finite-value, zero-column, singular-spectrum and scaled conditioning diagnostics."""
+    finite = bool(np.isfinite(matrix).all())
+    if not finite:
+        return {"finite": False, "shape": list(matrix.shape), "rank": None,
+                "singular_values": [], "zero_or_near_zero_columns": [],
+                "scaled_condition_number": None}
+    norms = np.linalg.norm(matrix, axis=0)
+    scale = float(np.max(norms)) if norms.size else 0.0
+    threshold = max(scale * 1e-12, np.finfo(float).tiny)
+    bad = [int(i) for i, value in enumerate(norms) if value <= threshold]
+    keep = [i for i, value in enumerate(norms) if value > threshold]
+    if not keep:
+        return {"finite": True, "shape": list(matrix.shape), "rank": 0,
+                "singular_values": [], "zero_or_near_zero_columns": bad,
+                "scaled_condition_number": None, "column_norm_min": float(np.min(norms)) if norms.size else 0.0,
+                "column_norm_max": scale}
+    scaled = matrix[:, keep] / norms[keep]
+    singular = np.linalg.svd(scaled, compute_uv=False)
+    tol = max(scaled.shape) * np.finfo(float).eps * singular[0]
+    rank = int(np.sum(singular > tol))
+    condition = float(singular[0] / singular[-1]) if singular[-1] > 0 else None
+    return {"finite": True, "shape": list(matrix.shape), "rank": rank,
+            "singular_values": [float(x) for x in singular],
+            "zero_or_near_zero_columns": bad,
+            "scaled_condition_number": condition,
+            "column_norm_min": float(np.min(norms)) if norms.size else 0.0,
+            "column_norm_max": scale,
+            "column_norm_threshold": threshold}
+
+
+def read_metadata(path: Path) -> dict:
+    metadata = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "\\t" in line:
+            key, value = line.split("\\t", 1)
+            metadata[key] = value
+    return metadata
+
+
+def validate_metadata(metadata: dict, run: int, microtime: int, scan_source: str) -> list[str]:
+    errors = []
+    expected = {
+        "run": str(run), "T0": str(microtime), "fmri_t": "16",
+        "TR_seconds": "1.000000000", "scans": "832",
+        "high_pass_seconds": "128", "serial_correlation": "AR(1)",
+        "motion_columns": "6",
+        "motion_transform": "SPM spm_detrend p=0 (column mean-centering)",
+        "event_time_origin": "BIDS original run onset; shifted to retained-volume-31 origin",
+        "discarded_initial_volumes": "30",
+        "discarded_initial_seconds": "30.000000000",
+    }
+    for key, value in expected.items():
+        if metadata.get(key) != value:
+            errors.append(f"metadata {key}: expected {value!r}, found {metadata.get(key)!r}")
+    if metadata.get("SPM_version") != "SPM12":
+        errors.append(f"unexpected SPM version: {metadata.get('SPM_version')!r}")
+    if not metadata.get("motion_sha256"):
+        errors.append("missing motion_sha256 in design metadata")
+    if metadata.get("scan_source") != scan_source:
+        errors.append(f"scan_source metadata mismatch: {metadata.get('scan_source')!r}")
+    if metadata.get("basis") != "canonical HRF; derivatives [0 0]":
+        errors.append(f"unexpected basis setting: {metadata.get('basis')!r}")
+    return errors
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset-root", required=True, type=Path)
@@ -215,6 +282,7 @@ def main() -> int:
             X0 = np.loadtxt(highpass_path, delimiter=",", ndmin=2)
             Xhp = np.loadtxt(filtered_path, delimiter=",", ndmin=2)
             spm_names = read_names(names_path)
+            metadata = read_metadata(metadata_path)
             if Xspm.shape[0] != 832 or Xspm.shape[1] != len(spm_names):
                 errors.append(f"run-{run:02d} T0={mt}: SPM matrix/name dimensions disagree: {Xspm.shape}, {len(spm_names)}")
                 continue
@@ -232,7 +300,19 @@ def main() -> int:
             scan_list_valid = len(scan_lines) == 832 and scan_indices == list(range(1, 833))
             task_indexes, task_errors = match_task_columns(spm_names, py_names[:n_task])
             motion_indexes, motion_errors = match_motion_columns(spm_names)
-            local_errors = task_errors + motion_errors
+            metadata_errors = validate_metadata(metadata, run, mt, metadata.get("scan_source", ""))
+            raw_diag = matrix_diagnostics(Xspm)
+            hp_diag = matrix_diagnostics(Xhp)
+            highpass_diag = matrix_diagnostics(X0)
+            local_errors = task_errors + motion_errors + metadata_errors
+            if not raw_diag["finite"] or not hp_diag["finite"] or not highpass_diag["finite"]:
+                local_errors.append("non-finite values in raw, filtered, or high-pass matrix")
+            if raw_diag["zero_or_near_zero_columns"]:
+                local_errors.append(f"raw design has zero/near-zero columns: {raw_diag['zero_or_near_zero_columns']}")
+            if hp_diag["zero_or_near_zero_columns"]:
+                local_errors.append(f"high-pass-filtered design has zero/near-zero columns: {hp_diag['zero_or_near_zero_columns']}")
+            if highpass_diag["zero_or_near_zero_columns"]:
+                local_errors.append(f"high-pass basis has zero/near-zero columns: {highpass_diag['zero_or_near_zero_columns']}")
             if not event_manifest["match"]:
                 local_errors.append("SPM condition onset/duration manifest differs from independent reconstruction")
             if not scan_list_valid:
@@ -250,6 +330,11 @@ def main() -> int:
                 "python_event_rank": int(np.linalg.matrix_rank(py_task)),
                 "spm_full_raw_rank": int(np.linalg.matrix_rank(Xspm)),
                 "spm_full_highpass_filtered_rank": int(np.linalg.matrix_rank(Xhp)),
+                "raw_design_diagnostics": raw_diag,
+                "highpass_basis_diagnostics": highpass_diag,
+                "highpass_filtered_design_diagnostics": hp_diag,
+                "model_metadata": metadata,
+                "model_metadata_errors": metadata_errors,
                 "task_column_mapping_errors": task_errors,
                 "event_manifest": event_manifest,
                 "scan_list_valid": scan_list_valid,

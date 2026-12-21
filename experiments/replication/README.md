@@ -64,3 +64,10 @@ This is an implementation milestone, **not yet a validated multi-subject pipelin
 
 
 The subject-selectable workflow accepts `workflow_dispatch` input `subject`. For the second-subject pilot, the push-trigger selector also recognizes `[pilot-subject:NN]` in the commit message. This selector is only a run-routing mechanism; it does not confer validation status. The next eligible pilot is sub-03.
+
+
+## Live second-subject execution update — 2026-12-21
+
+The independent second-subject pilot has now been launched for **sub-03**: [GitHub Actions run 50866244783](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50866244783), triggered on `main` by commit `3698c56223e60b3965e80abf570cee17eceddaa7` using the `[pilot-subject:03]` selector. At the latest status check, setup and data retrieval/timing validation (steps 1–8) had succeeded, while source-matched SPM12 preprocessing remained in progress. Full-series QC, actual-motion design screening, and artifact upload were still pending; no artifact was yet available. Therefore this is **not** a sub-03 PASS and does not yet validate the refactored pipeline beyond sub-01. The cohort register must not be advanced until this run completes and its subject-specific evidence is audited.
+
+This live update supersedes earlier wording above that described the first post-refactor run as default subject 01 or said that the sub-03 pilot was still to be launched. Historical results and their original scopes remain unchanged.

@@ -12,6 +12,9 @@ import numpy as np
 from compare_ir12_spm_native_design import (
     match_motion_columns,
     match_task_columns,
+    matrix_diagnostics,
+    read_metadata,
+    validate_metadata,
     subspace_comparison,
     compare_motion_columns,
     expected_condition_events,
@@ -142,6 +145,45 @@ class NativeDesignComparatorTests(unittest.TestCase):
         matrix, names, _ = build_design(stim, reminder, 8)
         self.assertEqual(names.index("intercept"), 42)
         self.assertEqual(matrix.shape[1], 42 + 1 + 13)
+
+
+    def test_matrix_diagnostics_report_singular_values_condition_and_zero_columns(self):
+        matrix = np.column_stack([np.arange(1.0, 9.0), np.arange(1.0, 9.0) ** 2, np.zeros(8)])
+        result = matrix_diagnostics(matrix)
+        self.assertTrue(result["finite"])
+        self.assertEqual(result["shape"], [8, 3])
+        self.assertEqual(result["zero_or_near_zero_columns"], [2])
+        self.assertEqual(len(result["singular_values"]), 2)
+        self.assertIsNotNone(result["scaled_condition_number"])
+
+    def test_matrix_diagnostics_block_nonfinite_values(self):
+        result = matrix_diagnostics(np.array([[1.0, np.nan], [2.0, 3.0]]))
+        self.assertFalse(result["finite"])
+        self.assertIsNone(result["rank"])
+
+    def test_metadata_parser_reads_tab_delimited_fields(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "metadata.txt"
+            path.write_text("run\\t1\\nT0\\t8\\n", encoding="utf-8")
+            self.assertEqual(read_metadata(path), {"run": "1", "T0": "8"})
+
+    def test_model_metadata_gate_accepts_declared_configuration_and_rejects_mismatch(self):
+        metadata = {
+            "run": "2", "T0": "8", "fmri_t": "16", "TR_seconds": "1.000000000",
+            "scans": "832", "high_pass_seconds": "128", "serial_correlation": "AR(1)",
+            "motion_columns": "6",
+            "motion_transform": "SPM spm_detrend p=0 (column mean-centering)",
+            "event_time_origin": "BIDS original run onset; shifted to retained-volume-31 origin",
+            "discarded_initial_volumes": "30", "discarded_initial_seconds": "30.000000000",
+            "SPM_version": "SPM12", "motion_sha256": "a" * 64,
+            "basis": "canonical HRF; derivatives [0 0]",
+        }
+        source = "design-only repeated mean-EPI placeholder; no GLM estimation permitted"
+        self.assertEqual(validate_metadata(metadata, 2, 8, source), [])
+        errors = validate_metadata(metadata, 2, 1, source)
+        self.assertTrue(any("T0" in error for error in errors))
+        errors = validate_metadata(metadata, 2, 8, "unrecognized placeholder")
+        self.assertTrue(any("scan_source" in error for error in errors))
 
 
 if __name__ == "__main__":

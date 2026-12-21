@@ -1,4 +1,4 @@
-name: ds005684 SPM12 Octave preprocessing pilot (sub-01)
+name: ds005684 SPM12 Octave preprocessing (subject-selectable)
 
 on:
   push:
@@ -14,6 +14,12 @@ on:
       - "experiments/replication/test_ds005684_spm_multiband_timing.py"
       - "experiments/replication/test_qc_spm_preprocess_sub01.py"
   workflow_dispatch:
+    inputs:
+      subject:
+        description: Two-digit BIDS subject label
+        required: true
+        default: '01'
+        type: string
 
 # This workflow's push path filter intentionally includes the QC test and workflow itself.
 permissions:
@@ -28,6 +34,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Resolve subject input
+        id: subject
+        run: |
+          set -euo pipefail
+          SUBJECT='${{ github.event.inputs.subject || '01' }}'
+          [[ "$SUBJECT" =~ ^[0-9]{2}$ ]]
+          echo "subject=$SUBJECT" >> "$GITHUB_OUTPUT"
 
       - name: Install Python data tools and DataLad
         run: |
@@ -57,19 +71,21 @@ jobs:
           assert d.get("DatasetDOI") == "doi:10.18112/openneuro.ds005684.v1.0.1", d
           assert d.get("BIDSVersion") == "1.9.0", d
           PY
+          SUBJECT='${{ steps.subject.outputs.subject }}'
+          for run in 01 02 03 04; do
+            datalad -C ds005684 get --jobs 4 -- \
+              "sub-${SUBJECT}/ses-${run}/func/sub-${SUBJECT}_ses-${run}_task-color_run-${run}_bold.nii.gz"
+          done
           datalad -C ds005684 get --jobs 4 -- \
-            sub-01/ses-01/func/sub-01_ses-01_task-color_run-01_bold.nii.gz \
-            sub-01/ses-02/func/sub-01_ses-02_task-color_run-02_bold.nii.gz \
-            sub-01/ses-03/func/sub-01_ses-03_task-color_run-03_bold.nii.gz \
-            sub-01/ses-04/func/sub-01_ses-04_task-color_run-04_bold.nii.gz \
-            sub-01/ses-01/anat/sub-01_ses-01_run-01_T1w.nii.gz
+            "sub-${SUBJECT}/ses-01/anat/sub-${SUBJECT}_ses-01_run-01_T1w.nii.gz"
 
       - name: Split retained BOLD volumes and validate multiband timing
         run: |
           set -euo pipefail
           python experiments/replication/split_ds005684_sub01_for_spm.py \
             --bids-root ds005684 \
-            --work-root work
+            --work-root work \
+            --subject '${{ steps.subject.outputs.subject }}'
           chmod -R u+w ds005684
           rm -rf ds005684
           df -h .
@@ -91,13 +107,14 @@ jobs:
           set -euo pipefail
           SPM_DIR="$(pwd)/spm12-r7771"
           REPO_DIR="$(pwd)"
-          octave --no-gui --quiet --eval "addpath('$REPO_DIR/experiments/replication'); spm_preprocess_sub01_octave('work','$SPM_DIR');"
+          octave --no-gui --quiet --eval "addpath('$REPO_DIR/experiments/replication'); spm_preprocess_subject_octave('work','$SPM_DIR','${{ steps.subject.outputs.subject }}');"
 
       - name: Validate preprocessing outputs and motion QC
         run: |
           set -euo pipefail
           python experiments/replication/qc_spm_preprocess_sub01.py \
             --work-root work \
+            --subject '${{ steps.subject.outputs.subject }}' \
             --out work/preprocessing-qc.json
           cat work/preprocessing-qc.json
 
@@ -107,14 +124,15 @@ jobs:
           python experiments/replication/audit_ds005684_design_with_motion_sub01.py \
             --dataset-root work/bids-events \
             --motion-root work \
+            --subject '${{ steps.subject.outputs.subject }}' \
             --output-dir work/design-with-motion
-          cat work/design-with-motion/sub01-design-with-motion-summary.json
+          cat work/design-with-motion/sub-${{ steps.subject.outputs.subject }}-design-with-motion-summary.json
 
       - name: Upload outcome-blind preprocessing evidence for selected subject
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ds005684-sub01-spm12-octave-preprocessing-pilot
+          name: ds005684-sub-${{ steps.subject.outputs.subject }}-spm12-octave-preprocessing
           path: |
             work/input-manifest.json
             work/preprocessing-qc.json

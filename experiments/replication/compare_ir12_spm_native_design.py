@@ -199,8 +199,8 @@ def matrix_diagnostics(matrix: np.ndarray) -> dict:
 def read_metadata(path: Path) -> dict:
     metadata = {}
     for line in path.read_text(encoding="utf-8").splitlines():
-        if "\\t" in line:
-            key, value = line.split("\\t", 1)
+        if chr(9) in line:
+            key, value = line.split(chr(9), 1)
             metadata[key] = value
     return metadata
 

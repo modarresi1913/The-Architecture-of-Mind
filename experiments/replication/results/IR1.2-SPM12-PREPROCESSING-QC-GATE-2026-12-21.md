@@ -49,7 +49,7 @@ The previous expected affine had translation [80, -114, -72]. This is a QC-speci
 3. Correct the design workflow's push-trigger fallback pilot ID. Previously, a workflow-dispatch default had been changed, but the push-trigger expression still fell back to the older run ID. The fallback is now set to the strict pilot ID.
 4. Initialize Git author identity before DataLad installation in the design workflow. The failed design run showed that git-annex initialization could not create its metadata commit because author identity was unset.
 
-The corrected constants and workflow changes are being committed together. A fresh strict pilot and a fresh design-validation workflow are required; neither can be assumed to pass merely because these source-level corrections are now in place.
+The corrected constants and workflow changes were committed to main as b51842979a79ededef6c6968426e31f9fb46882b. The fresh strict pilot is [50772365086](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772365086). The first design workflow launched from that commit still used the previous fallback pilot ID and therefore refused to proceed after finding that older run had failed. The fallback is now updated to 50772365086; a new design workflow execution is required.
 
 ## Scientific boundary
 

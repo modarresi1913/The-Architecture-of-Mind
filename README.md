@@ -288,7 +288,7 @@ The next benchmark layer compares IIT structures directly up to node relabeling 
 
 ## Canonical evidence status — 2026-12-20
 
-The single superseding record for ds005684 acquisition, BZ-248, IR1.1, IR1.2 preflight gates, and current CI status is [Canonical Current Evidence Status — 2026-12-20](evidence/CANONICAL_CURRENT_STATUS_2026-12-20.md). Older status statements remain as historical snapshots and must not be read as current where they conflict with that record.
+The single superseding record for ds005684 acquisition, BZ-248, IR1.1, IR1.2 preflight gates, and current CI status is [Canonical Current Evidence Status — 2026-12-21](evidence/CANONICAL_CURRENT_STATUS_2026-12-21.md). Older status statements remain as historical snapshots and must not be read as current where they conflict with that record.
 
 
 ### Formal-claim and source audits

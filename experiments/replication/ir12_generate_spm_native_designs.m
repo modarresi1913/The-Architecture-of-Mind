@@ -112,7 +112,7 @@ for mt = microtime_bins
         fprintf(fid,'SPM_version\t%s\n',spm('Ver'));
         fprintf(fid,'scan_source\t%s\n',scan_source);
         fprintf(fid,'run\t%d\nT0\t%d\nfmri_t\t%d\nTR_seconds\t%.9f\nscans\t%d\n',run,mt,microtime_resolution,TR,nscan);
-        fprintf(fid,'high_pass_seconds\t128\nbasis\tcanonical HRF; derivatives [0 0]\nserial_correlation\tAR(1)\nmotion_columns\t6\nmotion_sha256\t%s\n',motion_hash);
+        fprintf(fid,'high_pass_seconds\t128\nbasis\tcanonical HRF; derivatives [0 0]\nserial_correlation\tAR(1)\nmotion_columns\t6\nmotion_transform\tSPM spm_detrend p=0 (column mean-centering)\nmotion_sha256\t%s\n',motion_hash);
         fprintf(fid,'raw_design_rank\t%d\nraw_design_columns\t%d\nhighpass_filtered_rank\t%d\nhighpass_filtered_columns\t%d\n',rank(X),size(X,2),rank(Xfiltered),size(Xfiltered,2));
         fclose(fid);
         save(fullfile(outdir,'SPM-native-design.mat'),'SPM','-mat7-binary');

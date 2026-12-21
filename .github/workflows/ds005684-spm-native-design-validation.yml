@@ -19,6 +19,10 @@ permissions:
   contents: read
   actions: read
 
+concurrency:
+  group: ir12-spm-native-design-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   spm-native-design:
     runs-on: ubuntu-24.04

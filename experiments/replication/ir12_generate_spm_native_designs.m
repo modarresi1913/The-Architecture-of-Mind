@@ -171,31 +171,20 @@ end
 function [conds,names] = make_conditions(stim,evals)
 conds=struct('name',{},'onset',{},'duration',{},'tmod',{},'pmod',{},'orth',{});
 names={};
-for which=1:4
+for event_type=1:2
+    if event_type==1, source=stim; prefix='target'; else, source=evals; prefix='reminder'; end
     for report_cell={'Report','No_Report'}
         report=report_cell{1};
         for color=1:9
-            if which==1 || which==2
-                src=stim; label=sprintf('target_%s_color_%d',report,color);
-                onset=[]; duration=[];
-                for k=1:numel(src)
-                    if strcmp(src(k).report,report)&&src(k).color==color
-                        onset(end+1)=src(k).onset; duration(end+1)=0;
-                    end
-                end
-            else
-                src=evals; label=sprintf('reminder_%s_color_%d',report,color);
-                onset=[]; duration=[];
-                for k=1:numel(src)
-                    if strcmp(src(k).report,report)&&src(k).color==color
-                        onset(end+1)=src(k).onset; duration(end+1)=0;
-                    end
+            label=sprintf('%s_%s_color_%d',prefix,report,color);
+            onset=[]; duration=[];
+            for k=1:numel(source)
+                if strcmp(source(k).report,report)&&source(k).color==color
+                    onset(end+1)=source(k).onset; duration(end+1)=0;
                 end
             end
-            if which==1 || which==3
-                if isempty(onset), error('Missing events for %s',label); end
-                conds(end+1)=new_condition(label,onset,duration); names{end+1}=label;
-            end
+            if isempty(onset), error('Missing events for %s',label); end
+            conds(end+1)=new_condition(label,onset,duration); names{end+1}=label;
         end
     end
 end

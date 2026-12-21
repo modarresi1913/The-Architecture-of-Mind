@@ -7,6 +7,7 @@ import pytest
 
 from qc_spm_preprocess_sub01 import (
     EXPECTED_SHAPE,
+    expected_smoothed_volume_names,
     power_framewise_displacement,
     validate_image_header,
 )
@@ -72,3 +73,11 @@ def test_header_validator_rejects_nonfinite_voxel_payload(tmp_path):
     nib.save(nib.Nifti1Image(data, np.diag([2.0, 2.0, 2.0, 1.0])), path)
     with pytest.raises(ValueError, match="voxel payload contains NaN"):
         validate_image_header(path)
+
+
+def test_expected_smoothed_volume_names_are_exact_and_contiguous():
+    names = expected_smoothed_volume_names()
+    assert len(names) == 832
+    assert names[0] == "swar0031.nii"
+    assert names[-1] == "swar0862.nii"
+    assert names == [f"swar{volume:04d}.nii" for volume in range(31, 863)]

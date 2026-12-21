@@ -4,7 +4,7 @@ This directory contains executable audit and reconstruction packages for the emp
 
 ## Current status
 
-- SPM-native design comparator now independently recomputes each motion source SHA-256 and checks it against the SPM export manifest; tampering and malformed-manifest cases are covered by unit tests. The updated comparator and tests are committed to `main`; the rerun is queued behind the existing artifact-dependent workflow. No design-validation PASS is claimed until the run completes and the exported evidence is reviewed.
+- SPM-native design comparator is hardened to report finite-value checks, singular values, column-scaled condition numbers, zero/near-zero columns, and explicit SPM model-metadata validation, in addition to independent motion SHA-256 verification, task/high-pass subspace comparisons, and event/scan provenance. The first CI attempt of the new metadata-parser regression test failed because its fixture wrote escaped text rather than real tab/newline characters; the fixture was corrected on `main`. Corrected comparator CI run [50731904719](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50731904719) is in progress. This is software validation only; no SPM-native matrix gate is passed.
 
 - ds005684 v1.0.1 event-file QA: executed for all 140 event TSVs; reports and per-file hashes are committed under `results/ds005684-event-audit/`.
 - ds005684 candidate behavioral reconstruction: executed, but **not an exact BZ-248/BZ-257 reproduction** because the original estimand and analysis specification have not yet been recovered.

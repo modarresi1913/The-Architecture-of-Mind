@@ -164,7 +164,7 @@ class NativeDesignComparatorTests(unittest.TestCase):
     def test_metadata_parser_reads_tab_delimited_fields(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "metadata.txt"
-            path.write_text("run\\t1\\nT0\\t8\\n", encoding="utf-8")
+            path.write_text("run" + chr(9) + "1" + chr(10) + "T0" + chr(9) + "8" + chr(10), encoding="utf-8")
             self.assertEqual(read_metadata(path), {"run": "1", "T0": "8"})
 
     def test_model_metadata_gate_accepts_declared_configuration_and_rejects_mismatch(self):

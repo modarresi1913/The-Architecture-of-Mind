@@ -16,6 +16,8 @@ from pathlib import Path
 import numpy as np
 
 DISCARDED_INITIAL_SECONDS = 30.0  # 30 volumes x TR=1.0 s; SPM scan 1 is original volume 31.
+SUBSPACE_ANGLE_TOLERANCE_DEGREES = 1e-4
+TASK_MATRIX_ABS_TOLERANCE = 1e-8  # SPM CSV exports are written to 12 significant digits.
 
 from ds005684_ir1_2_corrected_design_audit import (
     MICROTIME_BINS,
@@ -57,13 +59,21 @@ def subspace_comparison(a: np.ndarray, b: np.ndarray) -> dict:
     cosines = np.linalg.svd(qa.T @ qb, compute_uv=False)
     cosines = np.clip(cosines, 0.0, 1.0)
     angles = np.degrees(np.arccos(cosines))
-    # Different ranks are themselves a mismatch; retain all available angles.
+    maximum = float(np.max(angles))
+    # Equal rank plus a declared numerical tolerance establishes implementation
+    # parity only; it does not validate the scientific event assumptions.
+    if rank_a != rank_b:
+        status = "RANK_MISMATCH"
+    elif maximum <= SUBSPACE_ANGLE_TOLERANCE_DEGREES:
+        status = "NUMERICALLY_EQUIVALENT"
+    else:
+        status = "REVIEW_REQUIRED"
     return {
         "rank_python": rank_a,
         "rank_spm": rank_b,
         "principal_angles_degrees": [float(x) for x in angles],
-        "max_principal_angle_degrees": float(np.max(angles)),
-        "status": "RANK_MISMATCH" if rank_a != rank_b else "REVIEW_REQUIRED",
+        "max_principal_angle_degrees": maximum,
+        "status": status,
     }
 
 
@@ -348,11 +358,16 @@ def main() -> int:
                 "motion_mean_centered_match": False,
                 "motion_max_abs_error_after_spm_detrend": None,
                 "task_subspace": None,
+                "task_max_abs_difference": None,
+                "task_elementwise_match": False,
                 "status": "BLOCKED" if local_errors else "REVIEW_REQUIRED",
             }
             if task_indexes:
                 spm_task = Xspm[:, task_indexes]
                 row["task_subspace"] = subspace_comparison(py_task, spm_task)
+                task_error = float(np.max(np.abs(py_task - spm_task)))
+                row["task_max_abs_difference"] = task_error
+                row["task_elementwise_match"] = task_error <= TASK_MATRIX_ABS_TOLERANCE
             if len(motion_indexes) == 6:
                 spm_motion = Xspm[:, motion_indexes]
                 matched, max_error = compare_motion_columns(spm_motion, motion)
@@ -365,27 +380,52 @@ def main() -> int:
                 row["status"] = "BLOCKED"
             elif (row["task_subspace"] and row["task_subspace"]["status"] == "RANK_MISMATCH") or row["highpass_subspace"]["status"] == "RANK_MISMATCH":
                 row["status"] = "BLOCKED"
+            elif (
+                row["task_subspace"]
+                and row["task_subspace"]["status"] == "NUMERICALLY_EQUIVALENT"
+                and row["highpass_subspace"]["status"] == "NUMERICALLY_EQUIVALENT"
+                and row["task_elementwise_match"]
+                and row["motion_mean_centered_match"]
+            ):
+                row["status"] = "PASS_NUMERICAL_EQUIVALENCE"
             all_rows.append(row)
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     blocked = [r for r in all_rows if r["status"] == "BLOCKED"]
+    numerical_passes = [r for r in all_rows if r["status"] == "PASS_NUMERICAL_EQUIVALENCE"]
+    if errors or blocked or len(all_rows) != 8:
+        overall_status = "BLOCKED"
+    elif len(numerical_passes) == 8:
+        overall_status = "PASS_NUMERICAL_EQUIVALENCE"
+    else:
+        overall_status = "REVIEW_REQUIRED"
     summary = {
         "audit_id": "IR12-SPM-NATIVE-DESIGN-COMPARATOR-001",
         "scope": "sub-01; four runs; T0=1 and T0=8; outcome-blind",
         "designs_expected": 8,
         "designs_compared": len(all_rows),
-        "status": "BLOCKED" if errors or blocked or len(all_rows) != 8 else "REVIEW_REQUIRED",
+        "status": overall_status,
         "blocked_designs": len(blocked),
+        "numerically_equivalent_designs": len(numerical_passes),
+        "numerical_equivalence_criteria": {
+            "maximum_task_subspace_angle_degrees": SUBSPACE_ANGLE_TOLERANCE_DEGREES,
+            "maximum_task_matrix_absolute_difference": TASK_MATRIX_ABS_TOLERANCE,
+            "highpass_subspace_angle_degrees": SUBSPACE_ANGLE_TOLERANCE_DEGREES,
+            "motion_source_absolute_difference": 1e-8,
+            "event_manifest_absolute_difference_seconds": 1e-8,
+        },
         "global_errors": errors,
         "design_results": all_rows,
         "interpretation": (
-            "REVIEW_REQUIRED means exports and structural checks completed; it is not an automatic "
-            "scientific pass. Review principal angles, regressor scaling, high-pass basis, serial "
-            "correlation, scan indexing, and the declared event assumptions before releasing the gate."
+            "PASS_NUMERICAL_EQUIVALENCE establishes that the exported SPM task regressors and the "
+            "independent Python translation agree within declared numerical tolerances for this "
+            "sub-01 design-only comparison. It is an implementation-parity result, not a scientific "
+            "pass for the event assumptions, preprocessing choices, consciousness hypothesis, or "
+            "cohort-wide analysis. No BOLD outcomes or GLM estimates were used."
         ),
         "limits": [
             "No BOLD voxel values or neural outcomes are read.",
-            "The Python event model is a comparator, not ground truth.",
+            "The Python event model is an independently coded translation of pinned SPM12 timing/convolution semantics, not ground truth for the scientific event assumptions.",
             "The SPM high-pass-filtered matrix is exported; AR(1) whitening is not claimed because no GLM estimation is run.",
             "No cohort-wide claim follows from this single-subject comparison.",
         ],

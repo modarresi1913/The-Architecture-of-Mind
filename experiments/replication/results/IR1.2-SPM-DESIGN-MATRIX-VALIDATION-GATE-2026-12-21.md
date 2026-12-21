@@ -110,3 +110,7 @@ Correction committed on `main`:
 A fresh design-validation workflow run **50729733885** was triggered from the corrected implementation. Its comparator tests must pass before it waits for the current pilot artifact. The earlier design run 50728622729 was triggered before this correction and is superseded for design evidence. The current preprocessing pilot 50728553596 is independent of this design-only correction and remains in its SPM execution step.
 
 This finding demonstrates why the design gate is necessary: the original comparison would have been temporally misaligned. No SPM-native matrix comparison from the uncorrected generator may be used. Gate status remains **NOT PASSED** until the corrected run generates and independently audits all eight matrices.
+
+### Corrected timing implementation preflight result
+
+The fresh workflow [50729733885](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50729733885) has now completed the independent comparator unit-test step successfully, including the expanded event-time-origin assertions. It is waiting for pilot 50728553596. This validates the tested Python correction logic and MATLAB source has been patched; it does not yet execute the MATLAB SPM generator or compare empirical SPM exports. The older run 50728622729 was cancelled by the workflow concurrency policy after the corrected run started and must not be cited as current evidence.

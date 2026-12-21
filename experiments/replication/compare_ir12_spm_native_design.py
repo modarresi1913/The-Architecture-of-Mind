@@ -203,7 +203,7 @@ def main() -> int:
             py_task = Xpy[:, :n_task]
             event_manifest = compare_event_manifest(event_manifest_path, expected_condition_events(stim, reminder))
             scan_lines = scan_list_path.read_text(encoding="utf-8").splitlines()
-            scan_indices = [int(line.split("\\t", 1)[0]) for line in scan_lines if "\\t" in line]
+            scan_indices = [int(line.split("\t", 1)[0]) for line in scan_lines if "\t" in line]
             scan_list_valid = len(scan_lines) == 832 and scan_indices == list(range(1, 833))
             task_indexes, task_errors = match_task_columns(spm_names, py_names[:n_task])
             motion_indexes, motion_errors = match_motion_columns(spm_names)

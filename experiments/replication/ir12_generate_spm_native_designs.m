@@ -31,10 +31,29 @@ for mt = microtime_bins
 
         run_dir = fullfile(epi_root,num2str(run));
         scans = cell(nscan,1);
+        actual_count = 0;
         for v = discard+1:nvol
             p = fullfile(run_dir,sprintf('swar%04d.nii',v));
-            if ~exist(p,'file'), error('Missing normalized smoothed scan: %s',p); end
-            scans{v-discard} = [p ',1'];
+            if exist(p,'file'), actual_count = actual_count + 1; end
+        end
+        if actual_count == nscan
+            scan_source = 'actual preprocessed swar volumes';
+            for v = discard+1:nvol
+                p = fullfile(run_dir,sprintf('swar%04d.nii',v));
+                scans{v-discard} = [p ',1'];
+            end
+        elseif actual_count == 0
+            % Design-only fallback: repeated mean-EPI header. SPM's first-level
+            % design construction depends on scan count/timing, not voxel values.
+            % This is explicitly marked and must never be used for model estimation.
+            placeholder = fullfile(epi_root,'1','mean0031.nii');
+            if ~exist(placeholder,'file')
+                error('No complete swar series and no mean-EPI placeholder: %s',placeholder);
+            end
+            scan_source = 'design-only repeated mean-EPI placeholder; no GLM estimation permitted';
+            for k=1:nscan, scans{k}=[placeholder ',1']; end
+        else
+            error('Run %d: partial swar series (%d/%d); refusing mixed scan list',run,actual_count,nscan);
         end
         motion_files = dir(fullfile(run_dir,'rp_*.txt'));
         if numel(motion_files) ~= 1
@@ -95,6 +114,7 @@ for mt = microtime_bins
         fprintf(fid,'%s  %s\n',motion_hash,motion_files(1).name); fclose(fid);
         fid=fopen(fullfile(outdir,'SPM-design-metadata.txt'),'w');
         fprintf(fid,'SPM_version\t%s\n',spm('Ver'));
+        fprintf(fid,'scan_source\t%s\n',scan_source);
         fprintf(fid,'run\t%d\nT0\t%d\nfmri_t\t%d\nTR_seconds\t%.9f\nscans\t%d\n',run,mt,microtime_resolution,TR,nscan);
         fprintf(fid,'high_pass_seconds\t128\nbasis\tcanonical HRF; derivatives [0 0]\nserial_correlation\tAR(1)\nmotion_columns\t6\nmotion_sha256\t%s\n',motion_hash);
         fprintf(fid,'raw_design_rank\t%d\nraw_design_columns\t%d\nfiltered_whitened_rank\t%d\nfiltered_whitened_columns\t%d\n',rank(X),size(X,2),rank(Xfiltered),size(Xfiltered,2));

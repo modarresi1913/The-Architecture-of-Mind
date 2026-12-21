@@ -10,6 +10,7 @@ from compare_ir12_spm_native_design import (
     match_motion_columns,
     match_task_columns,
     subspace_comparison,
+    compare_motion_columns,
 )
 from ds005684_ir1_2_corrected_design_audit import build_design, dct_drift_basis
 
@@ -45,6 +46,14 @@ class NativeDesignComparatorTests(unittest.TestCase):
         indexes, errors = match_task_columns(names, expected)
         self.assertEqual(indexes, [0, 1])
         self.assertEqual(errors, [])
+
+    def test_spm_motion_columns_are_compared_after_mean_centering(self):
+        rng = np.random.default_rng(7)
+        source = rng.normal(size=(832, 6)) + np.arange(6)[None, :]
+        spm_columns = source - source.mean(axis=0, keepdims=True)
+        matched, error = compare_motion_columns(spm_columns, source)
+        self.assertTrue(matched)
+        self.assertLess(error, 1e-8)
 
     def test_motion_columns_are_mapped_in_order(self):
         names = [f"Sn(1) R{k}*bf(1)" for k in range(1, 7)]

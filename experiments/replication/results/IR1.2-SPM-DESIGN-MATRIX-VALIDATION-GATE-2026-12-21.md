@@ -53,7 +53,7 @@ The following implementation is now committed, but has **not yet been executed**
 - `experiments/replication/ir12_generate_spm_native_designs.m` builds each run through SPM12's `spm_jobman` first-level specification path. It exports `SPM.xX.X`, SPM's high-pass DCT basis `SPM.xX.K(1).X0`, the high-pass-filtered design from `spm_filter`, SPM column names, condition names, model settings, and SHA-256 provenance for the six motion parameters.
 - `experiments/replication/compare_ir12_spm_native_design.py` matches task regressors by explicit condition labels, checks all six motion columns against their source file, and compares task and high-pass subspaces using principal angles. It returns `REVIEW_REQUIRED`, not an automatic PASS, when structural checks complete without a detected block.
 - `experiments/replication/test_ir12_spm_native_design.py` tests comparator mapping, principal-angle behavior, rank-mismatch handling, and the expected Python high-pass basis dimensions.
-- `.github/workflows/ds005684-spm-native-design-validation.yml` is a separate manual workflow. It consumes the completed pilot artifact and does not rerun the six-hour preprocessing job.
+- `.github/workflows/ds005684-spm-native-design-validation.yml` is an artifact-driven workflow triggered by changes to the validation implementation (and also manually dispatchable). It waits for the completed pilot artifact and does not rerun the six-hour preprocessing job.
 
 ### Important design-only constraint
 
@@ -63,7 +63,7 @@ The pilot artifact preserves the mean EPI and motion files but not all 3,328 smo
 
 The pinned SPM12 r7771 source shows that `spm_fMRI_design` creates `SPM.xX.X`, mean-centres user nuisance regressors through `spm_detrend(C)` with default `p=0`, and `spm_fmri_spm_ui` constructs the high-pass filter in `SPM.xX.K`. The filtered design is therefore exported by applying `spm_filter(SPM.xX.K, SPM.xX.X)`. AR(1) whitening is not claimed: it belongs to the estimation path and is not executed by this design-only workflow.
 
-The manual workflow is intentionally not triggered by a push. It must be run only after the referenced preprocessing run has completed and uploaded its artifact.
+The workflow is triggered by validation-code changes but first waits for the referenced preprocessing run to finish successfully and upload its artifact. It must not start cohort-wide processing.
 
 ## Current boundary
 

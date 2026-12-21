@@ -267,7 +267,7 @@ The authoritative current ds005684/IR1.2 status is now [Canonical Current Eviden
 - All 140 BOLD payloads have been retrieved and SHA-256 hashed; within-participant geometry supports primary n=31, with four participants blocked for direct cross-run voxelwise analysis.
 - Strict SPM12 r7771 preprocessing and full 3,328-volume file-integrity QC passed for sub-01 only.
 - Full-cohort corrected event-only design screen passed 280/280 designs at rank 56/56; no participant motion regressors were included.
-- Corrected sub-01 SPM-native design matrices show numerical agreement with the source-matched Python reconstruction; the explicit numerical-equivalence CI classification is pending.
+- Corrected sub-01 SPM-native design matrices passed explicit numerical-equivalence CI classification: 8/8 designs, zero blocked designs/errors, max task-matrix difference 5.01 × 10⁻¹³, max task-subspace angle 2.96 × 10⁻⁶ degrees, motion residual 5.00 × 10⁻¹², and all motion hashes verified.
 - Motion censoring/sensitivity policy, cohort-wide preprocessing, G4/G7/G9/G10, and participant-level neural outcome analysis remain open or not done.
 
 These results do not validate the scientific event assumptions, any consciousness hypothesis, or a physical-to-phenomenal bridge. E1, E2, E3, unrestricted Theorem 8.9, and the hard problem remain unresolved.

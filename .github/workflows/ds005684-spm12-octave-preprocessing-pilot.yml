@@ -40,6 +40,8 @@ jobs:
         run: |
           set -euo pipefail
           SUBJECT='${{ github.event.inputs.subject || '01' }}'
+          MESSAGE='${{ github.event.head_commit.message }}'
+          if [[ "$MESSAGE" =~ \[pilot-subject:([0-9]{2})\] ]]; then SUBJECT="${BASH_REMATCH[1]}"; fi
           [[ "$SUBJECT" =~ ^[0-9]{2}$ ]]
           echo "subject=$SUBJECT" >> "$GITHUB_OUTPUT"
 

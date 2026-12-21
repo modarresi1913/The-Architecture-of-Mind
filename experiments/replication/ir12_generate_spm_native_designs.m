@@ -116,7 +116,7 @@ for mt = microtime_bins
         fprintf(fid,'raw_design_rank\t%d\nraw_design_columns\t%d\nhighpass_filtered_rank\t%d\nhighpass_filtered_columns\t%d\n',rank(X),size(X,2),rank(Xfiltered),size(Xfiltered,2));
         fclose(fid);
         save(fullfile(outdir,'SPM-native-design.mat'),'SPM','-mat7-binary');
-        fprintf('Exported run %d T0=%d: %d x %d raw; %d x %d filtered-whitened.\n',run,mt,size(X,1),size(X,2),size(Xfiltered,1),size(Xfiltered,2));
+        fprintf('Exported run %d T0=%d: %d x %d raw; %d x %d high-pass-filtered.\n',run,mt,size(X,1),size(X,2),size(Xfiltered,1),size(Xfiltered,2));
     end
 end
 end

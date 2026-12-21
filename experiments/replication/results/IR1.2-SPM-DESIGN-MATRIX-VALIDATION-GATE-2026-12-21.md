@@ -76,3 +76,16 @@ The workflow is triggered by validation-code changes but first waits for the ref
 ## Current boundary
 
 The sub-01 preprocessing pilot and its event-plus-motion screen remain feasibility evidence only. The strengthened full-voxel-payload QC rerun is still a separate pending execution. Cohort-wide SPM preprocessing and the SPM-native design-matrix comparison have not been completed.
+
+
+## Follow-up hardening — retained-volume sequence and run linkage (2026-12-21)
+
+A further QC blind spot was closed: a count-only check could accept 832 files even if one retained volume index were absent and an unexpected index were present. The preprocessing QC now requires the exact ordered filename sequence `swar0031.nii` through `swar0862.nii` for every run, in addition to opening every image header and reading every voxel payload. A regression test asserts the complete 832-index sequence.
+
+The design-validation workflow's default pilot reference was also advanced from the earlier run to the current pilot run **50728553596**, which contains this QC implementation. Manual dispatch can still override the run ID. This is a run-specific pointer and must be updated when a newer pilot is deliberately selected.
+
+Current execution state at the time of this update:
+- Current main pilot run: [50728553596](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728553596), in progress.
+- A prior pilot attempt [50728549119](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50728549119) is also in progress from the preceding QC commit.
+- Design validation is configured to wait for run 50728553596, not the stale earlier run 50724482134.
+- No completed pilot artifact or SPM-native design matrix is available yet. The empirical gate remains **NOT PASSED**.

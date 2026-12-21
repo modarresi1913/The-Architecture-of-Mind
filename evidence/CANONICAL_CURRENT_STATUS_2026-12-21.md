@@ -1,0 +1,99 @@
+# Canonical Current Evidence Status — 2026-12-21
+
+**Record ID:** EVIDENCE-STATUS-2026-12-21-001  
+**Applies to:** `main`  
+**Purpose:** Superseding status record for ds005684 IR1.2 acquisition, preprocessing, event-design, and SPM-native design validation.  
+**Historical policy:** Earlier records remain available as dated history. Where they conflict with this record, this record governs status as of 2026-12-21.
+
+## Executive status
+
+The research program remains open and self-correcting. The hard problem of consciousness and E1, E2, and E3 remain unresolved. The latest work has established a strict, outcome-blind SPM12 preprocessing and file-integrity QC pass for sub-01, a full-cohort event-only design feasibility screen, and a source-matched numerical reconstruction of the SPM12 first-level event-regressor construction. These are methodological and computational results. They do not establish that the event assumptions are scientifically correct, do not validate a consciousness hypothesis, and do not constitute participant-level neural outcome analysis.
+
+## ds005684 source and acquisition status
+
+| Item | Current status | Scope and limitation |
+|---|---|---|
+| Dataset identity | **PASS FOR PINNED INPUTS** | OpenNeuro ds005684 v1.0.1, commit `87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`; pinned DOI/BIDSVersion. |
+| Event TSV files | **140/140 audited** | 22,680 rows; 11,340 Stim and 11,340 Eval events. BIDS Eval is the post-evaluation reminder; the rating window is reconstructed and exact response-selection onset is unavailable. |
+| BOLD payloads | **140/140 retrieved and SHA-256 hashed** | Real-payload acquisition and geometry evidence is preserved in the 2026-12-20 cohort report. Raw payloads are not committed to Git. |
+| T1w payloads | **35/35 retrieved and provenance-audited** | Session-01 T1w selection is consistent and pinned; it is not claimed to reproduce the investigators' undocumented exact T1 selection. |
+| Within-participant geometry | **PASS FOR PRIMARY n=31; FOUR PARTICIPANTS BLOCKED** | sub-02, sub-06, sub-13, and sub-19 remain blocked for direct cross-run voxelwise analysis pending validated registration/resampling. |
+| Canonical BIDS validation | **BLOCKED** | Custom structural checks are not a substitute for canonical dataset-level BIDS validation. |
+
+## IR1.2 authorization gates
+
+**The primary neural outcome analysis remains unauthorized.** The current gate states are:
+
+| Gate | Current status | Evidence and remaining boundary |
+|---|---|---|
+| G1 — Dataset/source identity | **PASS FOR PINNED INPUTS** | v1.0.1 BOLD, event, and T1w inputs have provenance records. The original contrast workbook remains unavailable. |
+| G2 — Source/timing | **PASS FOR PRIMARY TIMING CONVENTION** | Primary model uses zero-duration impulse regressors, original BIDS onset origin, and one 30-volume discard. Exact click-onset and original contrast workbook remain unavailable. |
+| G3 — Geometry | **PASS FOR PRIMARY n=31; FOUR SECONDARY PARTICIPANTS BLOCKED** | Within-participant run-grid audit passed for 31/35. |
+| G4 — Leakage | **OPEN** | Training-fold isolation, mask/scaler construction, and adversarial leakage tests must be established for the final pipeline. |
+| G5 — GLM design | **PARTIAL / NUMERICAL PARITY RERUN IN PROGRESS** | Full-cohort event-only screen: 280/280 designs, rank 56/56, zero rank failures; no participant motion regressors. Sub-01 motion-augmented feasibility screen: 8/8 designs, rank 62/62, zero rank failures. SPM-native design generation completed for sub-01; corrected Python reconstruction matches the exported task matrices to numerical precision in independent replay. The explicit numerical-parity classification rerun [50834931921](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834931921) is pending. This does not validate event assumptions or full-cohort motion models. |
+| G6 — Confounds/preprocessing | **OPEN; SUB-01 FILE-INTEGRITY QC PASS** | Strict SPM12 r7771 preprocessing and full QC passed for sub-01 only (3,328 smoothed volumes). Cohort-wide preprocessing, participant-specific motion integration, and a prespecified motion-censoring/sensitivity policy remain outstanding. |
+| G7 — Statistics/outcome separation | **OPEN** | Exchangeability, permutation unit/count, multiplicity, uncertainty, calibration, and confirmatory/exploratory boundaries must be frozen before outcomes. |
+| G8 — Software/end-to-end tests | **PARTIAL** | SPM-native comparator tests and source-timing regression tests pass. Complete neural-pipeline known-signal, null, leakage, and end-to-end validation remains outstanding. |
+| G9 — Freeze/provenance | **OPEN** | Protocol, code, environment, dataset manifest, seeds, and analysis configuration are not yet frozen as the final pre-outcome package. |
+| G10 — Independent check | **OPEN** | A clean-checkout independent rerun or genuinely independent external implementation is not yet documented. |
+
+## Executed SPM12 preprocessing pilot
+
+Strict pilot [50772365086](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772365086) completed with a successful job conclusion. It used pinned SPM12 r7771 with the documented GNU Octave patch and validated:
+
+- 3,328 smoothed BOLD volumes (832 per run), with exact retained filenames `swar0031.nii` through `swar0862.nii`.
+- Every image header and complete voxel payload for finite values.
+- Cross-run normalized EPI grid equality and the source-derived SPM affine.
+- Four finite 832 × 6 motion matrices.
+- The 1-mm anatomical mask.
+
+This is an outcome-blind preprocessing and file-integrity pass for sub-01 only. It is not cohort-wide preprocessing and did not fit a GLM or inspect neural outcomes.
+
+### Motion limitation
+
+Power framewise displacement (50-mm rotation radius) was recorded across 831 transitions per run. No censoring threshold was applied in this file-integrity gate.
+
+| Run | Mean FD (mm) | Median FD (mm) | Maximum FD (mm) | Frames >0.5 mm | Frames >1.0 mm |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.198 | 0.179 | 0.841 | 16 | 0 |
+| 2 | 0.191 | 0.165 | 1.144 | 20 | 1 |
+| 3 | 0.197 | 0.177 | 2.542 | 12 | 4 |
+| 4 | 0.211 | 0.184 | 1.532 | 23 | 3 |
+
+The six motion regressors should not be assumed to neutralize high-motion outlier volumes. A justified, outcome-blind censoring and sensitivity policy is required before neural analysis.
+
+## Event-design and SPM-native numerical results
+
+### Full-cohort event-only feasibility screen
+
+Workflow [50834381893](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834381893) completed against the pinned snapshot and evaluated 280 designs (35 participants × 4 runs × T0=1/8):
+
+- `PASS_SCREEN`; all 280 designs rank 56/56; zero rank failures.
+- Column-scaled condition number: minimum 115.179, median 115.892, 95th percentile 116.915, maximum 117.018.
+- No participant-specific motion regressors, BOLD GLM estimates, or neural outcomes were used.
+
+This is an event-only design-feasibility screen, not a final GLM or scientific validation.
+
+### Sub-01 SPM-native comparison
+
+The first SPM-native workflow [50772492526](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50772492526) generated all eight SPM-native designs but showed 1.184°–1.325° task-subspace differences. A source-level audit identified differences in HRF support/normalization and SPM's discrete boxcar endpoint and rounding conventions.
+
+The independent Python event model was corrected to reproduce pinned SPM12 r7771 semantics. Corrected workflow [50833847087](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50833847087) generated and compared all eight designs:
+
+- Zero blocked designs, zero global errors, and no per-design errors.
+- Task-subspace maximum angles: 1.91 × 10⁻⁶–2.70 × 10⁻⁶ degrees.
+- High-pass basis maximum angle: approximately 1.48 × 10⁻⁶ degrees.
+- Independent replay of the pinned SPM equations against the exported task matrices: maximum absolute elementwise difference 5.01 × 10⁻¹³.
+- Event manifests and motion provenance matched.
+
+The comparator was then extended with explicit numerical-equivalence criteria (task-subspace angle ≤10⁻⁴ degrees; maximum absolute task-matrix difference ≤10⁻⁸; corresponding high-pass, motion, and event-provenance checks). The updated rerun [50834931921](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50834931921) is in progress. Even a numerical-parity pass establishes implementation agreement only; it does not validate the inferred rating-window/cue assumptions or the scientific hypothesis.
+
+## Remaining empirical work
+
+1. Close the explicit sub-01 numerical-parity rerun.
+2. Generalize the preprocessing/motion pipeline to the primary geometry cohort and validate each participant.
+3. Define and freeze motion censoring and sensitivity rules before neural outcomes.
+4. Complete leakage, inferential calibration, full pipeline testing, and preregistration/freeze gates.
+5. Arrange an independent clean-checkout rerun before any confirmatory neural interpretation.
+
+No participant-level neural outcome analysis, decoding, RSA, or consciousness inference has been run under the corrected IR1.2 pipeline. The hard problem remains **UNRESOLVED**; E1, E2, and E3 remain **OPEN**.

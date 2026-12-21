@@ -13,6 +13,7 @@ on:
       - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
       - "experiments/replication/test_ds005684_spm_multiband_timing.py"
       - "experiments/replication/test_qc_spm_preprocess_sub01.py"
+      - "experiments/replication/README.md"
   workflow_dispatch:
     inputs:
       subject:

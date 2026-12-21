@@ -201,7 +201,7 @@ def main() -> int:
             Xpy, py_names, py_metrics = build_design(stim, reminder, mt)
             n_task = py_names.index("intercept")
             py_task = Xpy[:, :n_task]
-            event_manifest = compare_event_manifest(event_manifest_path, expected_condition_events(event_rows, event_rows))
+            event_manifest = compare_event_manifest(event_manifest_path, expected_condition_events(stim, reminder))
             scan_lines = scan_list_path.read_text(encoding="utf-8").splitlines()
             scan_indices = [int(line.split("\\t", 1)[0]) for line in scan_lines if "\\t" in line]
             scan_list_valid = len(scan_lines) == 832 and scan_indices == list(range(1, 833))

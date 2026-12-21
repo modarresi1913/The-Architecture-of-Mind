@@ -129,11 +129,13 @@ def main() -> int:
             matrix_path = folder / "SPM-xX-X.csv"
             names_path = folder / "SPM-column-names.tsv"
             highpass_path = folder / "SPM-highpass-X0.csv"
-            if not all(p.is_file() for p in (matrix_path, names_path, highpass_path)):
+            filtered_path = folder / "SPM-xX-X-highpass-filtered.csv"
+            if not all(p.is_file() for p in (matrix_path, names_path, highpass_path, filtered_path)):
                 errors.append(f"run-{run:02d} T0={mt}: incomplete SPM export in {folder}")
                 continue
             Xspm = np.loadtxt(matrix_path, delimiter=",", ndmin=2)
             X0 = np.loadtxt(highpass_path, delimiter=",", ndmin=2)
+            Xhp = np.loadtxt(filtered_path, delimiter=",", ndmin=2)
             spm_names = read_names(names_path)
             if Xspm.shape[0] != 832 or Xspm.shape[1] != len(spm_names):
                 errors.append(f"run-{run:02d} T0={mt}: SPM matrix/name dimensions disagree: {Xspm.shape}, {len(spm_names)}")
@@ -156,7 +158,7 @@ def main() -> int:
                 "spm_highpass_columns": int(X0.shape[1]),
                 "python_event_rank": int(np.linalg.matrix_rank(py_task)),
                 "spm_full_raw_rank": int(np.linalg.matrix_rank(Xspm)),
-                "spm_full_filtered_whitened_rank": None,
+                "spm_full_highpass_filtered_rank": int(np.linalg.matrix_rank(Xhp)),
                 "task_column_mapping_errors": task_errors,
                 "motion_column_mapping_errors": motion_errors,
                 "motion_exact_match": False,
@@ -200,7 +202,7 @@ def main() -> int:
         "limits": [
             "No BOLD voxel values or neural outcomes are read.",
             "The Python event model is a comparator, not ground truth.",
-            "The SPM filtered/whitened matrix is exported but not equated to an unfiltered Python matrix.",
+            "The SPM high-pass-filtered matrix is exported; AR(1) whitening is not claimed because no GLM estimation is run.",
             "No cohort-wide claim follows from this single-subject comparison.",
         ],
     }

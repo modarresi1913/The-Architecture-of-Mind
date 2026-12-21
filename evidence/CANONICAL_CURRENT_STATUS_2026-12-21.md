@@ -99,7 +99,7 @@ A machine-readable register now records all 35 participants at `experiments/repl
 ## Remaining empirical work
 
 1. **Sub-01 corrected preprocessing rerun: CLOSED.** Workflow [50833790215](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50833790215) completed successfully after the corrected SPM-native event model was merged. All preprocessing, full-series QC, and event-design-with-motion steps passed; 3,328 smoothed-volume payloads and four 832 × 6 motion matrices were checked. The updated event-plus-motion screen evaluated 8/8 designs at rank 62/62, with zero rank failures and condition numbers 147.990–169.399 (median 164.559). Artifact [17455550668](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50833790215/artifacts/17455550668) preserves the QC summary, manifest, logs, mask, mean EPI, motion files, and design outputs. It does not contain all 3,328 processed BOLD volumes.
-2. Generalize the preprocessing/motion pipeline to the primary geometry cohort and validate each participant.
+2. **Subject-selectable pipeline refactor: IMPLEMENTED, VALIDATION PENDING.** The splitter, generic SPM12 entry point, QC subject metadata, motion-aware event audit, and workflow-dispatch input now accept a two-digit BIDS subject label. The first post-refactor push run is executing with default subject 01; an independent second-subject pilot is still required before cohort expansion.
 3. Define and freeze motion censoring and sensitivity rules before neural outcomes.
 4. Complete leakage, inferential calibration, full pipeline testing, and preregistration/freeze gates.
 5. Arrange an independent clean-checkout rerun before any confirmatory neural interpretation.
@@ -110,3 +110,8 @@ No participant-level neural outcome analysis, decoding, RSA, or consciousness in
 ### Preprocessing artifact retention boundary
 
 The successful preprocessing artifact preserves QC JSON, input manifest, logs, anatomical mask, mean EPI, four motion matrices, and event-design-with-motion outputs. It does not archive all 3,328 processed BOLD volumes. The full voxel payloads were read and checked inside the successful hosted job before artifact upload. A reviewer who needs to inspect the full processed image series must rerun the pinned workflow from the immutable inputs. The result is an executed in-job QC pass with preserved summaries and provenance, not an independently re-read archive of every processed volume.
+
+
+### Subject-selectable pipeline refactor — 2026-12-21
+
+The pipeline now has a subject argument from BIDS retrieval through splitting, SPM preprocessing, QC metadata, and actual-motion event-design screening. The generic MATLAB entry point is `experiments/replication/spm_preprocess_subject_octave.m`; the workflow accepts a two-digit subject input and defaults to 01 for push-triggered compatibility. The refactor is committed on `main`, but it is **not yet validated for a second participant**. The first post-refactor run is currently executing with subject 01. No multi-subject or cohort-wide preprocessing result is claimed.

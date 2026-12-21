@@ -96,13 +96,9 @@ for mt = microtime_bins
         if size(X,1) ~= nscan
             error('Run %d T0 %d: SPM raw design has %d rows, expected %d',run,mt,size(X,1),nscan);
         end
-        if isfield(SPM.xX,'xKXs') && isfield(SPM.xX.xKXs,'X')
-            Xfiltered=full(SPM.xX.xKXs.X);
-        else
-            error('SPM did not expose xX.xKXs.X; cannot export filtered/whitened design');
-        end
+        Xfiltered=full(spm_filter(SPM.xX.K,X));
         write_matrix(fullfile(outdir,'SPM-xX-X.csv'),X);
-        write_matrix(fullfile(outdir,'SPM-xKXs-X-filtered-whitened.csv'),Xfiltered);
+        write_matrix(fullfile(outdir,'SPM-xX-X-highpass-filtered.csv'),Xfiltered);
         if isfield(SPM.xX,'K') && isfield(SPM.xX.K(1),'X0')
             write_matrix(fullfile(outdir,'SPM-highpass-X0.csv'),full(SPM.xX.K(1).X0));
         else
@@ -117,7 +113,7 @@ for mt = microtime_bins
         fprintf(fid,'scan_source\t%s\n',scan_source);
         fprintf(fid,'run\t%d\nT0\t%d\nfmri_t\t%d\nTR_seconds\t%.9f\nscans\t%d\n',run,mt,microtime_resolution,TR,nscan);
         fprintf(fid,'high_pass_seconds\t128\nbasis\tcanonical HRF; derivatives [0 0]\nserial_correlation\tAR(1)\nmotion_columns\t6\nmotion_sha256\t%s\n',motion_hash);
-        fprintf(fid,'raw_design_rank\t%d\nraw_design_columns\t%d\nfiltered_whitened_rank\t%d\nfiltered_whitened_columns\t%d\n',rank(X),size(X,2),rank(Xfiltered),size(Xfiltered,2));
+        fprintf(fid,'raw_design_rank\t%d\nraw_design_columns\t%d\nhighpass_filtered_rank\t%d\nhighpass_filtered_columns\t%d\n',rank(X),size(X,2),rank(Xfiltered),size(Xfiltered,2));
         fclose(fid);
         save(fullfile(outdir,'SPM-native-design.mat'),'SPM','-mat7-binary');
         fprintf('Exported run %d T0=%d: %d x %d raw; %d x %d filtered-whitened.\n',run,mt,size(X,1),size(X,2),size(Xfiltered,1),size(Xfiltered,2));

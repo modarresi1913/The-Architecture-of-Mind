@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Outcome-blind, full-series QC for the sub-01 SPM preprocessing pilot.
+"""Outcome-blind, full-series and full-payload QC for the sub-01 SPM pilot.
 
-Every smoothed NIfTI header is opened and checked. This is a header/grid audit,
-not a voxelwise finite-value audit of all 3,328 image payloads.
+Every smoothed NIfTI header and every voxel payload is read. The audit checks
+spatial geometry, finite voxel values, intensity summaries, and motion files.
+It does not establish that preprocessing choices are scientifically optimal.
 """
 from __future__ import annotations
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare sub-01 BIDS BOLD/T1 files for the pinned SPM12 preprocessing pilot.
+"""Prepare one subject's BIDS BOLD/T1 files for the pinned SPM12 preprocessing pipeline.
 
 Only acquisition data are read. The first 30 BOLD volumes are discarded exactly
 once, and retained volumes are written as 3-D NIfTI files numbered 0031..0862
@@ -84,8 +84,7 @@ def check_slice_timing(json_path: Path) -> dict:
     }
 
 
-def split_run(bids_root: Path, work_root: Path, run: int) -> dict:
-    subject = "01"
+def split_run(bids_root: Path, work_root: Path, run: int, subject: str) -> dict:
     session = f"{run:02d}"
     func = bids_root / f"sub-{subject}" / f"ses-{session}" / "func"
     stem = f"sub-{subject}_ses-{session}_task-color_run-{session}"
@@ -166,11 +165,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--bids-root", required=True, type=Path)
     ap.add_argument("--work-root", required=True, type=Path)
+    ap.add_argument("--subject", default="01", help="BIDS subject label without the sub- prefix (default: 01)")
     args = ap.parse_args()
+    if not args.subject.isdigit() or len(args.subject) != 2:
+        ap.error("--subject must be a two-digit BIDS subject label, e.g. 01 or 07")
     args.work_root.mkdir(parents=True, exist_ok=True)
 
     # Decompress the anatomical image once; SPM segmentation requires an uncompressed NIfTI.
-    anat = args.bids_root / "sub-01" / "ses-01" / "anat" / "sub-01_ses-01_run-01_T1w.nii.gz"
+    anat = args.bids_root / f"sub-{args.subject}" / "ses-01" / "anat" / f"sub-{args.subject}_ses-01_run-01_T1w.nii.gz"
     if not anat.is_file():
         raise FileNotFoundError(anat)
     t1_out = args.work_root / "3D" / "T1.nii"
@@ -180,10 +182,10 @@ def main() -> int:
     if len(t1_img.shape) != 3:
         raise ValueError(f"Expected 3-D T1w, found shape {t1_img.shape}")
 
-    runs = [split_run(args.bids_root, args.work_root, run) for run in range(1, 5)]
+    runs = [split_run(args.bids_root, args.work_root, run, args.subject) for run in range(1, 5)]
     manifest = {
         "dataset": "OpenNeuro ds005684 v1.0.1",
-        "subject": "sub-01",
+        "subject": f"sub-{args.subject}",
         "preprocessing_source_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
         "t1w": {
             "input_file": str(anat),
@@ -198,7 +200,7 @@ def main() -> int:
     out = args.work_root / "input-manifest.json"
     out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
-        "subject": "sub-01",
+        "subject": f"sub-{args.subject}",
         "runs": len(runs),
         "retained_volumes": sum(x["retained_volumes"] for x in runs),
         "slice_timing_matches_source": all(x["slice_timing"]["slice_timing_ranks_match_source"] for x in runs),

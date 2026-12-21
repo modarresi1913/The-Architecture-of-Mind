@@ -6,8 +6,9 @@ This directory contains executable audit and reconstruction packages for the emp
 
 - ds005684 v1.0.1 event-file QA: executed for all 140 event TSVs; reports and per-file hashes are committed under `results/ds005684-event-audit/`.
 - ds005684 candidate behavioral reconstruction: executed, but **not an exact BZ-248/BZ-257 reproduction** because the original estimand and analysis specification have not yet been recovered.
-- ds005684 participant-level NIfTI analysis: **NOT DONE**. The public Git mirror contains 140 BOLD NIfTI pointer entries; actual imaging payloads have not yet been acquired and hash-verified.
-- Independent replication: **NOT DONE**.
+- ds005684 real-payload acquisition and geometry: **COMPLETED outcome-blind for all 35 participants**. The pinned v1.0.1 snapshot yielded 140/140 BOLD payloads retrieved and SHA-256 hashed; all 140 headers were readable. Within-participant geometry supports a primary direct voxelwise cohort of n=31; sub-02, sub-06, sub-13, and sub-19 remain blocked for direct cross-run voxelwise analysis pending validated registration/resampling. See [the full-cohort geometry report](results/IR1.2-REAL-PAYLOAD-GEOMETRY-COHORT-2026-12-20.md).
+- SPM12 preprocessing: **SUCCESSFUL sub-01 pilot** using pinned SPM12 r7771 patched for GNU Octave. Four runs / 3,328 retained volumes were processed and an outcome-blind event-design plus motion screen passed. A strengthened QC implementation now reads all voxel payloads for finiteness; its rerun is in progress. This is not yet a cohort-wide preprocessing result. See [the pilot report](results/IR1.2-SUB01-SPM12-PREPROCESSING-PILOT-EXECUTION-AND-QC-2026-12-20.md).
+- Participant-level neural outcome analysis and independent replication: **NOT DONE**.
 
 ## Conventions
 
@@ -33,9 +34,13 @@ This is a candidate analysis, not an exact BZ-248/BZ-257 reproduction. The origi
 
 The pinned OpenNeuro Git tree contains MATLAB fMRI-analysis entries and task-source entries, but the inspected entries are symlinks into Git-annex rather than readable source payloads. Their exact blob SHAs and annex keys, and the distinction between identified pointers and acquired source files, are recorded in [the upstream code audit](ds005684-upstream-code-audit.md). The authors' preprocessing scripts have not yet been retrieved or audited at source level.
 
-## NIfTI acquisition and neural analysis
+## NIfTI acquisition, preprocessing, and neural analysis
 
-The next dependency is actual acquisition of BOLD NIfTI payloads from the pinned v1.0.1 snapshot. The Git mirror's pointer entries are not acquired imaging data. Follow [the NIfTI acquisition and handoff protocol](../protocols/ds005684-nifti-acquisition.md). No participant-level neural result is currently available.
+The earlier acquisition note below is historical and has been superseded by the completed IR1.2 full-cohort payload acquisition and geometry audit. All 140 BOLD payloads were retrieved from the pinned v1.0.1 snapshot and hashed in the hosted audit; no raw payloads were committed to Git. The current primary direct voxelwise cohort is n=31, with four geometry-blocked participants held out pending validated registration/resampling.
+
+The SPM12 r7771 / GNU Octave implementation has passed a complete sub-01 preprocessing pilot. A stricter follow-up QC now scans complete voxel payloads for finite values in addition to geometry and motion checks. Cohort-wide preprocessing has not yet been completed. No participant-level neural outcome analysis, decoding, RSA, or consciousness inference has been performed.
+
+See the [full-cohort geometry report](results/IR1.2-REAL-PAYLOAD-GEOMETRY-COHORT-2026-12-20.md) and [sub-01 SPM12 pilot report](results/IR1.2-SUB01-SPM12-PREPROCESSING-PILOT-EXECUTION-AND-QC-2026-12-20.md).
 
 ## Interpretation boundary
 

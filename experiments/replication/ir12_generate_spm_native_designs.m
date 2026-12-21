@@ -239,7 +239,7 @@ end
 
 function write_condition_events(path,conds)
 fid=fopen(path,'w');
-fprintf(fid,'condition\t onset_seconds\t duration_seconds\n');
+fprintf(fid,'condition\tonset_seconds\tduration_seconds\n');
 for k=1:numel(conds)
     for j=1:numel(conds(k).onset)
         fprintf(fid,'%s\t%.9f\t%.9f\n',conds(k).name,conds(k).onset(j),conds(k).duration(j));

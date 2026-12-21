@@ -13,7 +13,7 @@ on:
       pilot_run_id:
         description: Completed sub-01 preprocessing pilot run ID containing motion and mean-EPI artifacts (update this default when dispatching against a newer pilot)
         required: true
-        default: "50734253083"
+        default: "50734398750"
 
 permissions:
   contents: read

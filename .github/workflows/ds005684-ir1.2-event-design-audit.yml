@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "experiments/replication/ds005684_ir1_2_event_design_audit.py"
+      - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
       - ".github/workflows/ds005684-ir1.2-event-design-audit.yml"
   pull_request:
     paths:
       - "experiments/replication/ds005684_ir1_2_event_design_audit.py"
+      - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
       - ".github/workflows/ds005684-ir1.2-event-design-audit.yml"
   workflow_dispatch:
 
@@ -36,9 +38,16 @@ jobs:
           python experiments/replication/ds005684_ir1_2_event_design_audit.py \
             --dataset-root upstream-ds005684 \
             --output-dir ir1_2_event_design_audit
+      - name: Run source-matched corrected event-design screen for all participants
+        run: |
+          python experiments/replication/ds005684_ir1_2_corrected_design_audit.py \
+            --dataset-root upstream-ds005684 \
+            --output-dir ir1_2_corrected_design_audit
       - name: Upload event/design audit outputs
         uses: actions/upload-artifact@v4
         with:
           name: ds005684-ir1-2-event-design-audit
-          path: ir1_2_event_design_audit/
+          path: |
+            ir1_2_event_design_audit/
+            ir1_2_corrected_design_audit/
           if-no-files-found: error

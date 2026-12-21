@@ -77,3 +77,8 @@ Power framewise displacement (FD; 50-mm rotation radius) was computed across 831
 | 4 | 0.211 | 0.184 | 1.532 | 23 | 3 |
 
 Run 3 contains the largest observed displacement (2.542 mm); run 4 also has a maximum above 1 mm. This does not invalidate the file-integrity QC pass, but it does mean the later first-level analysis must define and apply a justified, outcome-blind motion censoring/sensitivity policy before neural results are interpreted. The six motion regressors alone should not be assumed to neutralize high-motion outlier volumes.
+
+
+### Artifact retention boundary
+
+The successful workflow artifact preserves the QC JSON, input manifest, preprocessing log, anatomical mask, mean EPI, four motion matrices, and event-design-with-motion outputs. It does **not** archive all 3,328 processed BOLD volumes. The complete voxel payloads were read and checked inside the successful hosted job before artifact upload; an independent party wishing to inspect the full processed image series must rerun the pinned workflow from the immutable inputs. Therefore the recorded result is an executed in-job QC pass with preserved summaries/provenance, not an independently re-read archive of every processed volume.

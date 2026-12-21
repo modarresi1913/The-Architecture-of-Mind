@@ -49,3 +49,7 @@ See the [full-cohort geometry report](results/IR1.2-REAL-PAYLOAD-GEOMETRY-COHORT
 ## Interpretation boundary
 
 Behavioral reconstruction and observational neural representational alignment can test reported color-similarity geometry. Neither, alone or together, establishes phenomenal presence, intrinsic qualitative character, subject unity, or a solution to the hard problem.
+
+## Repository-level checks after execution-status reconciliation — 2026-12-21
+
+The documentation reconciliation was committed directly to `main`. The following repository checks completed successfully on the resulting commit sequence: acquisition safety tests (run `50774175430`), repository consistency check (`50774175446`), and Markdown link check (`50774175552`). These checks validate repository hygiene and acquisition safeguards only. They do not validate SPM preprocessing, image QC, or SPM-native design matrices.

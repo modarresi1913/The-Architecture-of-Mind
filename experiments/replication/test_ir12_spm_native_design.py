@@ -34,12 +34,14 @@ class NativeDesignComparatorTests(unittest.TestCase):
         self.assertEqual(result["rank_python"], 8)
         self.assertEqual(result["rank_spm"], 8)
         self.assertLess(result["max_principal_angle_degrees"], 1e-5)
+        self.assertEqual(result["status"], "NUMERICALLY_EQUIVALENT")
 
     def test_orthogonal_subspaces_have_ninety_degree_angle(self):
         a = np.eye(12)[:, :3]
         b = np.eye(12)[:, 3:6]
         result = subspace_comparison(a, b)
         self.assertAlmostEqual(result["max_principal_angle_degrees"], 90.0, places=6)
+        self.assertEqual(result["status"], "REVIEW_REQUIRED")
 
     def test_rank_mismatch_is_not_silently_accepted(self):
         a = np.eye(10)[:, :4]

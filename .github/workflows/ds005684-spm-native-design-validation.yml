@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       pilot_run_id:
-        description: Completed sub-01 preprocessing pilot run ID containing motion and mean-EPI artifacts
+        description: Completed sub-01 preprocessing pilot run ID containing motion and mean-EPI artifacts (update this default when dispatching against a newer pilot)
         required: true
-        default: "50724482134"
+        default: "50728553596"
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     env:
-      PILOT_RUN_ID: ${{ inputs.pilot_run_id || '50724482134' }}
+      PILOT_RUN_ID: ${{ inputs.pilot_run_id || '50728553596' }}
     steps:
       - name: Checkout research repository
         uses: actions/checkout@v4

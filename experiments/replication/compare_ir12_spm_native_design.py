@@ -91,6 +91,15 @@ def match_motion_columns(names: list[str]) -> tuple[list[int], list[str]]:
     return indexes, errors
 
 
+def compare_motion_columns(spm_motion: np.ndarray, source_motion: np.ndarray) -> tuple[bool, float]:
+    if spm_motion.shape != source_motion.shape or source_motion.ndim != 2 or source_motion.shape[1] != 6:
+        return False, float('inf')
+    # SPM12 spm_fMRI_design applies spm_detrend(C) with default p=0.
+    expected = source_motion - np.mean(source_motion, axis=0, keepdims=True)
+    error = float(np.max(np.abs(spm_motion - expected)))
+    return bool(np.allclose(spm_motion, expected, rtol=1e-7, atol=1e-8)), error
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset-root", required=True, type=Path)
@@ -174,10 +183,9 @@ def main() -> int:
                 row["task_subspace"] = subspace_comparison(py_task, spm_task)
             if len(motion_indexes) == 6:
                 spm_motion = Xspm[:, motion_indexes]
-                expected_spm_motion = motion - np.mean(motion, axis=0, keepdims=True)
-                max_error = float(np.max(np.abs(spm_motion - expected_spm_motion)))
+                matched, max_error = compare_motion_columns(spm_motion, motion)
                 row["motion_max_abs_error_after_spm_detrend"] = max_error
-                row["motion_mean_centered_match"] = bool(np.allclose(spm_motion, expected_spm_motion, rtol=1e-7, atol=1e-8))
+                row["motion_mean_centered_match"] = matched
                 if not row["motion_mean_centered_match"]:
                     local_errors.append(f"SPM motion columns differ from mean-centred source by max abs {max_error:.9g}")
             row["errors"] = local_errors

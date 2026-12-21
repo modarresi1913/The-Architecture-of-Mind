@@ -115,3 +115,17 @@ The successful preprocessing artifact preserves QC JSON, input manifest, logs, a
 ### Subject-selectable pipeline refactor — 2026-12-21
 
 The pipeline now has a subject argument from BIDS retrieval through splitting, SPM preprocessing, QC metadata, and actual-motion event-design screening. The generic MATLAB entry point is `experiments/replication/spm_preprocess_subject_octave.m`; the workflow accepts a two-digit subject input and defaults to 01 for push-triggered compatibility. The refactor is committed on `main`, but it is **not yet validated for a second participant**. The first post-refactor run is currently executing with subject 01. No multi-subject or cohort-wide preprocessing result is claimed.
+
+
+## Live second-subject execution update — 2026-12-21
+
+This section supersedes earlier statements in this record that described the post-refactor run as subject 01 or described sub-03 as not yet launched.
+
+- Workflow: [50866244783](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50866244783)
+- Trigger commit: `3698c56223e60b3965e80abf570cee17eceddaa7`
+- Requested subject: **sub-03**, selected by the explicit `[pilot-subject:03]` commit-message selector.
+- Latest checked job state: `in_progress`; the active step is source-matched SPM12 preprocessing.
+- Steps 1–8 completed successfully, including subject resolution, retrieval from the pinned dataset snapshot, BOLD splitting/timing validation, and pinned SPM12/Octave setup.
+- The full-series QC step, actual-motion event-design screen, and evidence upload have not yet completed. No run artifact was present at the latest check.
+
+**Evidence classification:** sub-03 data retrieval and setup are confirmed; sub-03 preprocessing, QC, and design-screen outcomes are **PENDING**. This run is not a PASS and does not validate the pipeline beyond sub-01. The cohort execution register remains unchanged until the completed job provides auditable subject-specific outputs. No neural outcomes have been inspected or analyzed.

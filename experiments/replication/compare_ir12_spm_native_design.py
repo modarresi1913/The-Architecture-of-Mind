@@ -100,6 +100,47 @@ def compare_motion_columns(spm_motion: np.ndarray, source_motion: np.ndarray) ->
     return bool(np.allclose(spm_motion, expected, rtol=1e-7, atol=1e-8)), error
 
 
+def expected_condition_events(stim: list[dict], reminder: list[dict]) -> list[tuple[str, float, float]]:
+    rows: list[tuple[str, float, float]] = []
+    for prefix, source in (("target", stim), ("reminder", reminder)):
+        for report in ("Report", "No_Report"):
+            for color in range(1, 10):
+                label = f"{prefix}_{report}_color_{color}"
+                selected = [x for x in source if x["report_type"] == report and int(float(x["color_type"])) == color]
+                rows.extend((label, float(x["onset"]), 0.0) for x in selected)
+    for report in ("Report", "No_Report"):
+        for s, e in zip(stim, reminder):
+            if s["report_type"] == report:
+                rows.append((f"rating_window_{report}", float(s["onset"]) + 1.3,
+                             float(e["onset"]) - float(s["onset"]) - 3.3))
+    for report in ("Report", "No_Report"):
+        for s in stim:
+            if s["report_type"] == report:
+                rows.append((f"pre_stimulus_cue_{report}", float(s["onset"]) - 1.0, 1.0))
+    rows.extend(("post_color_fixation", float(s["onset"]) + 0.3, 1.0) for s in stim)
+    rows.append(("initial_reference_color_9", float(stim[0]["onset"]) - 3.0, 0.3))
+    return rows
+
+
+def compare_event_manifest(path: Path, expected: list[tuple[str, float, float]]) -> dict:
+    with path.open(encoding="utf-8", newline="") as f:
+        actual = list(csv.DictReader(f, delimiter="\t"))
+    expected_sorted = sorted(expected, key=lambda x: (x[0], x[1], x[2]))
+    actual_rows = sorted(
+        [(r["condition"], float(r["onset_seconds"]), float(r["duration_seconds"])) for r in actual],
+        key=lambda x: (x[0], x[1], x[2]),
+    )
+    if len(actual_rows) != len(expected_sorted):
+        return {"match": False, "actual_rows": len(actual_rows), "expected_rows": len(expected_sorted), "max_abs_error": None}
+    diffs = []
+    for a, e in zip(actual_rows, expected_sorted):
+        if a[0] != e[0]:
+            return {"match": False, "actual_rows": len(actual_rows), "expected_rows": len(expected_sorted), "max_abs_error": None}
+        diffs.extend((abs(a[1] - e[1]), abs(a[2] - e[2])))
+    maximum = max(diffs, default=0.0)
+    return {"match": maximum <= 1e-8, "actual_rows": len(actual_rows), "expected_rows": len(expected_sorted), "max_abs_error": float(maximum)}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset-root", required=True, type=Path)
@@ -140,7 +181,10 @@ def main() -> int:
             names_path = folder / "SPM-column-names.tsv"
             highpass_path = folder / "SPM-highpass-X0.csv"
             filtered_path = folder / "SPM-xX-X-highpass-filtered.csv"
-            if not all(p.is_file() for p in (matrix_path, names_path, highpass_path, filtered_path)):
+            event_manifest_path = folder / "SPM-condition-events.tsv"
+            scan_list_path = folder / "SPM-scan-list.txt"
+            metadata_path = folder / "SPM-design-metadata.txt"
+            if not all(p.is_file() for p in (matrix_path, names_path, highpass_path, filtered_path, event_manifest_path, scan_list_path, metadata_path)):
                 errors.append(f"run-{run:02d} T0={mt}: incomplete SPM export in {folder}")
                 continue
             Xspm = np.loadtxt(matrix_path, delimiter=",", ndmin=2)
@@ -157,9 +201,17 @@ def main() -> int:
             Xpy, py_names, py_metrics = build_design(stim, reminder, mt)
             n_task = py_names.index("intercept")
             py_task = Xpy[:, :n_task]
+            event_manifest = compare_event_manifest(event_manifest_path, expected_condition_events(event_rows, event_rows))
+            scan_lines = scan_list_path.read_text(encoding="utf-8").splitlines()
+            scan_indices = [int(line.split("\\t", 1)[0]) for line in scan_lines if "\\t" in line]
+            scan_list_valid = len(scan_lines) == 832 and scan_indices == list(range(1, 833))
             task_indexes, task_errors = match_task_columns(spm_names, py_names[:n_task])
             motion_indexes, motion_errors = match_motion_columns(spm_names)
             local_errors = task_errors + motion_errors
+            if not event_manifest["match"]:
+                local_errors.append("SPM condition onset/duration manifest differs from independent reconstruction")
+            if not scan_list_valid:
+                local_errors.append("SPM scan list is not exactly 832 sequential entries")
             row: dict = {
                 "run": run,
                 "microtime_bin": mt,
@@ -172,6 +224,9 @@ def main() -> int:
                 "spm_full_raw_rank": int(np.linalg.matrix_rank(Xspm)),
                 "spm_full_highpass_filtered_rank": int(np.linalg.matrix_rank(Xhp)),
                 "task_column_mapping_errors": task_errors,
+                "event_manifest": event_manifest,
+                "scan_list_valid": scan_list_valid,
+                "scan_list_rows": len(scan_lines),
                 "motion_column_mapping_errors": motion_errors,
                 "motion_mean_centered_match": False,
                 "motion_max_abs_error_after_spm_detrend": None,

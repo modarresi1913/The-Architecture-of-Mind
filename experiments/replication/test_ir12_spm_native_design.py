@@ -11,7 +11,7 @@ from compare_ir12_spm_native_design import (
     match_task_columns,
     subspace_comparison,
 )
-from ds005684_ir1_2_corrected_design_audit import build_design
+from ds005684_ir1_2_corrected_design_audit import build_design, dct_drift_basis
 
 
 class NativeDesignComparatorTests(unittest.TestCase):
@@ -51,6 +51,11 @@ class NativeDesignComparatorTests(unittest.TestCase):
         indexes, errors = match_motion_columns(names)
         self.assertEqual(indexes, list(range(6)))
         self.assertEqual(errors, [])
+
+    def test_python_highpass_basis_has_expected_rank(self):
+        basis = dct_drift_basis()
+        self.assertEqual(basis.shape, (832, 13))
+        self.assertEqual(np.linalg.matrix_rank(basis), 13)
 
     def test_python_comparator_model_has_42_task_regressors(self):
         stim = []

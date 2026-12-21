@@ -11,6 +11,7 @@ from compare_ir12_spm_native_design import (
     match_task_columns,
     subspace_comparison,
     compare_motion_columns,
+    expected_condition_events,
 )
 from ds005684_ir1_2_corrected_design_audit import build_design, dct_drift_basis
 
@@ -65,6 +66,18 @@ class NativeDesignComparatorTests(unittest.TestCase):
         basis = dct_drift_basis()
         self.assertEqual(basis.shape, (832, 13))
         self.assertEqual(np.linalg.matrix_rank(basis), 13)
+
+    def test_expected_condition_manifest_contains_all_declared_events(self):
+        stim = []
+        reminder = []
+        trials = [(report, color) for report in ("Report", "No_Report") for color in range(1, 10)] * 4
+        trials += [("Report" if i % 2 == 0 else "No_Report", (i % 9) + 1) for i in range(9)]
+        for i, (report, color) in enumerate(trials):
+            stim.append({"onset": str(5.0 + 10.0 * i), "color_type": str(color), "report_type": report})
+            reminder.append({"onset": str(13.0 + 10.0 * i), "color_type": str(color), "report_type": report})
+        rows = expected_condition_events(stim, reminder)
+        self.assertEqual(len(rows), 406)
+        self.assertEqual(len({name for name, _, _ in rows}), 42)
 
     def test_python_comparator_model_has_42_task_regressors(self):
         stim = []

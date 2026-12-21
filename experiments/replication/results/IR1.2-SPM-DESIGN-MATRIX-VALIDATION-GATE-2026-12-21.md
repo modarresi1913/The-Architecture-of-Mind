@@ -36,7 +36,7 @@ For each run and microtime setting:
 - Match task regressors by explicit condition labels; report any unmatched or extra columns.
 - Compare the matched task-regressor subspaces using principal angles or an equivalent documented subspace metric. Direct elementwise equality is not expected when column scaling or basis conventions differ.
 - Compare rank, singular values, condition number, and zero/near-zero columns after a declared scaling convention.
-- Confirm that the six motion columns are identical to the SPM realignment files after import, with their hashes recorded.
+- Confirm that the six motion columns equal the source realignment parameters after SPM12's documented `spm_detrend(C)` operation with default `p=0` (column mean-centering); record the unmodified source-file SHA-256 and the numerical residual.
 - Confirm the high-pass nuisance basis and intercept handling explicitly; do not compare condition numbers from matrices with different nuisance-column definitions as if they were equivalent.
 - Test both microtime settings and report all deviations, including failures. No setting may be selected based on neural outcomes.
 
@@ -61,7 +61,7 @@ The pilot artifact preserves the mean EPI and motion files but not all 3,328 smo
 
 ### SPM source-level correction
 
-The pinned SPM12 r7771 source shows that `spm_fMRI_design` creates `SPM.xX.X`, and `spm_fmri_spm_ui` constructs the high-pass filter in `SPM.xX.K`. The filtered design is therefore exported by applying `spm_filter(SPM.xX.K, SPM.xX.X)`. AR(1) whitening is not claimed: it belongs to the estimation path and is not executed by this design-only workflow.
+The pinned SPM12 r7771 source shows that `spm_fMRI_design` creates `SPM.xX.X`, mean-centres user nuisance regressors through `spm_detrend(C)` with default `p=0`, and `spm_fmri_spm_ui` constructs the high-pass filter in `SPM.xX.K`. The filtered design is therefore exported by applying `spm_filter(SPM.xX.K, SPM.xX.X)`. AR(1) whitening is not claimed: it belongs to the estimation path and is not executed by this design-only workflow.
 
 The manual workflow is intentionally not triggered by a push. It must be run only after the referenced preprocessing run has completed and uploaded its artifact.
 

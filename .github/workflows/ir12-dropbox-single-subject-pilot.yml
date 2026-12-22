@@ -69,7 +69,7 @@ jobs:
       - name: Check out pinned research repository state
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Install pinned Python, DataLad, Octave, and SPM build dependencies
         run: |

@@ -1,0 +1,18 @@
+{
+  "audit_id": "IR12-DESIGN-WITH-MOTION-SUB-22-001",
+  "subject": "sub-22",
+  "runs_expected": 4,
+  "designs_expected": 8,
+  "designs_evaluated": 8,
+  "status": "PASS_SCREEN",
+  "columns_per_design": 62,
+  "rank_failures": 0,
+  "condition_number_min": 140.42352131118224,
+  "condition_number_median": 160.2374137275777,
+  "condition_number_max": 199.18373353373562,
+  "errors": [],
+  "rank_failure_rows": [],
+  "outcome_blind": true,
+  "interpretation": "Event-design plus actual SPM realignment confounds only; no BOLD voxel arrays, GLM betas, decoding scores, or neural outcomes were read.",
+  "limitation": "One-subject design-with-motion feasibility only. The full primary cohort still requires motion parameters and the same screen for every included participant."
+}

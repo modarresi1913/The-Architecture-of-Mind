@@ -1,0 +1,570 @@
+{
+  "status": "PASS",
+  "subject": "sub-22",
+  "pipeline": "SPM12 r7771 patched for GNU Octave; independent execution of pinned source settings",
+  "spm_preprocessing_script": "experiments/replication/spm_preprocess_sub01_octave.m",
+  "runs": [
+    {
+      "run": 1,
+      "smoothed_volumes": 832,
+      "smoothed_volume_index_range": [
+        31,
+        862
+      ],
+      "smoothed_volume_sequence": "exact filenames swar0031.nii through swar0862.nii",
+      "image_header_validation": "all 832 headers opened and checked",
+      "voxel_payload_validation": "all voxel values read and checked for finiteness",
+      "first_image": {
+        "file": "swar0031.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587856,
+        "intensity_min": 0.0,
+        "intensity_max": 10910.0,
+        "intensity_mean": 2522.2036127813526
+      },
+      "last_image": {
+        "file": "swar0862.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587817,
+        "intensity_min": 0.0,
+        "intensity_max": 11206.0,
+        "intensity_mean": 2505.365476180437
+      },
+      "max_within_run_affine_delta": 0.0,
+      "motion_file": "rp_0031.txt",
+      "motion_sha256": "42937e36522b519e6420203bce8e8e806a6efabe6bd021da74769b95646a4910",
+      "motion_rows": 832,
+      "motion_columns": 6,
+      "motion_all_finite": true,
+      "max_abs_translation_mm": [
+        0.644052306,
+        0.413647351,
+        0.685329099
+      ],
+      "max_abs_rotation_radians": [
+        0.00968674351,
+        0.00622312863,
+        0.0125590986
+      ],
+      "framewise_displacement": {
+        "definition": "Power FD = sum(abs(delta translations)) + 50 mm * sum(abs(delta rotations in radians))",
+        "rotation_radius_mm": 50.0,
+        "n_frames": 831,
+        "mean_mm": 0.17021993975354271,
+        "median_mm": 0.156176162167,
+        "max_mm": 0.5641731286499999,
+        "n_gt_0_5mm": 3,
+        "n_gt_1mm": 0
+      }
+    },
+    {
+      "run": 2,
+      "smoothed_volumes": 832,
+      "smoothed_volume_index_range": [
+        31,
+        862
+      ],
+      "smoothed_volume_sequence": "exact filenames swar0031.nii through swar0862.nii",
+      "image_header_validation": "all 832 headers opened and checked",
+      "voxel_payload_validation": "all voxel values read and checked for finiteness",
+      "first_image": {
+        "file": "swar0031.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587872,
+        "intensity_min": 0.0,
+        "intensity_max": 10255.0,
+        "intensity_mean": 2503.4020948059942
+      },
+      "last_image": {
+        "file": "swar0862.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587820,
+        "intensity_min": 0.0,
+        "intensity_max": 10084.0,
+        "intensity_mean": 2506.5354034019515
+      },
+      "max_within_run_affine_delta": 0.0,
+      "motion_file": "rp_0031.txt",
+      "motion_sha256": "cd5b307c871314e46d8591472cf75988706ce0d1d1f6eba64b1943f4ee0eed99",
+      "motion_rows": 832,
+      "motion_columns": 6,
+      "motion_all_finite": true,
+      "max_abs_translation_mm": [
+        0.353176154,
+        0.389520906,
+        0.672298833
+      ],
+      "max_abs_rotation_radians": [
+        0.0211599614,
+        0.0115829965,
+        0.00666079263
+      ],
+      "framewise_displacement": {
+        "definition": "Power FD = sum(abs(delta translations)) + 50 mm * sum(abs(delta rotations in radians))",
+        "rotation_radius_mm": 50.0,
+        "n_frames": 831,
+        "mean_mm": 0.1828565485764741,
+        "median_mm": 0.16010379707500003,
+        "max_mm": 0.7545515758800001,
+        "n_gt_0_5mm": 11,
+        "n_gt_1mm": 0
+      }
+    },
+    {
+      "run": 3,
+      "smoothed_volumes": 832,
+      "smoothed_volume_index_range": [
+        31,
+        862
+      ],
+      "smoothed_volume_sequence": "exact filenames swar0031.nii through swar0862.nii",
+      "image_header_validation": "all 832 headers opened and checked",
+      "voxel_payload_validation": "all voxel values read and checked for finiteness",
+      "first_image": {
+        "file": "swar0031.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587799,
+        "intensity_min": 0.0,
+        "intensity_max": 10554.0,
+        "intensity_mean": 2512.5362433483165
+      },
+      "last_image": {
+        "file": "swar0862.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587767,
+        "intensity_min": 0.0,
+        "intensity_max": 10384.0,
+        "intensity_mean": 2505.1743479030856
+      },
+      "max_within_run_affine_delta": 0.0,
+      "motion_file": "rp_0031.txt",
+      "motion_sha256": "e1c2662088105cb9d07088d90578affc0488c57d5cda379a30adc931d26acd65",
+      "motion_rows": 832,
+      "motion_columns": 6,
+      "motion_all_finite": true,
+      "max_abs_translation_mm": [
+        0.563775794,
+        0.470369605,
+        0.761695092
+      ],
+      "max_abs_rotation_radians": [
+        0.0170855071,
+        0.00960149186,
+        0.0109469716
+      ],
+      "framewise_displacement": {
+        "definition": "Power FD = sum(abs(delta translations)) + 50 mm * sum(abs(delta rotations in radians))",
+        "rotation_radius_mm": 50.0,
+        "n_frames": 831,
+        "mean_mm": 0.18588835851209984,
+        "median_mm": 0.17001529420000006,
+        "max_mm": 0.8569086045500001,
+        "n_gt_0_5mm": 4,
+        "n_gt_1mm": 0
+      }
+    },
+    {
+      "run": 4,
+      "smoothed_volumes": 832,
+      "smoothed_volume_index_range": [
+        31,
+        862
+      ],
+      "smoothed_volume_sequence": "exact filenames swar0031.nii through swar0862.nii",
+      "image_header_validation": "all 832 headers opened and checked",
+      "voxel_payload_validation": "all voxel values read and checked for finiteness",
+      "first_image": {
+        "file": "swar0031.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587800,
+        "intensity_min": 0.0,
+        "intensity_max": 10590.0,
+        "intensity_mean": 2506.697958323143
+      },
+      "last_image": {
+        "file": "swar0862.nii",
+        "shape": [
+          79,
+          95,
+          79
+        ],
+        "voxel_sizes_mm": [
+          2.0,
+          2.0,
+          2.0
+        ],
+        "affine": [
+          [
+            -2.0,
+            0.0,
+            0.0,
+            78.0
+          ],
+          [
+            0.0,
+            2.0,
+            0.0,
+            -112.0
+          ],
+          [
+            0.0,
+            0.0,
+            2.0,
+            -70.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "bytes": 1186142,
+        "voxel_payload_validation": "all voxel values read and finite",
+        "voxel_count": 592895,
+        "nonzero_voxels": 587819,
+        "intensity_min": 0.0,
+        "intensity_max": 10504.0,
+        "intensity_mean": 2503.5881091930273
+      },
+      "max_within_run_affine_delta": 0.0,
+      "motion_file": "rp_0031.txt",
+      "motion_sha256": "a9a4852fcce66f4ba485177cb1a7627ce21010c45a06cfa48d846fe7d0e1adcb",
+      "motion_rows": 832,
+      "motion_columns": 6,
+      "motion_all_finite": true,
+      "max_abs_translation_mm": [
+        0.230110015,
+        0.395769947,
+        0.676940122
+      ],
+      "max_abs_rotation_radians": [
+        0.0270091339,
+        0.00764913479,
+        0.00566444447
+      ],
+      "framewise_displacement": {
+        "definition": "Power FD = sum(abs(delta translations)) + 50 mm * sum(abs(delta rotations in radians))",
+        "rotation_radius_mm": 50.0,
+        "n_frames": 831,
+        "mean_mm": 0.20491667166944527,
+        "median_mm": 0.18912082749999998,
+        "max_mm": 0.8672190629,
+        "n_gt_0_5mm": 5,
+        "n_gt_1mm": 0
+      }
+    }
+  ],
+  "anatomical_mask": {
+    "file": "work/3D/wBrainmask.nii",
+    "shape": [
+      157,
+      189,
+      156
+    ],
+    "voxel_sizes_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "nonzero_voxels": 1638616,
+    "sha256": "e56a5972f6b51c92bd09c09da2dcca034e08a312a6e0bec7ddc8abb6afe84dc5",
+    "affine": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        78.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        -112.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -70.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "grid_note": "1-mm anatomical grid; exact SPM canonical orientation and bounding-box affine validated separately from 2-mm EPI grid"
+  },
+  "normalized_cross_run_grid_max_affine_delta": 0.0,
+  "qc_scope": "All 3,328 smoothed-volume headers and complete voxel payloads, plus all 4 motion matrices.",
+  "outcome_blind": true,
+  "interpretation": "Preprocessing and data-integrity QC only. No GLM, decoding, RSA, or neural outcome analysis was run."
+}

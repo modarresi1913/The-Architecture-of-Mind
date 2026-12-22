@@ -1,56 +1,65 @@
-# IR1.2 engineering progress — OLS prototype, CI, Dropbox destination, and live-run update
+# IR1.2 engineering progress — completed primary cohort, OLS CI, and Dropbox archive path
 
 **Observed:** 2026-12-22  
 **Branch:** `main`  
-**Cohort run:** [50970505021](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50970505021)
+**Primary-cohort workflow:** [50970505021](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50970505021)
 
-## Live cohort status
+## Primary-cohort preprocessing and outcome-blind QC
 
-The latest available job query still returns 30 entries:
+The GitHub Actions run completed with conclusion **success**. The aggregate evidence committed to `main` reports:
 
-- 4 in progress: sub-01, sub-03, sub-04, sub-05.
-- 26 queued.
-- 0 completed in the returned page.
-- 0 artifacts currently listed for the run.
+- 31/31 primary geometry-eligible subjects with artifacts.
+- 31/31 preprocessing QC PASS.
+- 31/31 event-plus-motion design screens PASS_SCREEN.
+- 3,328 smoothed BOLD volumes checked per subject (4 runs × 832 retained volumes).
+- 8 event designs evaluated per subject; zero rank failures.
+- Aggregate cohort status: `PASS_PREPROCESSING_QC_AND_DESIGN_SCREEN`.
 
-The matrix definition contains 31 subjects, while the job-list response exposes only 30 entries. The status of the unreturned matrix entry is not inferred. No cohort-wide completion or pass is claimed. For the four active jobs, setup, dependency installation, timing/QC unit tests, exact OpenNeuro snapshot retrieval, BOLD splitting, and pinned SPM12 installation have succeeded; source-matched SPM12 preprocessing remains in progress.
+This is a preprocessing-integrity and design-feasibility result only. It is not a first-level GLM, decoding, RSA, confirmatory neural analysis, or independent replication. The workflow explicitly records that source-paper motion exclusions have not yet been reconciled and that a primary/sensitivity motion policy has not yet been frozen. No post-hoc FD exclusion threshold is inferred from these QC outputs.
 
-## First-level numerical prototype and CI
+The matrix job listing endpoint returned 30 entries on its first page, but the committed aggregate register explicitly contains all 31 expected subjects and reports all 31 passing. The run itself has conclusion `success`.
 
-The numerical core and six synthetic tests remain in:
+## OLS prototype CI
 
-- `experiments/replication/ir12_first_level_glm_ols.py`
-- `experiments/replication/test_ir12_first_level_glm_ols.py`
-
-Dedicated CI workflow:
+Dedicated workflow:
 
 - `.github/workflows/ir12-glm-prototype-tests.yml`
-- Commit: `72d79454a1d4005bbb838b23d8db8c0f14cf4b94`
 - Run: [50972062542](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50972062542)
+- Result: success; the OLS numerical test step passed.
 
-**GitHub Actions result: SUCCESS.** The job completed all steps, including `Run OLS prototype tests`. The workflow has a single job, `numerical-tests`, with conclusion `success`.
+The OLS prototype remains an engineering prototype without SPM-equivalent temporal autocorrelation/ReML modelling. It has not been fitted to real BOLD data and is not approved for confirmatory inference.
 
-The prototype implements finite/rank validation, chunk-compatible OLS, residual variance/df, and an equal-weight target-color Report-minus-No_Report contrast. It remains OLS-only: no temporal autocorrelation/ReML model, no demonstrated SPM equivalence, and no real BOLD fit. It must not be used for confirmatory p-values or described as a completed first-level analysis.
+## Dropbox archive destination and uploader
 
-## Dropbox destination created
+The user-authorized Dropbox folder exists:
 
-The user explicitly authorized creation of `/IR1.2-ds005684`. Dropbox confirmed successful creation:
+- `/IR1.2-ds005684`
+- Subject pilot folder: `/IR1.2-ds005684/sub-03`
+- Both were created successfully; the folders currently contain no derivative archive.
 
-- Path: `/IR1.2-ds005684`
-- Folder ID: `id:ZG9U4O0ekugAAAAAAAAACA`
-- Current contents: empty.
+A streaming tar uploader was added:
 
-No dataset files have been uploaded. Creating the folder does not grant GitHub Actions access to Dropbox. The connector's authenticated account is available in ChatGPT, but GitHub Actions still needs a separate secure OAuth/app credential route. Do not request or store credentials in plaintext in chat. The next storage step is to establish a least-privilege Dropbox app/token flow through GitHub Actions secrets, then upload one subject's derivative and verify manifest, SHA-256, retrieval, and byte-for-byte integrity before scaling.
+- `experiments/replication/upload_ir12_subject_to_dropbox.py`
+- `experiments/replication/test_upload_ir12_subject_to_dropbox.py`
+- `.github/workflows/ir12-dropbox-uploader-tests.yml`
 
-## Durable data and analysis boundary
+The uploader streams an archive in 8-MiB Dropbox upload-session chunks, computes SHA-256 for each included source file, writes a manifest, creates the subject folder if needed, uses Dropbox add mode (no overwrite), and checks the returned archive byte size. Its tests cover chunk offsets, small-file session handling, file hashing, and folder-conflict behavior.
 
-The active cohort workflow uploads compact QC evidence only; it does not retain smoothed NIfTI payloads. Its GitHub artifacts have 90-day retention, which is not a long-term derivative archive. Durable BOLD derivatives and verified retrieval are still required before full-cohort GLM/decoding.
+Latest uploader CI run: [51043122517](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043122517) — success; all uploader tests passed.
 
-## Next implementation sequence
+**No BOLD derivative has yet been uploaded to Dropbox.** The current cohort run has already finished and its ephemeral worker directories were removed. The compact GitHub artifacts do not contain the full smoothed NIfTI payloads. Therefore this is an uploader implementation and tested code path, not an end-to-end data transfer.
 
-1. Allow run 50970505021 to finish; inspect the full matrix result, aggregate job, and actual artifacts.
-2. After that run, correct the stale preprocessing-script metadata field and add its regression test without disturbing the live run.
-3. Establish least-privilege Dropbox access for GitHub Actions and verify one subject's upload/download hashes.
-4. Implement and validate an SPM12-equivalent first-level estimation path (including temporal noise modelling) against synthetic data and one real subject before cohort-wide use.
+## Remaining storage authorization gate
+
+The Dropbox connector used in ChatGPT is connected, but this does not provide GitHub Actions with an OAuth token. The uploader requires a least-privilege Dropbox access token supplied as the GitHub Actions secret `DROPBOX_ACCESS_TOKEN`. Do not paste that token into chat or commit it to the repository.
+
+Before rerunning preprocessing for a storage pilot, the user must create/configure a Dropbox app with the required file-content write permission, authorize it, and add its token through GitHub repository Settings → Secrets and variables → Actions. Once the secret exists, a single-subject workflow should be run first, followed by download and SHA-256 verification. Only after that succeeds should the full cohort be reprocessed for durable storage.
+
+## Next scientific steps
+
+1. Reconcile source-paper participant motion exclusions with the observed FD distributions without inventing thresholds.
+2. Freeze a versioned primary/sensitivity motion policy before neural outcomes are inspected.
+3. Establish and verify the single-subject Dropbox derivative archive end to end.
+4. Implement an SPM12-equivalent first-level model, including temporal autocorrelation handling, and validate it against a known SPM reference before any confirmatory cohort analysis.
 
 No neural outcome has been inspected, and no confirmatory neural analysis has been run.

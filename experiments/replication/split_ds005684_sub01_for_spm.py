@@ -79,7 +79,8 @@ def check_slice_timing(json_path: Path) -> dict:
         "unique_slice_times_seconds": unique,
         "slice_timing_ms": [x * 1000.0 for x in times],
         "spm_input_mode": "per-slice acquisition times in milliseconds",
-        "spm_reference_slice_index": 1,\n        "spm_reference_time_ms": reference_time_ms,
+        "spm_reference_slice_index": 1,
+        "spm_reference_time_ms": reference_time_ms,
         "slice_timing_ranks_match_source": True,
     }
 

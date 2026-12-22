@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/ir12-slice-timing-reference-tests.yml"
       - "experiments/replication/test_ds005684_spm_multiband_timing.py"
+      - "experiments/replication/split_ds005684_sub01_for_spm.py"
   workflow_dispatch:
 
 permissions:

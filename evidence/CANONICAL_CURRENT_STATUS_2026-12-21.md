@@ -129,3 +129,17 @@ This section supersedes earlier statements in this record that described the pos
 - The full-series QC step, actual-motion event-design screen, and evidence upload have not yet completed. No run artifact was present at the latest check.
 
 **Evidence classification:** sub-03 data retrieval and setup are confirmed; sub-03 preprocessing, QC, and design-screen outcomes are **PENDING**. This run is not a PASS and does not validate the pipeline beyond sub-01. The cohort execution register remains unchanged until the completed job provides auditable subject-specific outputs. No neural outcomes have been inspected or analyzed.
+
+
+## Second-subject pilot — sub-03 completed, 2026-12-21
+
+The previously pending run [50866244783](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50866244783) has now completed successfully on `main` (trigger commit `3698c56223e60b3965e80abf570cee17eceddaa7`). All substantive workflow steps passed: pinned-data retrieval, timing reconstruction and BOLD splitting, source-matched SPM12 preprocessing, full-series QC, actual-motion design screening, and evidence upload.
+
+- Subject: **sub-03**; four runs, 832 retained volumes per run (3,328 total).
+- QC: all 3,328 smoothed-volume headers and complete voxel payloads were read and checked for finite values; four 832 × 6 motion matrices were finite; normalized cross-run EPI grids matched exactly (maximum affine delta 0).
+- Actual-motion event-design screen: **8/8 PASS_SCREEN**, 62 columns per design, rank 62/62, zero rank failures and zero errors; condition number min 161.135, median 210.559, max 330.042.
+- Artifact: [17469808800](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50866244783/artifacts/17469808800), SHA-256 `98b0ca6d62f480394a0defd5695827522c373cdd1a3b9bb5914a7704d09c8a66`. It preserves 11 evidence files, including QC summary, manifest, logs, mask, mean EPI, motion files, and design outputs; it does not archive all processed BOLD volumes.
+
+**What this establishes:** the subject-selectable pipeline has now passed a second independent participant-level preprocessing/QC/design-screen execution (sub-03), in addition to the corrected sub-01 pilot. It is no longer accurate to call the refactor unvalidated beyond sub-01.
+
+**What it does not establish:** this is still a two-subject pilot, not cohort-wide preprocessing; it does not validate the full n=31 pipeline, neural outcomes, decoding, RSA, or any consciousness claim. No neural outcome arrays were read. The cohort execution register's cohort-wide fields therefore remain NOT_RUN. Motion censoring/sensitivity policy and independent clean-checkout replay remain open gates.

@@ -46,11 +46,16 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def validate_input_manifest(path: Path) -> dict:
-    """Fail closed unless all four runs use BIDS slice-1 timing in SPM."""
+def validate_input_manifest(path: Path, expected_subject: str | None = None) -> dict:
+    """Fail closed unless subject identity and all four BIDS slice-1 timings agree."""
     if not path.is_file():
         raise FileNotFoundError(f"Missing preprocessing input manifest: {path}")
     manifest = json.loads(path.read_text(encoding="utf-8"))
+    if expected_subject is not None and manifest.get("subject") != f"sub-{expected_subject}":
+        raise ValueError(
+            f"Input manifest subject {manifest.get('subject')!r} does not match "
+            f"requested sub-{expected_subject}"
+        )
     runs = manifest.get("runs", [])
     if len(runs) != 4:
         raise ValueError(f"Expected four run timing records in {path}, found {len(runs)}")
@@ -231,7 +236,9 @@ def main() -> int:
     args = ap.parse_args()
     if not args.subject.isdigit() or len(args.subject) != 2:
         ap.error("--subject must be a two-digit BIDS subject label, e.g. 01 or 07")
-    timing_qc = validate_input_manifest(args.work_root / "input-manifest.json")
+    timing_qc = validate_input_manifest(
+        args.work_root / "input-manifest.json", expected_subject=args.subject
+    )
     runs = [inspect_run(args.work_root / "EPIs" / str(r), r) for r in range(1, 5)]
 
     affines = [np.asarray(r["first_image"]["affine"], dtype=float) for r in runs]

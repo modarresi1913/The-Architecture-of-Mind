@@ -132,31 +132,35 @@ Before freeze, specify and lock:
 
 The original pipeline's six nuisance regressors and preprocessing steps must be checked against the verified source files and paper. If required source assets (for example, external contrast workbook) are unavailable, record the missing dependency and do not claim a reproduction of the original pipeline.
 
-### 6.1 Source-parameter preprocessing implementation (pilot)
+### 6.1 Source-parameter preprocessing implementation (two-subject pilots)
 
-An outcome-blind SPM12/Octave implementation has been added for a real-data sub-01 pilot:
+An outcome-blind SPM12/Octave implementation has now completed two real-subject feasibility pilots:
 
+- [sub-01 execution and QC report](../replication/results/IR1.2-SUB01-SPM12-PREPROCESSING-PILOT-EXECUTION-AND-QC-2026-12-20.md)
+- [sub-03 execution and QC report](../replication/results/IR1.2-SUB03-SPM12-PREPROCESSING-PILOT-EXECUTION-AND-QC-2026-12-22.md)
 - [Volume split and multiband timing validation](../replication/split_ds005684_sub01_for_spm.py)
-- [SPM12 preprocessing batch](../replication/spm_preprocess_sub01_octave.m)
+- [SPM12 preprocessing batch](../replication/spm_preprocess_subject_octave.m)
 - [Preprocessing/motion QC](../replication/qc_spm_preprocess_sub01.py)
-- [Outcome-blind design-with-motion screen](../replication/audit_ds005684_design_with_motion_sub01.py) (awaits the pilot's real motion files)
+- [Outcome-blind design-with-motion screen](../replication/audit_ds005684_design_with_motion_sub01.py)
 - [GitHub Actions workflow](../../.github/workflows/ds005684-spm12-octave-preprocessing-pilot.yml)
-- [Current pilot run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646)
+- [sub-01 workflow run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646)
+- [sub-03 workflow run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50866244783)
 
-The candidate settings are taken from the pinned upstream preprocessing script:
+Both runs completed successfully using SPM12 r7771 with the official Octave compatibility patch and the pinned ds005684 v1.0.1 source snapshot. Each processed four runs and retained volumes 31–862 (832 volumes/run). The sub-01 and sub-03 QC reports document output integrity, motion estimates, and design-with-motion screens. For sub-03, all 3,328 smoothed-volume payloads were checked, all four six-column motion files passed, and all eight 62-column event-plus-motion designs were full rank (condition number 161.13–330.04; zero rank failures). The sub-03 artifact ID is `17469808800`; its ZIP SHA-256 is `98b0ca6d62f480394a0defd5695827522c373cdd1a3b9bb5914a7704d09c8a66`.
 
-1. Retain volumes 31–862 after a single discard of volumes 1–30 (832 volumes/run).
-2. Realign all four runs together (SPM realign: quality 0.9, separation 4 mm, estimation FWHM 5 mm, register-to-mean, second-order estimation interpolation; reslice interpolation 4).
-3. Slice-time correct 45 slices at TR=1.0 s, TA=0.9777778 s, multiband-3 slice order, reference slice 1.
-4. Coregister the session-01 T1w to the run-01 mean EPI using normalized mutual information.
-5. Segment T1w with the SPM TPM six-tissue model and estimate deformation fields.
-6. Normalize T1/tissue maps to 1-mm MNI space and functional volumes to 2-mm MNI space using bounding box [-78, -112, -70] to [78, 76, 85].
-7. Smooth normalized functional images at 4-mm FWHM.
-8. Preserve the six realignment parameters per run for the GLM nuisance model; derive an anatomical mask from normalized GM+WM probability >0.1.
+These are two-subject feasibility pilots only. They do not establish cohort-wide preprocessing validity and do not authorize neural outcome analysis.
 
-The implementation currently normalizes the T1 and tissue maps and the functional runs; it omits the original script's additional normalized mean-EPI output because that image is not used by the proposed voxelwise GLM. This deviation is explicit and must remain documented.
+#### 6.1.1 Motion handling — proposed operational policy, not yet frozen
 
-SPM12 r7771 and the official Octave compatibility patch have installed and compiled successfully. The real sub-01 preprocessing stage is currently running; **no preprocessing QC pass is claimed until the workflow completes and the output checks pass**. This is a one-subject pilot, not full-cohort preprocessing. The six motion regressors have not yet been added to the 56-column event-design screen.
+The two pilot subjects must not be used to tune a threshold against neural outcomes. Carry the following policy into a dated protocol amendment and freeze it before any outcome inspection:
+
+1. **Primary model:** include the six SPM realignment parameters as nuisance regressors in every run; retain all otherwise eligible volumes. Do not exclude a participant solely because of pilot FD counts.
+2. **Sensitivity model:** flag Power FD >0.5 mm and expand each flagged time point by one adjacent volume before and after where available. Represent flagged volumes with run-specific censor/spike regressors rather than silently deleting rows. Recompute design rank and conditioning after adding these regressors.
+3. **Reporting:** report per-run and per-participant counts above 0.5 mm and 1.0 mm. The >1.0-mm count is descriptive, not an independently validated exclusion rule.
+4. **No outcome-guided tuning:** do not change thresholds, expansion window, or eligibility after inspecting betas, decoding, RSA, or group effects.
+5. **Participant exclusion:** no participant-level FD exclusion threshold is established by these pilots. Reconcile the paper's motion-based exclusions with the dataset and target estimand before freezing any such rule.
+
+**G6 remains BLOCKED** until the source-paper motion exclusion rule is reconciled, the policy is frozen in a versioned protocol, and the same preprocessing/QC/design screen is completed for every participant in the primary cohort. See the [sub-03 pilot report](../replication/results/IR1.2-SUB03-SPM12-PREPROCESSING-PILOT-EXECUTION-AND-QC-2026-12-22.md) for run-level evidence and limitations.
 
 ## 7. Decoding and validation
 
@@ -216,13 +220,13 @@ Any other analyses (univariate contrasts, alternative classifiers, alternative m
 | G3 Geometry | Full affine/qform/sform audit; primary cohort n=31 defined; four secondary participants excluded pending validated resampling | PASS FOR PRIMARY n=31; SECONDARY FOUR BLOCKED |
 | G4 Leakage | Train-only or independent mask; no test-run influence on feature selection/scaling/tuning | BLOCK |
 | G5 GLM design | Trial-level design rank/conditioning, event overlap and timing validated; no silent hard-coded assumptions | BLOCK |
-| G6 Confounds/preprocessing | Motion/nuisance/slice timing/normalization choices specified and justified; unavailable inputs documented | BLOCK or explicitly downgrade estimand |
+| G6 Confounds/preprocessing | Source-paper motion exclusions reconciled; motion policy frozen; preprocessing/QC and actual-motion design screen pass for every primary-cohort participant | BLOCK |
 | G7 Statistics | Exchangeability justified; permutation calibration and type-I simulations pass; Holm family locked | BLOCK |
 | G8 Software/tests | Reproducible environment; meaningful end-to-end tests pass; no tautological tests; independent code review | BLOCK |
 | G9 Preregistration freeze | Protocol, code, config, seeds, environment, manifest, and checksums committed before outcomes | BLOCK |
 | G10 Independent rerun plan | Clean-checkout reproduction procedure and independent reviewer identified | Required before REPLICATED status |
 
-**No primary neural run until G1–G9 pass.** G1 now passes for the pinned BOLD/event/source/T1w inputs, and G3 passes for the declared primary cohort n=31 only. G4–G9 remain open; the SPM preprocessing pilot and actual-motion design screen must pass before any neural outcome analysis. G10 is required before any claim of independent replication.
+**No primary neural run until G1–G9 pass.** G1 now passes for the pinned BOLD/event/source/T1w inputs, and G3 passes for the declared primary cohort n=31 only. The successful sub-01 and sub-03 pilots are feasibility evidence, not cohort clearance; G4–G9 remain open, including G6 pending cohort-wide QC and source-paper motion-rule reconciliation. G10 is required before any claim of independent replication.
 
 ## 12. Required test suite
 

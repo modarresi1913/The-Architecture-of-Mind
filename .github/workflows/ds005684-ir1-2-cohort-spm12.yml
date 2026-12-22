@@ -145,10 +145,10 @@ jobs:
     needs: [subject-preprocessing]
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout research repository
+      - name: Checkout immutable workflow-trigger commit
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Download subject evidence artifacts
         uses: actions/download-artifact@v4

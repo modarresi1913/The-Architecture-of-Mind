@@ -46,6 +46,50 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def validate_input_manifest(path: Path) -> dict:
+    """Fail closed unless all four runs use BIDS slice-1 timing in SPM."""
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing preprocessing input manifest: {path}")
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    runs = manifest.get("runs", [])
+    if len(runs) != 4:
+        raise ValueError(f"Expected four run timing records in {path}, found {len(runs)}")
+    records = []
+    for run_index, run_data in enumerate(runs, start=1):
+        timing = run_data.get("slice_timing", {})
+        times = timing.get("slice_timing_ms", [])
+        if len(times) != 45:
+            raise ValueError(f"Run {run_index}: expected 45 BIDS slice times, found {len(times)}")
+        try:
+            values = np.asarray(times, dtype=float)
+            reference = float(timing["spm_reference_time_ms"])
+            reference_index = int(timing["spm_reference_slice_index"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"Run {run_index}: incomplete or invalid SPM timing metadata") from exc
+        if not np.all(np.isfinite(values)) or not np.isfinite(reference):
+            raise ValueError(f"Run {run_index}: non-finite slice timing metadata")
+        if reference_index != 1:
+            raise ValueError(f"Run {run_index}: SPM reference slice must be 1")
+        if abs(reference - float(values[0])) > 1e-6:
+            raise ValueError(
+                f"Run {run_index}: SPM reference time {reference} ms does not equal "
+                f"BIDS slice-1 time {values[0]} ms"
+            )
+        records.append({
+            "run": run_index,
+            "reference_slice_index": reference_index,
+            "reference_time_ms": reference,
+            "bids_slice_1_time_ms": float(values[0]),
+        })
+    return {
+        "status": "PASS",
+        "manifest": str(path),
+        "runs_validated": len(records),
+        "reference_policy": "SPM reference slice 1 at its actual BIDS acquisition time",
+        "runs": records,
+    }
+
+
 def validate_image_header(path: Path) -> tuple[np.ndarray, dict]:
     """Open one image and validate its complete spatial header/grid."""
     img = nib.load(str(path))
@@ -187,6 +231,7 @@ def main() -> int:
     args = ap.parse_args()
     if not args.subject.isdigit() or len(args.subject) != 2:
         ap.error("--subject must be a two-digit BIDS subject label, e.g. 01 or 07")
+    timing_qc = validate_input_manifest(args.work_root / "input-manifest.json")
     runs = [inspect_run(args.work_root / "EPIs" / str(r), r) for r in range(1, 5)]
 
     affines = [np.asarray(r["first_image"]["affine"], dtype=float) for r in runs]
@@ -226,6 +271,7 @@ def main() -> int:
         "pipeline": "SPM12 r7771 patched for GNU Octave; independent execution of pinned source settings",
         "spm_preprocessing_script": SPM_PREPROCESSING_SCRIPT,
         "runs": runs,
+        "input_manifest_timing_qc": timing_qc,
         "anatomical_mask": {
             "file": str(mask_path),
             "shape": list(mask_img.shape),

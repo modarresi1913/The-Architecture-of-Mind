@@ -60,3 +60,14 @@ A fresh 31-subject outcome-blind cohort run [51045060838](https://github.com/mod
 5. Configure the Dropbox secret and complete a single-subject upload/download SHA-256 verification before claiming durable derivative storage.
 
 **No neural outcome has been inspected, and no confirmatory neural analysis has been run.**
+
+
+## Current execution queue and provenance guard
+
+At the latest live check:
+
+- Legacy cohort run [51043832227](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043832227): 4 subject jobs in progress (sub-01/03/04/05), 26 queued. It was triggered before the slice-timing correction. Its actual checkout must be verified from each uploaded `input-manifest.json`; do not accept its derivatives unless the recorded reference times equal each run's BIDS slice-1 timing.
+- Corrected cohort run [51045060838](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51045060838): still pending; no jobs returned yet.
+- Two legacy single-subject runs [51043831985](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043831985) and [51043846941](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043846941) remain in SPM preprocessing. They were started before the BIDS reference-slice correction and are not accepted as corrected evidence.
+
+The subject-selectable and Dropbox pilot workflows are now manual-dispatch only, preventing further push-triggered duplicate subject runs. The cohort workflow's future jobs are pinned to `${{ github.sha }}` for both preprocessing and aggregation checkouts; its push path filter no longer triggers on workflow-only edits. Step labels now correctly say BIDS-timing-corrected rather than source-matched. The existing queued/in-progress runs were created under earlier workflow definitions, so their manifests must be inspected before any output is accepted.

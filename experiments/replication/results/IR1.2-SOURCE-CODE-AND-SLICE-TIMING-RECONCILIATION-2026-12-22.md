@@ -75,7 +75,7 @@ The pinned BIDS events file for sub-01/run-01 contains 81 `Stim` and 81 `Eval` r
 
 IR1.2's current independent design correctly treats BIDS `Eval` as the reminder and models the rating period as a per-trial boxcar from `Stim+1.3 s` to `Eval-2.0 s`. This approximates the decision period but cannot separate the source model's `s_Judge` and `r_Slected` regressors because the exact selection onset is absent. The design is therefore a transparent independent approximation, not the original 40-condition model.
 
-The original source repository commit for code (version 1.0.0) contains the same four source files (two MATLAB files and two task scenarios); the pinned v1.0.1 snapshot contains no `Behavior.mat`, `Cond.mat`, or `regressors.xlsm`.
+The pinned v1.0.1 snapshot's complete `code/` directory contains only these four source files (two MATLAB files and two task scenarios); no `Behavior.mat`, `Cond.mat`, or `regressors.xlsm` is present.
 
 ## First-level GLM source availability
 

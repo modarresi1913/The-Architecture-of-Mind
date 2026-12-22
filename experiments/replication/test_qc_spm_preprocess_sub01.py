@@ -111,7 +111,11 @@ def _write_manifest(path, *, reference_delta_ms=0.0, reference_index=1, runs=4, 
                 "spm_reference_time_ms": times[0] + reference_delta_ms,
             }
         })
-    path.write_text(__import__("json").dumps({"subject": subject, "runs": run_records}), encoding="utf-8")
+    path.write_text(__import__("json").dumps({
+        "subject": subject,
+        "preprocessing_source_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+        "runs": run_records,
+    }), encoding="utf-8")
 
 
 def test_input_manifest_accepts_four_valid_bids_slice1_references(tmp_path):
@@ -148,4 +152,14 @@ def test_input_manifest_rejects_subject_identity_mismatch(tmp_path):
     path = tmp_path / "input-manifest.json"
     _write_manifest(path, subject="sub-03")
     with pytest.raises(ValueError, match="does not match requested sub-01"):
+        validate_input_manifest(path, expected_subject="01")
+
+
+def test_input_manifest_rejects_unpinned_dataset_source(tmp_path):
+    path = tmp_path / "input-manifest.json"
+    _write_manifest(path)
+    data = __import__("json").loads(path.read_text(encoding="utf-8"))
+    data["preprocessing_source_commit"] = "unverified"
+    path.write_text(__import__("json").dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="pinned OpenNeuro v1.0.1 source commit"):
         validate_input_manifest(path, expected_subject="01")

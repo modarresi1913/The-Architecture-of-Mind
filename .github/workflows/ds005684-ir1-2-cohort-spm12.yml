@@ -10,6 +10,7 @@ on:
       - "experiments/replication/test_qc_spm_preprocess_sub01.py"
       - "experiments/replication/audit_ds005684_design_with_motion_sub01.py"
       - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
+      - ".github/workflows/ds005684-ir1-2-cohort-spm12.yml"
   workflow_dispatch:
 
 permissions:

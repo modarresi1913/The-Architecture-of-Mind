@@ -23,6 +23,8 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y git-annex
+          git config --global user.name "Research Automation"
+          git config --global user.email "research-automation@example.invalid"
           python -m pip install "datalad==1.1.0"
           git-annex version
           datalad --version

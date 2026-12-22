@@ -19,6 +19,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://content.dropboxapi.com/2"
+RPC_API = "https://api.dropboxapi.com/2"
 CHUNK_SIZE = 8 * 1024 * 1024
 
 
@@ -37,6 +38,32 @@ def api_post(endpoint: str, data: bytes, token: str, arg: dict | None = None) ->
         detail = exc.read().decode("utf-8", errors="replace")[:2000]
         raise RuntimeError(f"Dropbox API {endpoint} failed ({exc.code}): {detail}") from exc
     return json.loads(payload) if payload else {}
+
+
+def ensure_dropbox_folder(token: str, path: str) -> None:
+    """Create the subject folder; accept only the exact existing-folder conflict."""
+    payload = json.dumps({"path": path, "autorename": False}, separators=(",", ":")).encode()
+    request = urllib.request.Request(
+        f"{RPC_API}/files/create_folder_v2",
+        data=payload,
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60):
+            return
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        # Dropbox reports an existing folder as a structured path/conflict/folder.
+        # Do not suppress file conflicts, permission errors, or other failures.
+        try:
+            error = json.loads(detail).get("error", {})
+            path_error = error.get("path", {})
+            if exc.code == 409 and path_error.get(".tag") == "conflict" and path_error.get("conflict", {}).get(".tag") == "folder":
+                return
+        except (ValueError, AttributeError):
+            pass
+        raise RuntimeError(f"Dropbox folder creation failed ({exc.code}): {detail[:1000]}") from exc
 
 
 class DropboxTarStream:
@@ -92,7 +119,7 @@ class DropboxTarStream:
                 "cursor": {"session_id": self.session_id, "offset": self.offset},
                 "commit": {
                     "path": self.destination,
-                    "mode": "overwrite",
+                    "mode": "add",
                     "autorename": False,
                     "mute": True,
                     "strict_conflict": True,
@@ -175,7 +202,9 @@ def main() -> int:
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     files.append(manifest_path)
 
-    destination = f"{args.destination_root.rstrip('/')}/sub-{args.subject}/sub-{args.subject}-ir12-derivatives.tar"
+    subject_folder = f"{args.destination_root.rstrip('/')}/sub-{args.subject}"
+    ensure_dropbox_folder(token, subject_folder)
+    destination = f"{subject_folder}/sub-{args.subject}-ir12-derivatives.tar"
     sink = DropboxTarStream(token, destination)
     with tarfile.open(fileobj=sink, mode="w|") as archive:
         for path in files:

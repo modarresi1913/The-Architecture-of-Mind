@@ -24,6 +24,12 @@ The deposited source's repeated `sliceOrder=[1,9,2,10,...,8]` pattern is a multi
 
 The BIDS sidecars' timing ranks match the source pattern, and slice 1 is acquired at 0 ms. IR1.2 now preserves the source's intended `referenceSlice=1` using the actual BIDS time of slice 1, while using the true BIDS per-slice timing vector. This is a documented correction, not literal replication of the source's erroneous rank-as-millisecond vector. The previous median-reference implementation is superseded.
 
+## Task-source and BIDS event reconciliation
+
+The two original task scenarios were retrieved, SHA-256 verified, and permanently archived in [commit cff5ba2](https://github.com/modarresi1913/The-Architecture-of-Mind/commit/cff5ba2). Their hashes are recorded in `reference/ds005684-v1.0.1/SOURCE_PROVENANCE.md`.
+
+The task code defines 82 trials/run: one unscored reference-color trial plus 81 scored trials (41 Report, 40 No_Report in CB1). CB1/CB2 counterbalance the circle/square mapping. It records separate evaluation-screen, first cursor movement, final selection, and reminder onsets. BIDS contains only 81 Stim and 81 Eval rows per run; in sub-01/run-01 the Eval-Stim interval median is 7.340678 s, consistent with the post-evaluation reminder after the 4-s decision window and 2-s ISI. The current 56-column independent design correctly treats Eval as reminder and approximates the rating period as a boxcar, but cannot recover the source model's separate selection-onset regressor.
+
 ## Motion review
 
 [Descriptive motion review](IR1.2-DESCRIPTIVE-MOTION-REVIEW-2026-12-22.md) remains valid for the 31-participant subset because FD is calculated from realignment parameters before slice-timing correction. Mean participant-level four-run FD is 0.2140 mm (sample SD 0.0565; median 0.2056). sub-09, sub-28, and sub-08 are descriptive high-motion flags, not automatic exclusions. The paper's four motion-exclusion identities/rule remain unresolved.

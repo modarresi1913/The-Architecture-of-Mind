@@ -58,6 +58,25 @@ This is **source-informed, BIDS-corrected preprocessing**, not literal reproduct
 
 The previous 31-subject cohort run and the in-progress sub-01 rerun used the median slice time (457.5 ms in sub-01 run 1). Those runs remain historical evidence for file integrity and realignment-derived motion summaries, but their derivatives are superseded for downstream neural analysis. A fresh 31-subject run is required with the corrected reference.
 
+## Retrieved task code and BIDS event reconciliation
+
+The two original task scenarios were also retrieved and permanently archived under `experiments/replication/reference/ds005684-v1.0.1/task/` in [commit cff5ba2](https://github.com/modarresi1913/The-Architecture-of-Mind/commit/cff5ba2). They were retrieved in [workflow run 51045756707](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51045756707); all four source-file SHA-256 checks passed.
+
+| Task source | SHA-256 |
+|---|---|
+| `task_0212_block1_CB1.sce` | `b30c56a230a20951697eaaf7cae1bf7f3ba417046507e0abec4bac7e3804119f` |
+| `task_0212_block1_CB2.sce` | `e9a5e1dfdb437f5eb14ecb1f9f6bd1ae78139314c52e2d4273656559a2015ae0` |
+
+Both scenarios specify 82 trials per run. Trial 1 is the unscored reference-color trial (color 9, `report=9999`); the remaining 81 trials comprise 41 Report and 40 No_Report trials in CB1. CB1 and CB2 have the same trial timing and sequence arrays; the meaningful difference is the counterbalanced circle/square mapping for Report versus No_Report.
+
+The task code defines a 300-ms target-color display, a 1-s post-color fixation, an evaluation/decision window capped at 4 s, a 2-s ISI, and a 300-ms after-evaluation reminder. It records distinct event timings for the evaluation screen (`ep_eval`), first cursor movement (`ep_sel_s`), final selection/response (`ep_sel_sr`), and reminder (`ep_afeval`).
+
+The pinned BIDS events file for sub-01/run-01 contains 81 `Stim` and 81 `Eval` rows. The paired `Eval - Stim` interval has median 7.340678 s (range 7.323949–7.400098 s), consistent with the task sequence's 0.3-s target + 1.0-s fixation + 4.0-s decision window + 2.0-s ISI. Thus BIDS `Eval` is consistent with the post-evaluation reminder (`trial_AfEval`), not the onset of the rating/judgment screen. The task source tracks `ep_eval` and selection onsets separately, but those participant-specific events are not represented in the BIDS `events.tsv`.
+
+IR1.2's current independent design correctly treats BIDS `Eval` as the reminder and models the rating period as a per-trial boxcar from `Stim+1.3 s` to `Eval-2.0 s`. This approximates the decision period but cannot separate the source model's `s_Judge` and `r_Slected` regressors because the exact selection onset is absent. The design is therefore a transparent independent approximation, not the original 40-condition model.
+
+The original source repository commit for code (version 1.0.0) contains the same four source files (two MATLAB files and two task scenarios); the pinned v1.0.1 snapshot contains no `Behavior.mat`, `Cond.mat`, or `regressors.xlsm`.
+
 ## First-level GLM source availability
 
 The recovered config constructs 20 event names per evaluation condition:

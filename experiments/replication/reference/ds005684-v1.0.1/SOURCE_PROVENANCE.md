@@ -1,8 +1,7 @@
 # Original ds005684 fMRI analysis source
 
 Retrieved unmodified from OpenNeuro ds005684 v1.0.1, pinned commit
-`87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`, under
-`code/fmri_analysis/` using Git-annex `s3-PUBLIC`.
+`87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0`, under `code/fmri_analysis/` and `code/task/` using Git-annex `s3-PUBLIC`.
 
 Dataset DOI: doi:10.18112/openneuro.ds005684.v1.0.1  
 Dataset license: CC0 (from the pinned dataset_description.json).

@@ -183,6 +183,17 @@ The earlier 31-participant cohort run used the median slice acquisition time (45
 
 The corrected preprocessing pipeline now uses the BIDS time for slice 1 as the SPM reference and includes regression tests for that behavior. A fresh 31-participant outcome-blind cohort run is required before any downstream model can use the corrected derivatives.
 
+
+### 6.1.3 Task-source and BIDS event reconciliation (2026-12-22)
+
+The pinned source dataset contains two task scenarios in addition to the two MATLAB preprocessing/configuration files. Both scenarios define 82 trials per run; trial 1 is an unscored reference-color trial (color 9), followed by 81 scored trials (41 Report, 40 No_Report in CB1). CB1/CB2 counterbalance the circle/square mapping but share the same trial timing.
+
+The task sequence defines a 300-ms target color, 1-s post-color fixation, an evaluation/decision period capped at 4 s, a 2-s ISI, and a 300-ms reminder. The task code separately records the evaluation-screen onset (`ep_eval`), first cursor movement (`ep_sel_s`), final selection (`ep_sel_sr`), and reminder onset (`ep_afeval`).
+
+BIDS `events.tsv` contains 81 `Stim` and 81 `Eval` rows per run. For sub-01/run-01, `Eval-Stim` has median 7.340678 s (range 7.323949–7.400098 s), consistent with the post-evaluation reminder after the 4-s decision window and 2-s ISI. Therefore IR1.2 interprets BIDS `Eval` as the reminder, not the evaluation-screen onset. The separate `ep_eval`, `ep_sel_s`, and `ep_sel_sr` timing values are not present in the BIDS event file.
+
+The independent IR1.2 design uses a per-trial decision-window boxcar from `Stim+1.3 s` to `Eval-2.0 s`. This is transparent and task-informed, but it merges the source configuration's separate `s_Judge` and `r_Slected` regressors because the participant-specific selection onset is unavailable. The exact source GLM remains unreconstructable without the missing `Behavior.mat`, `Cond.mat`, and external `regressors.xlsm` workbook.
+
 ## 7. Decoding and validation
 
 - Run-level condition beta patterns are labelled from the verified BIDS Stim color/report mapping, not inferred from filenames.

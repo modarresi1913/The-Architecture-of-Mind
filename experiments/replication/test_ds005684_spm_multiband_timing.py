@@ -34,7 +34,7 @@ def test_multiband_times_are_exported_as_45_spm_milliseconds(tmp_path):
     assert len(result["slice_timing_ms"]) == 45
     assert len(set(result["slice_timing_ms"])) == 15
     assert result["slice_timing_ms"][1] == pytest.approx(522.5)
-    assert result["spm_reference_time_ms"] == pytest.approx(457.5)
+    assert result["spm_reference_slice_index"] == 1\n    assert result["spm_reference_time_ms"] == pytest.approx(0.0)
 
 
 def test_rejects_wrong_number_of_multiband_time_groups(tmp_path):
@@ -62,7 +62,7 @@ def test_rejects_wrong_multiband_factor(tmp_path):
 def test_accepts_session_specific_slice_timing_without_reusing_run1_values(tmp_path):
     run1 = tmp_path / "run1.json"
     run2 = tmp_path / "run2.json"
-    shifted = [0.0 if x == 0 else x + 0.002 for x in TIMES]
+    shifted = [x + 0.002 for x in TIMES]
     write_sidecar(run1)
     write_sidecar(run2, times=shifted)
 
@@ -74,3 +74,10 @@ def test_accepts_session_specific_slice_timing_without_reusing_run1_values(tmp_p
         first["spm_reference_time_ms"] + 2.0
     )
     assert second["slice_timing_ranks_match_source"] is True
+
+
+def test_octave_preprocessor_uses_manifest_reference_slice_one():
+    source = Path(__file__).with_name("spm_preprocess_subject_octave.m").read_text(encoding="utf-8")
+    assert "run_reference_times(rr) = reference_time_ms;" in source
+    assert "spm_reference_slice_index" in source
+    assert "median(unique_times_ms)" not in source

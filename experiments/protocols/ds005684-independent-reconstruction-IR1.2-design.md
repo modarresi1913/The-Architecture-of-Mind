@@ -162,6 +162,27 @@ The two pilot subjects must not be used to tune a threshold against neural outco
 
 **G6 remains BLOCKED** until the source-paper motion exclusion rule is reconciled, the policy is frozen in a versioned protocol, and the same preprocessing/QC/design screen is completed for every participant in the primary cohort. See the [sub-03 pilot report](../replication/results/IR1.2-SUB03-SPM12-PREPROCESSING-PILOT-EXECUTION-AND-QC-2026-12-22.md) for run-level evidence and limitations.
 
+
+### 6.1.2 Retrieved source-code audit and multiband timing correction (2026-12-22)
+
+The exact pinned OpenNeuro v1.0.1 snapshot was queried through Git-annex and both deposited MATLAB files were retrieved from the public `s3-PUBLIC` remote:
+
+- `code/fmri_analysis/job_preprocess_ColSim_verXXXX.m` — SHA-256 `a0b8efeb57619c50ea01ef151acf3bc6470fa03bc2e08b12b8802d985919534c`.
+- `code/fmri_analysis/set_general_info_ColSim.m` — SHA-256 `79852e1b9cfa2a8c66817a37007b44d55c35393d25f606e548ca9bac2a3d119c`.
+- Retrieval and immutable artifact: [GitHub Actions run 51044386917](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51044386917), artifact `ds005684-v1.0.1-original-fmri-analysis-code`.
+
+The preprocessing script defines realignment, slice timing, T1 coregistration, six-tissue segmentation, normalization, and 4-mm smoothing. The companion configuration sets TR=1 s, 45 slices, 30 discarded volumes, EPI resampling at 2 mm, T1 resampling at 1 mm, and a reference slice index of 1.
+
+**Material source-code issue:** the deposited `sliceOrder` vector is `[1 9 2 10 3 11 4 12 5 13 6 14 7 15 8]` repeated three times. This is the multiband rank pattern, not a permutation of slice indices 1–45. In the pinned SPM12 r7771 implementation, `spm_slice_timing` treats any non-permutation vector as acquisition times in milliseconds. Thus the deposited vector is interpreted as values of only 1–15 ms, with `referenceSlice=1` interpreted as 1 ms. That is inconsistent with the pinned BIDS `SliceTiming` values, which span 0–915 ms.
+
+The BIDS timing arrays' rank order exactly matches the deposited rank pattern for all four sub-01 runs; the first slice is acquired at 0 ms. IR1.2 therefore uses the actual BIDS per-slice acquisition times in milliseconds and references slice 1 at its actual BIDS time (0 ms for the inspected runs). This preserves the source configuration's intended reference slice while correcting the deposited rank-as-time ambiguity. It is **source-informed and BIDS-corrected preprocessing, not literal reproduction of the deposited slice-timing input**. The original source-literal timing should remain documented as a sensitivity/forensic variant, not silently substituted for the physically documented BIDS timing.
+
+The earlier 31-participant cohort run used the median slice acquisition time (457.5 ms for sub-01 run 1) as reference. Its preprocessing-integrity checks and realignment-derived motion summaries remain historical evidence, but it is superseded for source-intent/BIDS-corrected preprocessing and must not feed downstream neural analysis. The currently running sub-01 rerun also uses the previous median-reference implementation and is likewise superseded; its eventual output is not eligible for the corrected cohort.
+
+**First-level source limitation:** `set_general_info_ColSim.m` defines 20 event types per evaluation condition (9 target colors, Judge, Selected, 9 reminder colors), yielding 40 condition names across Report/No_Report, and sets `Nnuisance=6`. It loads contrast names and weights from an external `regressors.xlsm` workbook (sheet `reg 20220126`, ranges C3:AP75 and B3:B75). That workbook and a separate first-level GLM estimation script are not present in the pinned dataset's `code/fmri_analysis` directory. Consequently, the exact original contrast matrix and exact first-level model cannot currently be reconstructed from deposited code alone. IR1.2's 56-column condition-level design remains an independent, explicitly different model; it must not be described as the authors' original GLM.
+
+The corrected preprocessing pipeline now uses the BIDS time for slice 1 as the SPM reference and includes regression tests for that behavior. A fresh 31-participant outcome-blind cohort run is required before any downstream model can use the corrected derivatives.
+
 ## 7. Decoding and validation
 
 - Run-level condition beta patterns are labelled from the verified BIDS Stim color/report mapping, not inferred from filenames.

@@ -71,7 +71,7 @@ def check_slice_timing(json_path: Path) -> dict:
         raise ValueError("Expected TR=1.0 s")
     if min(times) < 0 or max(times) >= tr:
         raise ValueError("SliceTiming values must lie within [0, TR)")
-    reference_time_ms = float(np.median(unique)) * 1000.0
+    # The deposited source config sets referenceSlice=1. Preserve that intent\n    # using the actual BIDS acquisition time of slice 1, not the median slice.\n    reference_time_ms = times[0] * 1000.0
     return {
         "tr_seconds": tr,
         "n_slices": len(times),
@@ -79,7 +79,7 @@ def check_slice_timing(json_path: Path) -> dict:
         "unique_slice_times_seconds": unique,
         "slice_timing_ms": [x * 1000.0 for x in times],
         "spm_input_mode": "per-slice acquisition times in milliseconds",
-        "spm_reference_time_ms": reference_time_ms,
+        "spm_reference_slice_index": 1,\n        "spm_reference_time_ms": reference_time_ms,
         "slice_timing_ranks_match_source": True,
     }
 

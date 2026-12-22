@@ -1,76 +1,56 @@
-# IR1.2 execution record — cohort QC, motion review, provenance correction, and storage/code retrieval
+# IR1.2 execution record — cohort QC, source-code retrieval, and BIDS timing correction
 
 **Observed:** 2026-12-22  
 **Branch:** `main`
 
-## Completed primary-cohort outcome-blind preprocessing/QC
+## Completed primary-cohort outcome-blind preprocessing/QC — historical run
 
-Primary cohort run [50970505021](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50970505021) completed successfully. The committed aggregate reports:
+Primary cohort run [50970505021](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50970505021) completed successfully and its aggregate reported 31/31 preprocessing QC PASS and 31/31 design screens PASS_SCREEN, with 103,136 smoothed volumes checked and zero rank failures.
 
-- 31/31 primary geometry-eligible participants with artifacts.
-- 31/31 preprocessing QC PASS.
-- 31/31 event-plus-motion design screens PASS_SCREEN.
-- 3,328 smoothed BOLD volumes checked per subject.
-- 8 event designs evaluated per subject; zero rank failures.
+**Critical qualification added after source-code retrieval:** that run used the median BIDS slice acquisition time as the SPM reference. The deposited source configuration specifies reference slice 1. The run's image-integrity and motion-QC observations remain historical, but those derivatives are superseded for source-intent/BIDS-corrected preprocessing and must not be used for downstream neural analysis.
 
-Scope is limited to preprocessing integrity and design feasibility. No first-level GLM, decoding, RSA, confirmatory neural analysis, or independent replication is claimed.
+## Original source-code retrieval and forensic finding
 
-## Descriptive motion review
+The two MATLAB files in the pinned OpenNeuro v1.0.1 `code/fmri_analysis` directory were retrieved successfully from Git-annex `s3-PUBLIC` and preserved as artifact in [run 51044386917](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51044386917):
 
-[IR1.2 descriptive motion review](IR1.2-DESCRIPTIVE-MOTION-REVIEW-2026-12-22.md) was added. Across the 31 geometry-eligible participants, the mean of four-run participant mean FD values is 0.2140 mm (sample SD 0.0565; median 0.2056). Highest descriptive values are sub-09 (0.3988 mm), sub-28 (0.3171 mm), and sub-08 (0.3000 mm). These are review flags only, not exclusions. The paper's four motion-exclusion identities and operational rule remain unresolved. The 31-person subset is not fully equivalent to the paper's all-35 summary.
+- `job_preprocess_ColSim_verXXXX.m`, SHA-256 `a0b8efeb57619c50ea01ef151acf3bc6470fa03bc2e08b12b8802d985919534c`.
+- `set_general_info_ColSim.m`, SHA-256 `79852e1b9cfa2a8c66817a37007b44d55c35393d25f606e548ca9bac2a3d119c`.
 
-## QC provenance correction and rerun
+The source config defines 40 event conditions (20 per Report/No_Report condition) and six nuisance motion regressors. It references an external `regressors.xlsm` workbook (sheet `reg 20220126`) for contrast names and weights. That workbook and a separate first-level GLM estimation script are absent from the pinned dataset's `code/fmri_analysis` directory. Exact reconstruction of the original contrast matrix is therefore not currently possible from the deposited source files.
 
-The QC JSON previously named a non-existent preprocessing script. The QC code now records the actual invoked path, `experiments/replication/spm_preprocess_subject_octave.m`, and a regression test asserts it.
+### Slice-timing issue discovered
 
-- Source correction commit: `03e7d5d53f4d517e35d4e532cf0082f9724d5cba`
-- Regression test commit: `d18e3128804877b9c3ddaf8b379df74dc7d10324`
-- The push triggered the existing subject-selectable preprocessing workflow, which defaults to sub-01 on push. Run [51043846941](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043846941) is currently in progress. At the latest observation, data retrieval, volume splitting/timing validation, and pinned SPM12 installation had passed; source-matched preprocessing was running. No new QC artifact was available yet.
+The deposited source's repeated `sliceOrder=[1,9,2,10,...,8]` pattern is a multiband rank vector, not a 1–45 slice-index permutation. The pinned SPM12 r7771 `spm_slice_timing` implementation interprets non-permutation vectors as per-slice times in milliseconds. Therefore, the deposited vector would be interpreted as only 1–15 ms, not the BIDS acquisition times of 0–915 ms.
 
-## OLS prototype CI
+The BIDS sidecars' timing ranks match the source pattern, and slice 1 is acquired at 0 ms. IR1.2 now preserves the source's intended `referenceSlice=1` using the actual BIDS time of slice 1, while using the true BIDS per-slice timing vector. This is a documented correction, not literal replication of the source's erroneous rank-as-millisecond vector. The previous median-reference implementation is superseded.
 
-The dedicated OLS prototype test workflow [50972062542](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50972062542) completed successfully. The code remains OLS-only, without SPM-equivalent temporal autocorrelation/ReML modelling and without a real-BOLD fit. It is not approved for confirmatory inference.
+## Motion review
 
-## Dropbox archive path and verification implementation
+[Descriptive motion review](IR1.2-DESCRIPTIVE-MOTION-REVIEW-2026-12-22.md) remains valid for the 31-participant subset because FD is calculated from realignment parameters before slice-timing correction. Mean participant-level four-run FD is 0.2140 mm (sample SD 0.0565; median 0.2056). sub-09, sub-28, and sub-08 are descriptive high-motion flags, not automatic exclusions. The paper's four motion-exclusion identities/rule remain unresolved.
 
-Dropbox folders exist:
+## Corrective implementation committed
 
-- `/IR1.2-ds005684`
-- `/IR1.2-ds005684/sub-03`
+- BIDS reference time is now the acquisition time of slice 1, not the median slice time.
+- The manifest records reference slice index 1 and its actual time.
+- Octave preprocessing validates and consumes that reference metadata.
+- Regression tests assert first-slice reference behavior and run-specific reference timing.
+- The subject-selectable preprocessing workflow is manual-dispatch only, preventing a duplicate sub-01 push run. The 31-subject cohort workflow remains the push-triggered validation path.
 
-The streaming uploader `experiments/replication/upload_ir12_subject_to_dropbox.py` now:
-- creates a subject folder if needed;
-- streams tar data through 8-MiB Dropbox upload-session chunks;
-- hashes each source file into a manifest;
-- uses add mode to avoid overwriting an existing archive;
-- downloads the committed archive and verifies byte count and SHA-256 against the upload stream.
+A fresh 31-subject outcome-blind cohort run is triggered by the corrected split/timing and SPM preprocessing code. Its result must be inspected before downstream GLM work.
 
-Uploader tests passed in GitHub Actions run [51043693269](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043693269). These are mocked API tests, not a live Dropbox data transfer.
+## Other validation and storage status
 
-A manual single-subject archive workflow is present and active:
-`.github/workflows/ir12-dropbox-single-subject-pilot.yml`.
-It runs only by manual dispatch and requires the repository Actions secret `DROPBOX_ACCESS_TOKEN`. That secret has not been configured by ChatGPT; no token has been requested in plaintext or committed. Therefore no BOLD derivatives have yet been uploaded to Dropbox.
+- OLS prototype CI [50972062542](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50972062542): success; OLS remains non-confirmatory and lacks SPM-equivalent temporal autocorrelation/ReML.
+- Dropbox uploader tests [51043693269](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043693269): success, including mocked upload-session and download-hash verification.
+- Dropbox folders `/IR1.2-ds005684` and `/IR1.2-ds005684/sub-03` exist, but no BOLD derivatives have been uploaded.
+- The manual Dropbox archive workflow requires the GitHub Actions secret `DROPBOX_ACCESS_TOKEN`; it has not been configured. No credentials were requested in plaintext or committed.
 
-## Original authors' source-code retrieval
+## Next gates
 
-The pinned OpenNeuro v1.0.1 Git tree contains two Git-annex symlink entries under `code/fmri_analysis`:
-- `job_preprocess_ColSim_verXXXX.m`
-- `set_general_info_ColSim.m`
+1. Inspect the new corrected 31-subject cohort run and verify the per-run reference times in the input manifests.
+2. Preserve the source-literal timing vector as a forensic sensitivity variant; do not silently treat it as physical BIDS timing.
+3. Reconcile or explicitly declare unavailable the original contrast workbook; do not claim exact reproduction of original first-level contrasts.
+4. Implement a validated SPM12 first-level estimation model with temporal autocorrelation handling and clearly separate it from the unavailable original contrast model.
+5. Configure the Dropbox secret and complete a single-subject upload/download SHA-256 verification before claiming durable derivative storage.
 
-The git-annex branch identifies the public `s3-PUBLIC` remote (bucket `openneuro.org`, prefix `ds005684/`). In the second retrieval attempt, DataLad successfully reported `get(ok)` for both original MATLAB scripts. That run failed only because the workflow incorrectly asserted that materialized annex files must not remain symlinks. The check has been corrected to dereference/copy the files into a normal staging directory before artifact upload.
-
-- Retrieval workflow: `.github/workflows/ir12-retrieve-source-analysis-code.yml`
-- Corrected retry: [51044386917](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51044386917)
-- Latest observation: exact snapshot installation completed; retrieval, script printing, and artifact preservation are still pending.
-
-Do not design or claim the authors' GLM until these scripts have been inspected and reconciled with the independent event design. The code retrieval workflow is intended to expose the source files and their SHA-256 hashes for that comparison.
-
-## Immediate next gates
-
-1. Complete and inspect the original source-code retrieval artifact and logs; reconcile the original preprocessing and any analysis configuration with IR1.2.
-2. Finish the sub-01 provenance-corrected rerun and verify the QC JSON contains the correct script path.
-3. Configure the least-privilege Dropbox app/token in GitHub Actions secrets; then run the manual sub-03 archive pilot and verify the downloaded archive SHA-256. No BOLD transfer is claimed before that succeeds.
-4. Freeze motion policy only after the source-paper exclusions are either identified or explicitly declared irreproducible from public methods. No threshold may be tuned against neural outcomes.
-5. Implement a validated SPM12 first-level estimation path (including temporal autocorrelation handling) and test against source-derived settings plus synthetic/reference data before real-cohort inference.
-
-**Current scientific boundary:** no neural outcome has been inspected, and no confirmatory neural analysis has been run.
+**No neural outcome has been inspected, and no confirmatory neural analysis has been run.**

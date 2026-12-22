@@ -1,19 +1,6 @@
 name: ds005684 SPM12 Octave preprocessing (subject-selectable)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/ds005684-spm12-octave-preprocessing-pilot.yml"
-      - "experiments/replication/split_ds005684_sub01_for_spm.py"
-      - "experiments/replication/spm_preprocess_sub01_octave.m"
-      - "experiments/replication/spm_preprocess_subject_octave.m"
-      - "experiments/replication/qc_spm_preprocess_sub01.py"
-      - "experiments/replication/audit_ds005684_design_with_motion_sub01.py"
-      - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
-      - "experiments/replication/test_ds005684_spm_multiband_timing.py"
-      - "experiments/replication/test_qc_spm_preprocess_sub01.py"
-      - "experiments/replication/README.md"
   workflow_dispatch:
     inputs:
       subject:

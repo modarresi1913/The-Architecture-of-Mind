@@ -39,7 +39,9 @@ if numel(manifest.runs) ~= n_runs
 end
 % Keep each session's measured BIDS timing independently. The four
 % sessions share the same multiband rank order but not identical timing values.
-% Do not transfer run-1 timing or reference time to the other sessions.
+% The deposited source config sets referenceSlice=1. In BIDS time-vector mode,
+% preserve that intent by referencing the actual acquisition time of slice 1.
+% Do not substitute the median slice time or transfer run-1 timing to other runs.
 run_slice_orders = cell(1, n_runs);
 run_reference_times = zeros(1, n_runs);
 for rr = 1:n_runs
@@ -58,8 +60,16 @@ for rr = 1:n_runs
     if any(candidate < 0 | candidate >= tr * 1000)
         error('Run %d: BIDS slice acquisition times must lie within [0, TR) in ms.', rr);
     end
+    if ~isfield(manifest.runs(rr).slice_timing, 'spm_reference_slice_index') || ...
+            double(manifest.runs(rr).slice_timing.spm_reference_slice_index) ~= 1
+        error('Run %d: manifest must identify source reference slice 1.', rr);
+    end
+    reference_time_ms = double(manifest.runs(rr).slice_timing.spm_reference_time_ms);
+    if abs(reference_time_ms - candidate(1)) > 1e-8
+        error('Run %d: reference time must equal BIDS SliceTiming for slice 1.', rr);
+    end
     run_slice_orders{rr} = candidate;
-    run_reference_times(rr) = median(unique_times_ms);
+    run_reference_times(rr) = reference_time_ms;
 end
 % TA is used by SPM's batch wrapper to reconstruct TR; in time-vector mode,
 % the per-slice timing values above determine the actual shifts.

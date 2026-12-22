@@ -47,18 +47,20 @@ jobs:
         run: |
           set -euo pipefail
           datalad -C ds005684 get --jobs 2 -- code/fmri_analysis
-          find ds005684/code/fmri_analysis -maxdepth 2 -type f -print
+          find -L ds005684/code/fmri_analysis -maxdepth 2 -type f -print
           test -s ds005684/code/fmri_analysis/job_preprocess_ColSim_verXXXX.m
           test -s ds005684/code/fmri_analysis/set_general_info_ColSim.m
-          test ! -L ds005684/code/fmri_analysis/job_preprocess_ColSim_verXXXX.m
-          test ! -L ds005684/code/fmri_analysis/set_general_info_ColSim.m
+          mkdir -p retrieved-source-code
+          cp -L ds005684/code/fmri_analysis/*.m retrieved-source-code/
+          test -s retrieved-source-code/job_preprocess_ColSim_verXXXX.m
+          test -s retrieved-source-code/set_general_info_ColSim.m
           sha256sum ds005684/code/fmri_analysis/*.m
 
       - name: Print source scripts for reproducible inspection
         run: |
           python - <<'PY'
           from pathlib import Path
-          root=Path("ds005684/code/fmri_analysis")
+          root=Path("retrieved-source-code")
           for path in sorted(root.glob("*.m")):
               print(f"\n===== BEGIN {path.name} =====")
               print(path.read_text(encoding="utf-8",errors="replace"))
@@ -70,7 +72,7 @@ jobs:
         with:
           name: ds005684-v1.0.1-original-fmri-analysis-code
           path: |
-            ds005684/code/fmri_analysis/
+            retrieved-source-code/
             ds005684/dataset_description.json
           if-no-files-found: error
           retention-days: 90

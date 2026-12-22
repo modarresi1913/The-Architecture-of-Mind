@@ -1,5 +1,5 @@
-9a69d66ecd3863a0e007a3a303abbc17cb0fb03bc2ac01e1d68cbde3aff026dc  experiments/replication/results/ir1_2_spm12_cohort/cohort-preprocessing-qc-register.csv
-a6e325dce05bd36e0686fb30a33707d92277ecfdf21e13853588cb1dc6edf43d  experiments/replication/results/ir1_2_spm12_cohort/cohort-preprocessing-qc-summary.json
+6a555937f11dde3a1df99a8e00d15be564ec3fdb249a4684acc000af1fc712ce  experiments/replication/results/ir1_2_spm12_cohort/cohort-preprocessing-qc-register.csv
+de5b092448fa171dfb61852c38e0b942c11da52e4489cad05eb2ebcba9b43e39  experiments/replication/results/ir1_2_spm12_cohort/cohort-preprocessing-qc-summary.json
 27ff39f4fa9c61350976466e3b49a018d6324dc594f34f9470dc3c92a6b60317  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/EPIs/1/rp_0031.txt
 ff5786f46371a3e5cc922c52aa684f8f060add6961288a3937086dfea022462c  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/EPIs/2/rp_0031.txt
 79184203eaa77c83b2dfca2acf6d843ac1e6161792a6bc162917fb840b8f4922  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -8,7 +8,7 @@ d3f0120b8c8348ed3577e01ccd7f1ebeb78ae28b4c0da3071b5b323d7599a9a6  experiments/re
 a672d4f5fc5659a8f097dde6409ad25c50ec83e4a71aa26f013ae9dba79abeab  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/design-with-motion/sub-01-design-with-motion.csv
 9671979a879eb50202e84a315f42f96efae3736ae59bc581bc48a9042ba6cce5  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/input-manifest.json
 85e9bffd22876aef48ce439efaabffd619e66dc75eb9cd2a15996bda3e2e92c6  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/preprocessing-qc.json
-ee0a65165fb5e9c86f821e1ce5fc1ac64721ae4cf84d46328f869f4238c55ab2  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/spm-preprocessing.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-01/cohort-artifacts/ds005684-sub-01-spm12-cohort-qc/spm-preprocessing.log
 b40f9033fc43dcee88bee015c8aa7255a178045a88de475e5dca74622dd04839  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/EPIs/1/rp_0031.txt
 7f530238bf3143ebbf123633011fc3014cf8cec4a75f2d987d028dbd369263d2  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/EPIs/2/rp_0031.txt
 0084b59f5bf25b1336a0f89f1e89eba5a89c241d18031cdab681925f16bda3d4  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -17,7 +17,7 @@ b40f9033fc43dcee88bee015c8aa7255a178045a88de475e5dca74622dd04839  experiments/re
 54f745ea1a60191fc45b2b63be297a38d00f227de719df92495977d7a2a3fcdc  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/design-with-motion/sub-03-design-with-motion.csv
 835a59892b54c96a2d3a684692c444e9658d7def92396595938d782582a370b8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/input-manifest.json
 f8ec34888203c954db3646b495748c1750c95ae632e3a7ba81c82354d0bef905  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/preprocessing-qc.json
-d3421263cd1d700dee461df687b08778aa68cfeb1d1dc075b03ec64178d03f0a  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/spm-preprocessing.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-03/cohort-artifacts/ds005684-sub-03-spm12-cohort-qc/spm-preprocessing.log
 fb5b117ecc59d595940c8c7563a38ed9469c5d7fd20dd5d1ac0b24032ea4ab1e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/EPIs/1/rp_0031.txt
 84631e711b4e5b7e295fc0a8f76b4cb6967c90d9750f3de9600e4ebdaf66f806  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/EPIs/2/rp_0031.txt
 b56c94733ec8a7b6b6476ef9565ecb45d87858724a884e1f16d8298ffaf4ef79  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -26,16 +26,16 @@ fd00587a4366c71c764cd092dbf4ce3716c93799eccc0a192a051126cf31df2b  experiments/re
 a474eb4743e78f781ca14758a6301c3410d9fbe780fd1e4eeb591a7f6ed64ec7  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/design-with-motion/sub-04-design-with-motion.csv
 8aa8f2275fc7fc77772201783b6d13e2cdac537e1b6fbee8c98feb360d57f031  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/input-manifest.json
 185838afb499fd977edbef4d5a3ee58fa8b5124275536186a6750163ec99f45c  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/preprocessing-qc.json
-885d39ef848e86349b4635d1bc02abf4ac0ec1b3f57c8152c6edf8b5cc657a57  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/spm-preprocessing.log
-90a7bdb4c53bfbe525c622b53294b6bdad2a8f89e0b1136e43b56e72142866ce  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/1/rp_0031.txt
-cfef692c55513515106df65afe13733f7cd4844c3cfa154c96a16b0577da7183  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/2/rp_0031.txt
-13591e4d30a86976e77e791df290ba22e5b2da8ccbf0c4bdfb80ee6d1b87e50e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/3/rp_0031.txt
-ae0a92d4ebaba077e6faa32f6b8eebc5209a21bf8c08ba8d6de9dcbcddc49f66  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/4/rp_0031.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-04/cohort-artifacts/ds005684-sub-04-spm12-cohort-qc/spm-preprocessing.log
+e9d058c67c6abc14da30f704f1d68a1488f57cfffb7b755866281242b4fff7eb  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/1/rp_0031.txt
+5469297f501ccc68904bec4031516567031dfbe01e0a029da5519fd1844d8e7e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/2/rp_0031.txt
+5e667b84c1305ef3877b42392bb7a2a3c56ae853fb7c50f6c9fa13dd2220d879  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/3/rp_0031.txt
+a49224933b4203f9901e690b2a6c26ba153118850ce95f4453ce5388e5e4d9ca  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/EPIs/4/rp_0031.txt
 636de502cacd2b2b0fd59d6d824f267f97d34d015877b257b15eee339510f3eb  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/design-with-motion/sub-05-design-with-motion-summary.json
 2264d2b5d781f60d9f05a130b3ae32c6b9a6a6839f2f8f958ab14ba778a1bc31  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/design-with-motion/sub-05-design-with-motion.csv
 458c70184fd0d29f413c872f0481e0992ad7d1b88a7d2cf59c6cf0f1fa9d83bd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/input-manifest.json
 2d5afff5e104e46104802922041e9a0094f1ee1b00e663b09c8b6fc236d2bbca  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/preprocessing-qc.json
-140f0c02a40f893f7e26a50937301d7dcdb5df9780798984d295a7fa7bcc240f  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/spm-preprocessing.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-05/cohort-artifacts/ds005684-sub-05-spm12-cohort-qc/spm-preprocessing.log
 f1c00e3e726708b011f8a53aff80c0892b9d375aed4b034aea45f908a848fde7  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-07/cohort-artifacts/ds005684-sub-07-spm12-cohort-qc/EPIs/1/rp_0031.txt
 439deb4d3d374599fcfbb965c37f20d930cac5c34dd751b92848c5cf17316616  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-07/cohort-artifacts/ds005684-sub-07-spm12-cohort-qc/EPIs/2/rp_0031.txt
 fefc2118a208688426a1a59b2bdfac46aa0410e4b116d250af1696185bfbebda  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-07/cohort-artifacts/ds005684-sub-07-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -44,7 +44,6 @@ fefc2118a208688426a1a59b2bdfac46aa0410e4b116d250af1696185bfbebda  experiments/re
 c6b6542b4f3050fcffec716a3cf5b81513f9d50d26291fbab9c47f91b027244b  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-07/cohort-artifacts/ds005684-sub-07-spm12-cohort-qc/design-with-motion/sub-07-design-with-motion.csv
 7c787b031ae64af87ddf2de152610925c3dd779cb121478ab3377edd9276f129  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-07/cohort-artifacts/ds005684-sub-07-spm12-cohort-qc/input-manifest.json
 bffad34de33100508cbcfe99e5b675075e3fe47791b05411377860d2198e2573  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-07/cohort-artifacts/ds005684-sub-07-spm12-cohort-qc/preprocessing-qc.json
-f73d55bf9b43ac9f1d6361e542b154b9a6cfcda0dacb77b9221d42b9aca51841  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-07/cohort-artifacts/ds005684-sub-07-spm12-cohort-qc/spm-preprocessing.log
 44f32c1fe267ecb009fe3776e5e7a0560f53fc66726f6526bcf9b44982deae45  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-08/cohort-artifacts/ds005684-sub-08-spm12-cohort-qc/EPIs/1/rp_0031.txt
 4c126c1173e32e28ad67d9c914c1468a8efa71d434f156321a63c5730c8c59b3  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-08/cohort-artifacts/ds005684-sub-08-spm12-cohort-qc/EPIs/2/rp_0031.txt
 2755b5b66f0db805ce3daf7439a605b859f84cc2a3c83467ba39fb12ff1f2e6e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-08/cohort-artifacts/ds005684-sub-08-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -53,7 +52,6 @@ c6fb97e294b3ec687600679dd97c10a3f0a7d70223307c48e9a0e67f325df2d8  experiments/re
 66ea69107da6f077a0dabe0fe5f922b4df6113b67567f9d931adca242eac231c  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-08/cohort-artifacts/ds005684-sub-08-spm12-cohort-qc/design-with-motion/sub-08-design-with-motion.csv
 e5759530adfdad2f8a8b2413243430b5f574f68f7e4c74e3bfa6a01bf57717e9  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-08/cohort-artifacts/ds005684-sub-08-spm12-cohort-qc/input-manifest.json
 67fd04416230e3dbc8e11d56d685a7bd8ebcdf4aff54c9e71a9119d62cfd968a  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-08/cohort-artifacts/ds005684-sub-08-spm12-cohort-qc/preprocessing-qc.json
-b8fae5bda13f5b62988fff927b02ff046194ba778cc7fbf9018cebda9099f5c8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-08/cohort-artifacts/ds005684-sub-08-spm12-cohort-qc/spm-preprocessing.log
 e02fe40c35590846e5ceece05402eabe9b29cef70ace1651f9da1c65e713cc2f  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-09/cohort-artifacts/ds005684-sub-09-spm12-cohort-qc/EPIs/1/rp_0031.txt
 e90a43a830d55cb4a551e21cd58e3f0f331778be6cacea930e17db61937bf9aa  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-09/cohort-artifacts/ds005684-sub-09-spm12-cohort-qc/EPIs/2/rp_0031.txt
 b4133badd9aacccab3503f1e17a3ac2df92edc6d55b6db71490c14d4e5357198  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-09/cohort-artifacts/ds005684-sub-09-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -62,7 +60,6 @@ c2646a8d87e0382f211791d5ce6697a6fdf3cbf3969832f0b6f578b6f051c6b3  experiments/re
 2e0074eb0bf12f4dc2987a6eff29170ed03f40d10a22bb6658397cb4841c1f10  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-09/cohort-artifacts/ds005684-sub-09-spm12-cohort-qc/design-with-motion/sub-09-design-with-motion.csv
 6e950c0e9baa059ab6ed9579be39cc81d36fba322aa1c364c1c2592bfc28d12f  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-09/cohort-artifacts/ds005684-sub-09-spm12-cohort-qc/input-manifest.json
 dee13a9553008dae1c5dc0995d0cc87e511fa5b40a101074d012944ec943e7a4  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-09/cohort-artifacts/ds005684-sub-09-spm12-cohort-qc/preprocessing-qc.json
-5f9b0687cdbb2af5a478da006c00518a49f05d2c9db1edef869476632dbe81bd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-09/cohort-artifacts/ds005684-sub-09-spm12-cohort-qc/spm-preprocessing.log
 72e88cb4133f9c1a44ece521437b82c25876bee74a64f653b18918dbb5dba401  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-10/cohort-artifacts/ds005684-sub-10-spm12-cohort-qc/EPIs/1/rp_0031.txt
 cdc776469f55c76ed04af51f59e6666cf08f93bc951c9f9e05f7184adff731a3  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-10/cohort-artifacts/ds005684-sub-10-spm12-cohort-qc/EPIs/2/rp_0031.txt
 7b4ae1f2187ea1b2ecba0d74ddec8b52d7a0f2595f7aafdb3fa5452ac0772fd3  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-10/cohort-artifacts/ds005684-sub-10-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -71,7 +68,6 @@ cdc776469f55c76ed04af51f59e6666cf08f93bc951c9f9e05f7184adff731a3  experiments/re
 2162c0377b1444de8bc4cb1b69053d70fb8e22fc6658d1c73b62e12738a6ad41  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-10/cohort-artifacts/ds005684-sub-10-spm12-cohort-qc/design-with-motion/sub-10-design-with-motion.csv
 9eba7196f755525a3ab1e3c711f4a4938aa2e08bfa8094044838ab4cdef3dbc1  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-10/cohort-artifacts/ds005684-sub-10-spm12-cohort-qc/input-manifest.json
 fba04e9258b28831d86804ebfeca2cd740f2953a0d8aa14522f4eef2dd15ab3a  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-10/cohort-artifacts/ds005684-sub-10-spm12-cohort-qc/preprocessing-qc.json
-e667e6d5cb7d0618036307777ec1d97c2706151d7aea28f8814a99af23999512  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-10/cohort-artifacts/ds005684-sub-10-spm12-cohort-qc/spm-preprocessing.log
 3b79f244ab95f90954514a66ec251298b343938b55439b0998695349bdc32ab6  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-11/cohort-artifacts/ds005684-sub-11-spm12-cohort-qc/EPIs/1/rp_0031.txt
 9d0815f57409c96d5879670ee991f3aa95bbe29bbb0f1f421b81b0cffa101bac  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-11/cohort-artifacts/ds005684-sub-11-spm12-cohort-qc/EPIs/2/rp_0031.txt
 268da6b49582a24f53d219ed90404da505c7d34edd108292d9d853224fba53a9  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-11/cohort-artifacts/ds005684-sub-11-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -80,7 +76,6 @@ f4918fd2837979ab696417334986720cea3b182f07f9dd34d7d596218df66d3c  experiments/re
 2b089aec2c7780cc1586a3aada3baed3713ae5b0cb67063fc8a6b67d319f7210  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-11/cohort-artifacts/ds005684-sub-11-spm12-cohort-qc/design-with-motion/sub-11-design-with-motion.csv
 fcb5ebe6d34cc1659d3236a7a1c25f198ff239eaf7cfbdd21437268a91deba7f  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-11/cohort-artifacts/ds005684-sub-11-spm12-cohort-qc/input-manifest.json
 ebd57daeac46fa84fdbe0385ab5a531e574c75b3b2ee631d30ff6c961e9c4877  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-11/cohort-artifacts/ds005684-sub-11-spm12-cohort-qc/preprocessing-qc.json
-49fc1730ce5b36c2e27db375aa073f28a6192c05732dd5b294be1cdef4bafaf1  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-11/cohort-artifacts/ds005684-sub-11-spm12-cohort-qc/spm-preprocessing.log
 774da972389529f27436640fe2b7a900213486f174d473658a4252e06e6b857b  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-12/cohort-artifacts/ds005684-sub-12-spm12-cohort-qc/EPIs/1/rp_0031.txt
 d7666599272a870d6959c7e13ee6b4d428f48044f64499a04ebe15e60de54c0a  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-12/cohort-artifacts/ds005684-sub-12-spm12-cohort-qc/EPIs/2/rp_0031.txt
 e5d980267aea48fdacf3cba1725a29747a76fb33a6b11f12b2b1cd9a41e472b4  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-12/cohort-artifacts/ds005684-sub-12-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -89,7 +84,6 @@ e5d980267aea48fdacf3cba1725a29747a76fb33a6b11f12b2b1cd9a41e472b4  experiments/re
 d46707f233d6b9019feb5cd4779dab61e085ea989503ea1a466e4bfb3cddb884  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-12/cohort-artifacts/ds005684-sub-12-spm12-cohort-qc/design-with-motion/sub-12-design-with-motion.csv
 debad86e58d98842f658b92ea89e1a936f9b5088e68d014c61c8017ad22a7b76  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-12/cohort-artifacts/ds005684-sub-12-spm12-cohort-qc/input-manifest.json
 43429dd9ee96142ff8f19275b86688db0f2d4db6c91681e8b7c38d549324bc94  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-12/cohort-artifacts/ds005684-sub-12-spm12-cohort-qc/preprocessing-qc.json
-795f76db7021d0e76d619f51fda7e4f2f2208d0ae8f39aac778ef1bd04313a60  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-12/cohort-artifacts/ds005684-sub-12-spm12-cohort-qc/spm-preprocessing.log
 a6ae311251321123b85c27a04fe0d7ce062e7506f16bcb6e8038628cfdb69fc6  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-14/cohort-artifacts/ds005684-sub-14-spm12-cohort-qc/EPIs/1/rp_0031.txt
 7364480ea611a8d21e7b481f0258e4264c3745eb9155caa02bd758c6b8b59a96  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-14/cohort-artifacts/ds005684-sub-14-spm12-cohort-qc/EPIs/2/rp_0031.txt
 871b59b52c9aa37f9efede68545aebf419b48f02745643b018e05790b14b3b24  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-14/cohort-artifacts/ds005684-sub-14-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -98,7 +92,6 @@ f59b94c43f95c96f58e5e20cad5842011c17416335820bc98b73e5ccdaf43eaf  experiments/re
 1139939ac00950b5869ed070db9390fe8bc0d6cbbe7bcca3878bc166f34cebd2  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-14/cohort-artifacts/ds005684-sub-14-spm12-cohort-qc/design-with-motion/sub-14-design-with-motion.csv
 b34826d59fd7ca0a2c6266082be2b0ab779b33471ed9feb829f5275abe1b6498  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-14/cohort-artifacts/ds005684-sub-14-spm12-cohort-qc/input-manifest.json
 24b26a368e243356f7610ca704efeb955fcde3b219927ae48f524817bff7a13d  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-14/cohort-artifacts/ds005684-sub-14-spm12-cohort-qc/preprocessing-qc.json
-7c29f43a86c96b48a6dbe4109974e7c05ac34c6ec501e885d3544dcb92aa69a7  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-14/cohort-artifacts/ds005684-sub-14-spm12-cohort-qc/spm-preprocessing.log
 15e2ca008539a8db3ada73dd8abc94ebe820a328100bf92633c20b15d3a10bcd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-15/cohort-artifacts/ds005684-sub-15-spm12-cohort-qc/EPIs/1/rp_0031.txt
 2c9b9b922e07a70c8d57fcfe992fda933a0b9eb0a4801c8706465b527f01e691  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-15/cohort-artifacts/ds005684-sub-15-spm12-cohort-qc/EPIs/2/rp_0031.txt
 63feba6b843201a7f3339819753341e847a03d76ccbbe96f503d1829a8d765ae  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-15/cohort-artifacts/ds005684-sub-15-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -107,7 +100,6 @@ b34826d59fd7ca0a2c6266082be2b0ab779b33471ed9feb829f5275abe1b6498  experiments/re
 08fa6d87bcafca931430fa114e7d0b62706765b758906d6a60526b988ae551e5  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-15/cohort-artifacts/ds005684-sub-15-spm12-cohort-qc/design-with-motion/sub-15-design-with-motion.csv
 a9221a4b7d7dcffca2bd964ebc21f0fa130305f5a3203a87c07f2f709c1480d9  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-15/cohort-artifacts/ds005684-sub-15-spm12-cohort-qc/input-manifest.json
 300db1d70741b47384de633b05a6a104a44c2b0686ca0813bb15b9aaa2c91e49  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-15/cohort-artifacts/ds005684-sub-15-spm12-cohort-qc/preprocessing-qc.json
-cfbd93930263c33a88f9f45bd25cb08d28f46b2c6893780a05d2b5faddf0a604  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-15/cohort-artifacts/ds005684-sub-15-spm12-cohort-qc/spm-preprocessing.log
 148974acc703dd97b2aea50b36b59a6c1fd34cac7175d46b9137c7a5062a78d6  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-16/cohort-artifacts/ds005684-sub-16-spm12-cohort-qc/EPIs/1/rp_0031.txt
 d2de71239bc28ac5f71872c43a719ddeeef0ecef352a9f7ea4be33f473c2bbf6  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-16/cohort-artifacts/ds005684-sub-16-spm12-cohort-qc/EPIs/2/rp_0031.txt
 53f7d40e866d09d1761e31b6d2fd04627f947f74a703798c8b321349bee75ca9  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-16/cohort-artifacts/ds005684-sub-16-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -116,7 +108,6 @@ d2de71239bc28ac5f71872c43a719ddeeef0ecef352a9f7ea4be33f473c2bbf6  experiments/re
 def33b62dd557b6ee824eeb6b8b42d3a9d389fcefeadfe6667e9621ede3bf7fb  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-16/cohort-artifacts/ds005684-sub-16-spm12-cohort-qc/design-with-motion/sub-16-design-with-motion.csv
 b34ce016893bf645c93fc00e921c01dab8a739e97c51c4fec18e367817375720  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-16/cohort-artifacts/ds005684-sub-16-spm12-cohort-qc/input-manifest.json
 98f20b1460785b283d9eb3d4b31d32833313c277762d072ba4760dd34f1600d8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-16/cohort-artifacts/ds005684-sub-16-spm12-cohort-qc/preprocessing-qc.json
-74dd714368f66483ca87a7e3b2f3bd8014ea168e754570d61e6335281b81e885  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-16/cohort-artifacts/ds005684-sub-16-spm12-cohort-qc/spm-preprocessing.log
 43291149712419ca4c5948611a9b8a440af755d06f2f84b6ec1e5329db4dc99a  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-17/cohort-artifacts/ds005684-sub-17-spm12-cohort-qc/EPIs/1/rp_0031.txt
 b066e94d9710a489ee5cb6e1e38f7bc305947c369d831f4458d0fe7e45393f4e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-17/cohort-artifacts/ds005684-sub-17-spm12-cohort-qc/EPIs/2/rp_0031.txt
 9c1996ffb182d7f33930d5f68fc3b1b82dbfe9f84834622f92eae5423770a745  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-17/cohort-artifacts/ds005684-sub-17-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -125,7 +116,6 @@ b066e94d9710a489ee5cb6e1e38f7bc305947c369d831f4458d0fe7e45393f4e  experiments/re
 5ad38256874a0c5961e86e9bb219415bd2ee12b8c13586b34835c1694be87d6c  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-17/cohort-artifacts/ds005684-sub-17-spm12-cohort-qc/design-with-motion/sub-17-design-with-motion.csv
 0c2c82c0758e192013e4827159180cafb7b2c26b75f4404dbd83c89fbcf96459  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-17/cohort-artifacts/ds005684-sub-17-spm12-cohort-qc/input-manifest.json
 54d796f9dd0b06d91568d6c24625bd06c39017bdef59f25e1e8e829fc1c60ef0  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-17/cohort-artifacts/ds005684-sub-17-spm12-cohort-qc/preprocessing-qc.json
-925f42f9e0221eafd6a50ca4abdce0e82d49c58a0d4dd520a505ab45f0e41657  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-17/cohort-artifacts/ds005684-sub-17-spm12-cohort-qc/spm-preprocessing.log
 9374afbf12e581d47f3f933fd4f63ab42ed5a667ec3a63c3c6bb510e73861fa8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-18/cohort-artifacts/ds005684-sub-18-spm12-cohort-qc/EPIs/1/rp_0031.txt
 c41c01bf45be3417b019dc67cca1c81cbef365253bbe905fbc3eaf37b2e35b79  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-18/cohort-artifacts/ds005684-sub-18-spm12-cohort-qc/EPIs/2/rp_0031.txt
 3028f04c900ee026d037ba1837ea2fd8dffcff9e77a6657e8b3763aa6190c5e2  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-18/cohort-artifacts/ds005684-sub-18-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -134,7 +124,6 @@ b7229927daebaf621de157d55083823d05b1db41e4ccd1369d25b93e3e27efa5  experiments/re
 bda9459da4a163d16b5062a8435e226f1f9dec0a0644ed42bd875fa17a50c7fc  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-18/cohort-artifacts/ds005684-sub-18-spm12-cohort-qc/design-with-motion/sub-18-design-with-motion.csv
 49acef27b85f285603dfd032636ae5fc95cb54bc74f54041d7c4c51ebeeb8cca  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-18/cohort-artifacts/ds005684-sub-18-spm12-cohort-qc/input-manifest.json
 86a3d7448a72c4a9953940fb4d825e799fd4197cb7fcc8bc391b4f311b14e3dd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-18/cohort-artifacts/ds005684-sub-18-spm12-cohort-qc/preprocessing-qc.json
-5589e6e645c0e9cb71b55d87572421fbc1b66c5e239c6e0c9583ef9a52495e3c  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-18/cohort-artifacts/ds005684-sub-18-spm12-cohort-qc/spm-preprocessing.log
 8d4c2f90c6b1dc1830f5c6b0382a7532624647734eea90c2fe4d4e904ec7a185  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-20/cohort-artifacts/ds005684-sub-20-spm12-cohort-qc/EPIs/1/rp_0031.txt
 75e7f81b9e65fb794864dbe955bb940bc8a9eea481b6af777a3769f47caae9e2  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-20/cohort-artifacts/ds005684-sub-20-spm12-cohort-qc/EPIs/2/rp_0031.txt
 26d91581583d13f5f5b80c7f390e92fc3b6c327644e220727e2c950ebb7ebadd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-20/cohort-artifacts/ds005684-sub-20-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -143,7 +132,6 @@ d55d1b8d97811ba28e668373bfced844e67e101d6df1cb86ae62ce7ed947a234  experiments/re
 5cb2883134285b90e34b5113f01594a61c7ea8bd402ce55e316aa90541ec979a  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-20/cohort-artifacts/ds005684-sub-20-spm12-cohort-qc/design-with-motion/sub-20-design-with-motion.csv
 23f0b57f60836ef809f3b774173ef532adda388d101d125bb51054289e3c6d3f  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-20/cohort-artifacts/ds005684-sub-20-spm12-cohort-qc/input-manifest.json
 aab6fbd5d7d6d1fe54c21628e3468eedec5f7384520834574e723de4283a3fcc  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-20/cohort-artifacts/ds005684-sub-20-spm12-cohort-qc/preprocessing-qc.json
-ab8aea51ab8de81958a5500874618fa8be823f41411bebf5ded575e895e296cf  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-20/cohort-artifacts/ds005684-sub-20-spm12-cohort-qc/spm-preprocessing.log
 eed7bc1bb83c0bdb1da6bba5114ae3eea0c2d3a58c252cce37d2019ca5528105  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-21/cohort-artifacts/ds005684-sub-21-spm12-cohort-qc/EPIs/1/rp_0031.txt
 25ed99450b4dfdfcb196238ad6effa52d931309a169f9f0c6b76480b8382143e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-21/cohort-artifacts/ds005684-sub-21-spm12-cohort-qc/EPIs/2/rp_0031.txt
 e756e972e378f528eb46749ef011c450617bd48e6c30b41ff95b6220a76102cf  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-21/cohort-artifacts/ds005684-sub-21-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -152,7 +140,6 @@ e756e972e378f528eb46749ef011c450617bd48e6c30b41ff95b6220a76102cf  experiments/re
 04aeefdf6cde80d331dfcfceca994d24415005ec2a9859b97950a856c59e80e3  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-21/cohort-artifacts/ds005684-sub-21-spm12-cohort-qc/design-with-motion/sub-21-design-with-motion.csv
 f23b99adf673cc12ac99b3f29db315529b4a36c4d1f711e0988c4336f01a21ce  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-21/cohort-artifacts/ds005684-sub-21-spm12-cohort-qc/input-manifest.json
 5a593da20339706e72a4dde25dca1aa322560a82aa3dbd702fb5b95e7cf64010  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-21/cohort-artifacts/ds005684-sub-21-spm12-cohort-qc/preprocessing-qc.json
-eb54c5cefe124b3fb91ac19c027f15da50287437c387756c93f7f21850af1afd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-21/cohort-artifacts/ds005684-sub-21-spm12-cohort-qc/spm-preprocessing.log
 42937e36522b519e6420203bce8e8e806a6efabe6bd021da74769b95646a4910  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-22/cohort-artifacts/ds005684-sub-22-spm12-cohort-qc/EPIs/1/rp_0031.txt
 cd5b307c871314e46d8591472cf75988706ce0d1d1f6eba64b1943f4ee0eed99  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-22/cohort-artifacts/ds005684-sub-22-spm12-cohort-qc/EPIs/2/rp_0031.txt
 e1c2662088105cb9d07088d90578affc0488c57d5cda379a30adc931d26acd65  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-22/cohort-artifacts/ds005684-sub-22-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -161,7 +148,6 @@ a9a4852fcce66f4ba485177cb1a7627ce21010c45a06cfa48d846fe7d0e1adcb  experiments/re
 a57059a41d4bf635ff1adacca1eed782325b52e04121b9af117bfb0550b6c995  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-22/cohort-artifacts/ds005684-sub-22-spm12-cohort-qc/design-with-motion/sub-22-design-with-motion.csv
 870163a9cc5a7e4d6c123bed7fb6232f9426303b2033169348230df63762b8bd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-22/cohort-artifacts/ds005684-sub-22-spm12-cohort-qc/input-manifest.json
 29371085309f478a36d94c12e1c197c8b3a64c7f60552e2ae94d2766c35a3ee5  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-22/cohort-artifacts/ds005684-sub-22-spm12-cohort-qc/preprocessing-qc.json
-94cccfd01309a82be74d07ab785e69b067695a5591a4c9a2bfbfcc67d5fe0f19  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-22/cohort-artifacts/ds005684-sub-22-spm12-cohort-qc/spm-preprocessing.log
 be49c6772dddef178ac415c6fadd0de091c0f708d41b1e756cbbfa1e6296cdb5  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-23/cohort-artifacts/ds005684-sub-23-spm12-cohort-qc/EPIs/1/rp_0031.txt
 6cea29b7d8840754bb948bb5c2b2ea8150232ac0458f92656ee5e117029f23be  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-23/cohort-artifacts/ds005684-sub-23-spm12-cohort-qc/EPIs/2/rp_0031.txt
 c6b35a439dcbe015e78a9f2d1b68ee018aec36841069e4e05ac9b1ba6e013bf8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-23/cohort-artifacts/ds005684-sub-23-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -170,7 +156,6 @@ c6b35a439dcbe015e78a9f2d1b68ee018aec36841069e4e05ac9b1ba6e013bf8  experiments/re
 c3e6d9cf31962c231fa2fcd0d8a8a8f6172ba8c8b1dcb9a896d9ab82919b847d  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-23/cohort-artifacts/ds005684-sub-23-spm12-cohort-qc/design-with-motion/sub-23-design-with-motion.csv
 21fd98adbff87b0693ad1a3245b51d52ab1ba993401d06b98c39917148e1c21d  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-23/cohort-artifacts/ds005684-sub-23-spm12-cohort-qc/input-manifest.json
 752d439f42a9f86df986ea47805ed0f1f4d92d1d8b4f481baf69828b119cc942  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-23/cohort-artifacts/ds005684-sub-23-spm12-cohort-qc/preprocessing-qc.json
-d6a95a2eec71b1f0c8e2ed26a895a09664b69731ab84d49e32d67611de78091c  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-23/cohort-artifacts/ds005684-sub-23-spm12-cohort-qc/spm-preprocessing.log
 d78e878230f084621b9737cac26f8659a737c264e515e22b489cfcb3905c6c6e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-24/cohort-artifacts/ds005684-sub-24-spm12-cohort-qc/EPIs/1/rp_0031.txt
 f63b335bcf37d114b6a1ecefcd8df5944a9978127949a536d6ca30cd9a1a8c24  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-24/cohort-artifacts/ds005684-sub-24-spm12-cohort-qc/EPIs/2/rp_0031.txt
 2d854bf58e9f90a9635e02a508d8570f44a9a781df087c0572762072cd3129e1  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-24/cohort-artifacts/ds005684-sub-24-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -179,7 +164,6 @@ faa489f8e992ce9bb334e35acd4fe8f5e0508bdf4f9e4ec133d48309ac636ffd  experiments/re
 58f8ea21ecd6def08dce2d0b0d46d5e08c8a9ee41e5e93051636d970bc8ba44d  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-24/cohort-artifacts/ds005684-sub-24-spm12-cohort-qc/design-with-motion/sub-24-design-with-motion.csv
 b832d2f82a46ede7b458f79ae6af54dab1b28f5575f32da173d7db0a6dd32d57  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-24/cohort-artifacts/ds005684-sub-24-spm12-cohort-qc/input-manifest.json
 79b157940e1a1fd699c73ec26f53f6f6c9d69d8296df78ebb50edc3052b1a49e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-24/cohort-artifacts/ds005684-sub-24-spm12-cohort-qc/preprocessing-qc.json
-eeef230e7a228a2d8b9782e0720d317fd3b95baca440961a8cdcb4b05604ef50  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-24/cohort-artifacts/ds005684-sub-24-spm12-cohort-qc/spm-preprocessing.log
 68eb3f2ca2aefbbbf66c2d7b925f8a6f706c9ddfe4b2ac9d3839131cfdf565a4  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-25/cohort-artifacts/ds005684-sub-25-spm12-cohort-qc/EPIs/1/rp_0031.txt
 217f6783cf869ab28cf1f34ceb881e075eb945ed95e6a3a6f91cdb01cd9703f3  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-25/cohort-artifacts/ds005684-sub-25-spm12-cohort-qc/EPIs/2/rp_0031.txt
 9d35f8028fb59f743831772d379f91ccf3b40375562504e77ca193685d91c6f2  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-25/cohort-artifacts/ds005684-sub-25-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -188,7 +172,6 @@ c3d543d4af839154b34684645621ff8ba443605038b8ff66b1aefb5d317ba1ad  experiments/re
 6c82e3e1de1f90849b82e777ab547b31b85bd95947d4c45550099b9eaab78442  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-25/cohort-artifacts/ds005684-sub-25-spm12-cohort-qc/design-with-motion/sub-25-design-with-motion.csv
 2b13a856028942218a4f94d38445f44169b54bf6f991b366061850db2d06c936  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-25/cohort-artifacts/ds005684-sub-25-spm12-cohort-qc/input-manifest.json
 5970299a419099babe654d93eeb056bb49d4738546e7ade225c18b2d94d16fc5  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-25/cohort-artifacts/ds005684-sub-25-spm12-cohort-qc/preprocessing-qc.json
-aff08c32a8ca82166f220cdc8199a7b3d2883c5a37108b74b616cb38015331a4  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-25/cohort-artifacts/ds005684-sub-25-spm12-cohort-qc/spm-preprocessing.log
 62e09ec4d166ed77b100654d0db16e85618e6a18cf6327cddf7b977162b8e98b  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-26/cohort-artifacts/ds005684-sub-26-spm12-cohort-qc/EPIs/1/rp_0031.txt
 f77a2bff65e415d4901a43c4fc281972fa2195303639fa509cc66acd19b93118  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-26/cohort-artifacts/ds005684-sub-26-spm12-cohort-qc/EPIs/2/rp_0031.txt
 ff34f3c41cea0474f9d2a0e46a59b0f7e17ab5affe0705644ea9a7eff4050aea  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-26/cohort-artifacts/ds005684-sub-26-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -197,7 +180,6 @@ eef55a0bebfb0b613e9557a499fa9b7867fd59408defb616c079ff20a983c5e0  experiments/re
 c79e956598d152990d4856cb80108148d38b9b1edb717e4bc216dfb46a3a44c9  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-26/cohort-artifacts/ds005684-sub-26-spm12-cohort-qc/design-with-motion/sub-26-design-with-motion.csv
 6dfc9c4372db56f8cd77bb71bffd4ccff5ce4886ecd0853b0ce3820020417840  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-26/cohort-artifacts/ds005684-sub-26-spm12-cohort-qc/input-manifest.json
 55b93c701ae3455ecf85f090092126298ad3b4a02a3c48de0f53c0b2a3eb8903  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-26/cohort-artifacts/ds005684-sub-26-spm12-cohort-qc/preprocessing-qc.json
-9326d41451e5a61df58ded307872fadcf31ece7a3f5ddddd36afef903133e154  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-26/cohort-artifacts/ds005684-sub-26-spm12-cohort-qc/spm-preprocessing.log
 65c41a50dfdc63b08bed48b51cf01bf3cc871e974d51908bf7e45fe60206b110  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-27/cohort-artifacts/ds005684-sub-27-spm12-cohort-qc/EPIs/1/rp_0031.txt
 ae4d060d8bb9c41cad11d0ec363b09e179397b7c816b9babf7d8842ee92de421  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-27/cohort-artifacts/ds005684-sub-27-spm12-cohort-qc/EPIs/2/rp_0031.txt
 9dc15f2b74e7a7bb48d83e1b83eb4fe730a59c3b73f204d3ad2104cd9896fb47  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-27/cohort-artifacts/ds005684-sub-27-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -206,7 +188,6 @@ ac4709e7582032a71c8b391054c3de6e4a5586e303f44d77e5e310edb7ca1338  experiments/re
 8ef71e3b4062af183526181a7e285a2f8c0fe23913f32424eedb16874829cb59  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-27/cohort-artifacts/ds005684-sub-27-spm12-cohort-qc/design-with-motion/sub-27-design-with-motion.csv
 29d62cf8cc5b608daf7c829edd3ba2ff009beb45058dc4b1718f6be145606476  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-27/cohort-artifacts/ds005684-sub-27-spm12-cohort-qc/input-manifest.json
 74fe370a9f64b6362edbd01a96893fdebb515798d2266df83bf9368dc6953472  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-27/cohort-artifacts/ds005684-sub-27-spm12-cohort-qc/preprocessing-qc.json
-2bfffda16d688ed968eedd9fac263818b55c864bb413063c2c72b8708dc074d8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-27/cohort-artifacts/ds005684-sub-27-spm12-cohort-qc/spm-preprocessing.log
 a6e3d3f2fdb8fea695089c9c9b4e6a9a24cf0bdfe29da69d1774e25ef2a24dcf  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-28/cohort-artifacts/ds005684-sub-28-spm12-cohort-qc/EPIs/1/rp_0031.txt
 b5be9c22e715ed9e6414fd8dae25f2c0c87fca7b281f2e42eec509ebff12d42d  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-28/cohort-artifacts/ds005684-sub-28-spm12-cohort-qc/EPIs/2/rp_0031.txt
 91399e63fc063167d6eb96028f104d2e70ff8ef3d5c31c0bbaae243cd81eaad8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-28/cohort-artifacts/ds005684-sub-28-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -215,7 +196,6 @@ ce014ee2cff2b088dddab11ce6969bddb59efd47c76b7b7c8ff3d596841b75dc  experiments/re
 77c58625c7b026333d0829425847350a09fb2aee853f3b3792f64856e3a44c34  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-28/cohort-artifacts/ds005684-sub-28-spm12-cohort-qc/design-with-motion/sub-28-design-with-motion.csv
 db38e59ca4a8caeb6bf6b36a02abcee9960d03034def2758ba534c15b2e1cb30  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-28/cohort-artifacts/ds005684-sub-28-spm12-cohort-qc/input-manifest.json
 361d72fb27186ec053202f7654130709e9fa523b3ec66d7af4b4c3d60cb74cdd  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-28/cohort-artifacts/ds005684-sub-28-spm12-cohort-qc/preprocessing-qc.json
-b20de4822a9404855e3eab97caa0a7fd28b13841f5bfcfb455a344a43886b4ed  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-28/cohort-artifacts/ds005684-sub-28-spm12-cohort-qc/spm-preprocessing.log
 8500a7d6ac1ae8bf927bfe97fb4d9797a82e824df685a9233af060389805b7e8  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-29/cohort-artifacts/ds005684-sub-29-spm12-cohort-qc/EPIs/1/rp_0031.txt
 88fcc1e65519448d9e0985c99d4d29c4c70268c3b43e29e7cb8225abd1fe7b96  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-29/cohort-artifacts/ds005684-sub-29-spm12-cohort-qc/EPIs/2/rp_0031.txt
 639c02c316b5cbf9f6697c60882e9279034941e1a48a20b6abfcde1edd946227  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-29/cohort-artifacts/ds005684-sub-29-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -224,7 +204,6 @@ c508f6225547b846f70c52d60fa27271b72bc29f5390f386aa470f76a7096128  experiments/re
 f6d6497b23c481dec4d64b4f8437a15f1f935a555d634741fee5600a1072073e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-29/cohort-artifacts/ds005684-sub-29-spm12-cohort-qc/design-with-motion/sub-29-design-with-motion.csv
 ea087ac05b493e7767373f167e2b6f865d460a2e967f76cc09bbf3ed58b427f7  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-29/cohort-artifacts/ds005684-sub-29-spm12-cohort-qc/input-manifest.json
 758edbbc649b90ac5e185ee308c393d066b8596b3ddc0f4279dd79aa3c53003d  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-29/cohort-artifacts/ds005684-sub-29-spm12-cohort-qc/preprocessing-qc.json
-72cc8e73d77d50b0fc0a3f346f5bb1a54a4d2381011f86a4f2c0faebdcc3d377  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-29/cohort-artifacts/ds005684-sub-29-spm12-cohort-qc/spm-preprocessing.log
 ec4d4edc6ff9183a4f80443c072c66146b506534fd2ef6947e3ae8815e00f063  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-30/cohort-artifacts/ds005684-sub-30-spm12-cohort-qc/EPIs/1/rp_0031.txt
 b7fdead060c2898c96bd2170835865f0a4a345d4b48b5c2ba09bf3e8dd5d42da  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-30/cohort-artifacts/ds005684-sub-30-spm12-cohort-qc/EPIs/2/rp_0031.txt
 b83de9d6ccde0e44371d46abbb4330f9989402154b66ea49e241e871a569c678  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-30/cohort-artifacts/ds005684-sub-30-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -233,7 +212,6 @@ ce798e125541d33343b0b3e32295eb960520f5836fe12414fc05b11221cd01a8  experiments/re
 fceda20f278030689068d55f5266c0e5e1b08e81eba8ec26ee6125c4bbbbb615  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-30/cohort-artifacts/ds005684-sub-30-spm12-cohort-qc/design-with-motion/sub-30-design-with-motion.csv
 24cb1e7c73889ad96a8ef122f90a89270f77843f5e8f465f896e3e29792ca84a  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-30/cohort-artifacts/ds005684-sub-30-spm12-cohort-qc/input-manifest.json
 76a1099de4e4508ef845da85b7ce0aeaeacf54353d19494db7606f402ea49d4d  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-30/cohort-artifacts/ds005684-sub-30-spm12-cohort-qc/preprocessing-qc.json
-347020fa53f8acd6cfece44fdc81a558c19a4eb98522b6237093f8c37a14aa13  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-30/cohort-artifacts/ds005684-sub-30-spm12-cohort-qc/spm-preprocessing.log
 235db8e8946c3b912e2bfe2a71cd3ace18cc10aa1cb61e46abcc5ab5f6faf623  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-31/cohort-artifacts/ds005684-sub-31-spm12-cohort-qc/EPIs/1/rp_0031.txt
 0bb6e3a75a9956cbd9540aa084839851508b65b9712f96f883bf9479b06e633e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-31/cohort-artifacts/ds005684-sub-31-spm12-cohort-qc/EPIs/2/rp_0031.txt
 ab4f18fe3634f0e95a4d0201929ee46538cc3020eedf9750161ec96635b5a498  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-31/cohort-artifacts/ds005684-sub-31-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -242,7 +220,6 @@ ab4f18fe3634f0e95a4d0201929ee46538cc3020eedf9750161ec96635b5a498  experiments/re
 fe1400183a43a532431b7af028b8ac866ca6e40b87008c28052f4a24d6702548  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-31/cohort-artifacts/ds005684-sub-31-spm12-cohort-qc/design-with-motion/sub-31-design-with-motion.csv
 89e96c267662e7efca834cb3011d8381cc99eaee354a08cbfa3a05e4ab36c930  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-31/cohort-artifacts/ds005684-sub-31-spm12-cohort-qc/input-manifest.json
 31837d57c2fef0929a3948e0a824dd1d1c163a14cd88211b04a0218531a183cc  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-31/cohort-artifacts/ds005684-sub-31-spm12-cohort-qc/preprocessing-qc.json
-51ae10ebcc1bfef46c138f9e278c49b1bc9cdadea32c2685ef023177c24f4e27  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-31/cohort-artifacts/ds005684-sub-31-spm12-cohort-qc/spm-preprocessing.log
 d0cbf6a054a1c67e977f4d767a0de58344fdb089f2e362b3002c7d4c4ceb9961  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-32/cohort-artifacts/ds005684-sub-32-spm12-cohort-qc/EPIs/1/rp_0031.txt
 5e71e29e8df601f2bc2eb56b7c1872bb0ac4b541e5e71d2e29a9b31239947763  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-32/cohort-artifacts/ds005684-sub-32-spm12-cohort-qc/EPIs/2/rp_0031.txt
 71afbc34b70fd6022fbee9b215f099b8a09b09be634dd00b96c868e5a485aab5  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-32/cohort-artifacts/ds005684-sub-32-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -251,7 +228,6 @@ c2e010201767dedfe630bae36f314c346e8cc597ca20d48040eb37ca474641f6  experiments/re
 24c2fb2c27c6d64e910aba76d3760f62ff8aeab4f3e90239de4121ff3b35eec0  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-32/cohort-artifacts/ds005684-sub-32-spm12-cohort-qc/design-with-motion/sub-32-design-with-motion.csv
 fa46fa3057d0d13e7690b09352b169620d771878340d0b78d704e6cfa082cd77  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-32/cohort-artifacts/ds005684-sub-32-spm12-cohort-qc/input-manifest.json
 6edda6b279ad4a41bd3f2bfb8db45b9954ed884b87571c8668199c138282e6ae  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-32/cohort-artifacts/ds005684-sub-32-spm12-cohort-qc/preprocessing-qc.json
-ccd489db5a967c5dfe0e979d1c1163307853fe6d20b42080f3c531ac6957fb86  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-32/cohort-artifacts/ds005684-sub-32-spm12-cohort-qc/spm-preprocessing.log
 741fafb4d82ed381e27e918402849673155fc8f2848db184bea799533815aecc  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-33/cohort-artifacts/ds005684-sub-33-spm12-cohort-qc/EPIs/1/rp_0031.txt
 953c4660d8958488a3da0067a382a8b5c1bc7e5928cc2d6438b192d9b9142cfe  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-33/cohort-artifacts/ds005684-sub-33-spm12-cohort-qc/EPIs/2/rp_0031.txt
 3ea83301f5054bb4083bf27042d72dd1486795b90babaa4fed95dd09a40aa5c7  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-33/cohort-artifacts/ds005684-sub-33-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -260,7 +236,6 @@ ac36d543a26f8e92ceeb62bc71beb063b6cbb13b95bcbdcd9422a6b9582e3883  experiments/re
 a8fea7ad74551abece4c394e565af0403b9ff91881ce19f3d4b1515ca3d33dc6  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-33/cohort-artifacts/ds005684-sub-33-spm12-cohort-qc/design-with-motion/sub-33-design-with-motion.csv
 2979bad1f9445e22c67d39845f8b90c102904f0ee1f3506646e4dba568ec7eaa  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-33/cohort-artifacts/ds005684-sub-33-spm12-cohort-qc/input-manifest.json
 640031528be502036494a54d0be705c5de568fad76d5d1fa4a35f3981dd6282e  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-33/cohort-artifacts/ds005684-sub-33-spm12-cohort-qc/preprocessing-qc.json
-5f2f1cf22fd04fc2e1a2ed9baa0af0e955867edac3ea049f865bf06b4151e316  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-33/cohort-artifacts/ds005684-sub-33-spm12-cohort-qc/spm-preprocessing.log
 ff717b58d29c4d71af430c5eb09106d60eb2ede6eefcd53ee10b1483997105cc  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-34/cohort-artifacts/ds005684-sub-34-spm12-cohort-qc/EPIs/1/rp_0031.txt
 5ac9d55b5cdf2ce683632a2cc6317d537be1aaa0974fd18566cb9d1cf424bdd6  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-34/cohort-artifacts/ds005684-sub-34-spm12-cohort-qc/EPIs/2/rp_0031.txt
 bc22c49a099c312933814b012a39b4b9bba7b573e8cafbed64fb01f46fe827ac  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-34/cohort-artifacts/ds005684-sub-34-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -269,7 +244,6 @@ cc45cdde4a535e9bd199a0302a6a5aed701561a240eac458b5ad698c7867a449  experiments/re
 928dad8c63ec5e5192c326c79e0b757f27c110b5a3bedeae22888a001d0180be  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-34/cohort-artifacts/ds005684-sub-34-spm12-cohort-qc/design-with-motion/sub-34-design-with-motion.csv
 333dca115058070d54f31d0f1f3911d25b3f74f1407a3111676871ba171aa54f  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-34/cohort-artifacts/ds005684-sub-34-spm12-cohort-qc/input-manifest.json
 f33ef1278f087c18547daba59d89a18b5aad17dd2d8462cf3837c664324fd60c  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-34/cohort-artifacts/ds005684-sub-34-spm12-cohort-qc/preprocessing-qc.json
-01b3fff1ca42091b543d325dcac32d0ad9942c91476bf95664cb98beb3d09739  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-34/cohort-artifacts/ds005684-sub-34-spm12-cohort-qc/spm-preprocessing.log
 01d6858dfddea6b69b11e19eb3c2082d6fee6022a4be9e543e4902cabc4fdfad  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-35/cohort-artifacts/ds005684-sub-35-spm12-cohort-qc/EPIs/1/rp_0031.txt
 516c8c835792c8c994a74bb6b90f67c0f18f17c5be4120283aa464277acb2a4f  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-35/cohort-artifacts/ds005684-sub-35-spm12-cohort-qc/EPIs/2/rp_0031.txt
 210b9f7fa5627f36f827ad69f778ae5c1763d5b0a39be612f10746ecbbdc92ee  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-35/cohort-artifacts/ds005684-sub-35-spm12-cohort-qc/EPIs/3/rp_0031.txt
@@ -278,4 +252,3 @@ f33ef1278f087c18547daba59d89a18b5aad17dd2d8462cf3837c664324fd60c  experiments/re
 64cfe97893888944fe77bab7c7a6a95ed292e55fa5f45055830ffe41f9c21636  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-35/cohort-artifacts/ds005684-sub-35-spm12-cohort-qc/design-with-motion/sub-35-design-with-motion.csv
 d33b7ec561011413505537ea0247284a4d2c91187786040b04b11d8c5f4a25cc  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-35/cohort-artifacts/ds005684-sub-35-spm12-cohort-qc/input-manifest.json
 0ace5b94c4f6c283f820ece031eb8abe5ae18a0713993e363bf17dcf1ec8f210  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-35/cohort-artifacts/ds005684-sub-35-spm12-cohort-qc/preprocessing-qc.json
-61c34e94505d9c5328c029aa7654a05d7ebe512f46b8fc6d99d38114601d570b  experiments/replication/results/ir1_2_spm12_cohort/participants/sub-35/cohort-artifacts/ds005684-sub-35-spm12-cohort-qc/spm-preprocessing.log

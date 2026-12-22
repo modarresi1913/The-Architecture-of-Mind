@@ -34,7 +34,8 @@ def test_multiband_times_are_exported_as_45_spm_milliseconds(tmp_path):
     assert len(result["slice_timing_ms"]) == 45
     assert len(set(result["slice_timing_ms"])) == 15
     assert result["slice_timing_ms"][1] == pytest.approx(522.5)
-    assert result["spm_reference_slice_index"] == 1\n    assert result["spm_reference_time_ms"] == pytest.approx(0.0)
+    assert result["spm_reference_slice_index"] == 1
+    assert result["spm_reference_time_ms"] == pytest.approx(0.0)
 
 
 def test_rejects_wrong_number_of_multiband_time_groups(tmp_path):

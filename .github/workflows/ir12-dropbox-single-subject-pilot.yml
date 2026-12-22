@@ -127,7 +127,7 @@ jobs:
           SPM_DIR="$(pwd)/spm12-r7771"
           octave --no-gui --quiet --eval "addpath('$SPM_DIR'); spm_check_installation('basic'); spm('defaults','fmri'); spm_jobman('initcfg'); disp(spm('Ver'));"
 
-      - name: Run source-matched SPM12 preprocessing (outcome-blind)
+      - name: Run BIDS-timing-corrected SPM12 preprocessing (outcome-blind)
         run: |
           set -euo pipefail
           SPM_DIR="$(pwd)/spm12-r7771"

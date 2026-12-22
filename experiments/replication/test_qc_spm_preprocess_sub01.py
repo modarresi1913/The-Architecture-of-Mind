@@ -113,6 +113,7 @@ def _write_manifest(path, *, reference_delta_ms=0.0, reference_index=1, runs=4, 
         })
     path.write_text(__import__("json").dumps({
         "subject": subject,
+        "dataset": "OpenNeuro ds005684 v1.0.1",
         "preprocessing_source_commit": "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
         "runs": run_records,
     }), encoding="utf-8")
@@ -162,4 +163,14 @@ def test_input_manifest_rejects_unpinned_dataset_source(tmp_path):
     data["preprocessing_source_commit"] = "unverified"
     path.write_text(__import__("json").dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="pinned OpenNeuro v1.0.1 source commit"):
+        validate_input_manifest(path, expected_subject="01")
+
+
+def test_input_manifest_rejects_wrong_dataset_label(tmp_path):
+    path = tmp_path / "input-manifest.json"
+    _write_manifest(path)
+    data = __import__("json").loads(path.read_text(encoding="utf-8"))
+    data["dataset"] = "different dataset"
+    path.write_text(__import__("json").dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="dataset must be"):
         validate_input_manifest(path, expected_subject="01")

@@ -1,0 +1,262 @@
+name: ds005684 IR1.2 primary-cohort SPM12 preprocessing and outcome-blind QC
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ds005684-ir1-2-cohort-spm12.yml"
+      - "experiments/replication/split_ds005684_sub01_for_spm.py"
+      - "experiments/replication/spm_preprocess_subject_octave.m"
+      - "experiments/replication/qc_spm_preprocess_sub01.py"
+      - "experiments/replication/audit_ds005684_design_with_motion_sub01.py"
+      - "experiments/replication/ds005684_ir1_2_corrected_design_audit.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: ds005684-ir1-2-cohort-spm12-main
+  cancel-in-progress: false
+
+jobs:
+  subject-preprocessing:
+    name: SPM12 preprocessing and QC — sub-${{ matrix.subject }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        # Primary geometry-eligible cohort (n=31); geometry-blocked sub-02/06/13/19
+        # are intentionally not processed for direct cross-run voxelwise analysis.
+        subject: ["01", "03", "04", "05", "07", "08", "09", "10", "11", "12", "14", "15", "16", "17", "18", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35"]
+    steps:
+      - name: Checkout pinned research repository state
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install pinned Python, DataLad, Octave, and SPM build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y git-annex octave octave-dev gfortran build-essential patch unzip wget default-jre libfftw3-dev libblas-dev liblapack-dev
+          python -m pip install "numpy==2.1.3" "nibabel==5.3.2" "pytest==8.3.5" "datalad==1.1.0"
+          git config --global user.name "Research Automation"
+          git config --global user.email "research-automation@example.invalid"
+          octave --version | head -n 2
+
+      - name: Run timing and preprocessing-QC unit tests
+        run: |
+          set -euo pipefail
+          pytest -q experiments/replication/test_ds005684_spm_multiband_timing.py experiments/replication/test_qc_spm_preprocess_sub01.py
+
+      - name: Install exact OpenNeuro v1.0.1 snapshot and retrieve this subject
+        env:
+          SUBJECT: ${{ matrix.subject }}
+        run: |
+          set -euo pipefail
+          datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
+          git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
+          test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("ds005684/dataset_description.json").read_text())
+          assert d.get("DatasetDOI") == "doi:10.18112/openneuro.ds005684.v1.0.1", d
+          assert d.get("BIDSVersion") == "1.9.0", d
+          PY
+          for run in 01 02 03 04; do
+            datalad -C ds005684 get --jobs 4 -- "sub-${SUBJECT}/ses-${run}/func/sub-${SUBJECT}_ses-${run}_task-color_run-${run}_bold.nii.gz"
+            datalad -C ds005684 get --jobs 4 -- "sub-${SUBJECT}/ses-${run}/func/sub-${SUBJECT}_ses-${run}_task-color_run-${run}_bold.json"
+            datalad -C ds005684 get --jobs 4 -- "sub-${SUBJECT}/ses-${run}/func/sub-${SUBJECT}_ses-${run}_task-color_run-${run}_events.tsv"
+          done
+          datalad -C ds005684 get --jobs 4 -- "sub-${SUBJECT}/ses-01/anat/sub-${SUBJECT}_ses-01_run-01_T1w.nii.gz"
+          test -s "ds005684/sub-${SUBJECT}/ses-01/anat/sub-${SUBJECT}_ses-01_run-01_T1w.nii.gz"
+
+      - name: Split retained BOLD volumes and preserve exact event inputs
+        env:
+          SUBJECT: ${{ matrix.subject }}
+        run: |
+          set -euo pipefail
+          python experiments/replication/split_ds005684_sub01_for_spm.py --bids-root ds005684 --work-root work --subject "${SUBJECT}"
+          chmod -R u+w ds005684
+          rm -rf ds005684
+          df -h .
+
+      - name: Install pinned SPM12 r7771 with official Octave compatibility patch
+        run: |
+          set -euo pipefail
+          wget -q https://github.com/spm/spm12/archive/r7771.zip
+          unzip -q r7771.zip
+          wget -q https://raw.githubusercontent.com/spm/spm-octave/main/spm12_r7771.patch
+          patch -p3 -d spm12-r7771 < spm12_r7771.patch
+          make -C spm12-r7771/src PLATFORM=octave
+          make -C spm12-r7771/src PLATFORM=octave install
+          SPM_DIR="$(pwd)/spm12-r7771"
+          octave --no-gui --quiet --eval "addpath('$SPM_DIR'); spm_check_installation('basic'); spm('defaults','fmri'); spm_jobman('initcfg'); disp(spm('Ver'));"
+
+      - name: Run source-matched SPM12 preprocessing (outcome-blind)
+        env:
+          SUBJECT: ${{ matrix.subject }}
+        run: |
+          set -euo pipefail
+          SPM_DIR="$(pwd)/spm12-r7771"
+          REPO_DIR="$(pwd)"
+          octave --no-gui --quiet --eval "addpath('$REPO_DIR/experiments/replication'); spm_preprocess_subject_octave('work','$SPM_DIR','${SUBJECT}');"
+
+      - name: Validate every smoothed voxel payload and all actual motion regressors
+        env:
+          SUBJECT: ${{ matrix.subject }}
+        run: |
+          set -euo pipefail
+          python experiments/replication/qc_spm_preprocess_sub01.py --work-root work --subject "${SUBJECT}" --out work/preprocessing-qc.json
+          cat work/preprocessing-qc.json
+
+      - name: Screen corrected event designs with actual SPM motion regressors
+        env:
+          SUBJECT: ${{ matrix.subject }}
+        run: |
+          set -euo pipefail
+          python experiments/replication/audit_ds005684_design_with_motion_sub01.py --dataset-root work/bids-events --motion-root work --subject "${SUBJECT}" --output-dir work/design-with-motion
+          cat "work/design-with-motion/sub-${SUBJECT}-design-with-motion-summary.json"
+
+      - name: Upload outcome-blind subject evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-sub-${{ matrix.subject }}-spm12-cohort-qc
+          path: |
+            work/input-manifest.json
+            work/preprocessing-qc.json
+            work/design-with-motion/*
+            work/spm-preprocessing.log
+            work/EPIs/1/rp_*.txt
+            work/EPIs/2/rp_*.txt
+            work/EPIs/3/rp_*.txt
+            work/EPIs/4/rp_*.txt
+          if-no-files-found: warn
+          retention-days: 90
+
+  cohort-summary:
+    name: Aggregate and preserve primary-cohort QC evidence
+    if: always()
+    needs: [subject-preprocessing]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout research repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download subject evidence artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ds005684-sub-*-spm12-cohort-qc
+          path: cohort-artifacts
+          merge-multiple: false
+
+      - name: Build strict 31-subject cohort register
+        id: aggregate
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+          root=Path("cohort-artifacts")
+          expected=[f"{i:02d}" for i in range(1,36) if i not in {2,6,13,19}]
+          rows=[]
+          for subject in expected:
+              folders=list(root.glob(f"ds005684-sub-{subject}-spm12-cohort-qc"))
+              folder=folders[0] if folders else None
+              qc_path=folder/"preprocessing-qc.json" if folder else None
+              design_paths=list(folder.glob(f"design-with-motion/sub-{subject}-design-with-motion-summary.json")) if folder else []
+              manifest=folder/"input-manifest.json" if folder else None
+              qc= json.loads(qc_path.read_text()) if qc_path and qc_path.is_file() else None
+              design=json.loads(design_paths[0].read_text()) if design_paths else None
+              manifest_data=json.loads(manifest.read_text()) if manifest and manifest.is_file() else None
+              rows.append({
+                "subject":f"sub-{subject}",
+                "artifact_present":folder is not None,
+                "manifest_present":manifest_data is not None,
+                "preprocessing_qc_status":qc.get("status") if qc else "MISSING",
+                "design_screen_status":design.get("status") if design else "MISSING",
+                "runs_qc":len(qc.get("runs",[])) if qc else 0,
+                "smoothed_volumes_checked":sum(r.get("smoothed_volumes",0) for r in qc.get("runs",[])) if qc else 0,
+                "designs_evaluated":design.get("designs_evaluated",0) if design else 0,
+                "rank_failures":design.get("rank_failures") if design else None,
+                "condition_number_max":design.get("condition_number_max") if design else None,
+                "mean_fd_by_run":[r.get("framewise_displacement",{}).get("mean_mm") for r in qc.get("runs",[])] if qc else [],
+                "motion_gt_0_5_by_run":[r.get("framewise_displacement",{}).get("n_gt_0_5mm") for r in qc.get("runs",[])] if qc else [],
+                "motion_gt_1_0_by_run":[r.get("framewise_displacement",{}).get("n_gt_1mm") for r in qc.get("runs",[])] if qc else [],
+                "errors":(design or {}).get("errors",[]),
+              })
+          all_pass=all(r["preprocessing_qc_status"]=="PASS" and r["design_screen_status"]=="PASS_SCREEN" and r["runs_qc"]==4 and r["smoothed_volumes_checked"]==3328 and r["designs_evaluated"]==8 and r["rank_failures"]==0 for r in rows)
+          summary={
+            "dataset":"OpenNeuro ds005684 v1.0.1",
+            "source_commit":"87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
+            "primary_geometry_eligible_subjects_expected":31,
+            "subjects_with_artifacts":sum(r["artifact_present"] for r in rows),
+            "subjects_preprocessing_qc_pass":sum(r["preprocessing_qc_status"]=="PASS" for r in rows),
+            "subjects_design_screen_pass":sum(r["design_screen_status"]=="PASS_SCREEN" for r in rows),
+            "subjects_fully_passed":sum(r["preprocessing_qc_status"]=="PASS" and r["design_screen_status"]=="PASS_SCREEN" and r["runs_qc"]==4 and r["smoothed_volumes_checked"]==3328 and r["designs_evaluated"]==8 and r["rank_failures"]==0 for r in rows),
+            "all_31_pass":all_pass,
+            "cohort_status":"PASS_PREPROCESSING_QC_AND_DESIGN_SCREEN" if all_pass else "BLOCKED_OR_INCOMPLETE",
+            "outcome_blind":True,
+            "neural_outcomes_accessed":False,
+            "interpretation":"Cohort-wide preprocessing integrity and event-plus-motion design feasibility only. This is not a GLM, decoding, RSA, confirmatory neural analysis, or independent replication.",
+            "known_limits":[
+              "The source-paper motion-based participant exclusions have not yet been reconciled.",
+              "The proposed primary/sensitivity motion policy has not yet been frozen in a versioned preregistration.",
+              "No GLM beta, decoding, RSA, or group-level neural outcome was computed.",
+              "Smoothed BOLD volumes are not retained in Git; only compact QC, input manifests, event-design diagnostics, logs, and motion regressors are preserved as repository evidence."
+            ],
+            "participants":rows
+          }
+          out=Path("experiments/replication/results/ir1_2_spm12_cohort")
+          out.mkdir(parents=True,exist_ok=True)
+          (out/"cohort-preprocessing-qc-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          with (out/"cohort-preprocessing-qc-register.csv").open("w",newline="") as f:
+              w=csv.DictWriter(f,fieldnames=["subject","artifact_present","manifest_present","preprocessing_qc_status","design_screen_status","runs_qc","smoothed_volumes_checked","designs_evaluated","rank_failures","condition_number_max","mean_fd_by_run","motion_gt_0_5_by_run","motion_gt_1_0_by_run","errors"])
+              w.writeheader()
+              for r in rows: w.writerow({k:json.dumps(v) if isinstance(v,(list,dict)) else v for k,v in r.items()})
+          print(json.dumps({k:v for k,v in summary.items() if k!="participants"},indent=2))
+          PY
+
+      - name: Preserve compact per-subject evidence in the repository
+        if: always()
+        run: |
+          set -euo pipefail
+          DEST="experiments/replication/results/ir1_2_spm12_cohort/participants"
+          mkdir -p "$DEST"
+          for folder in cohort-artifacts/ds005684-sub-*-spm12-cohort-qc; do
+            [ -d "$folder" ] || continue
+            subject="$(basename "$folder" | sed 's/ds005684-sub-//; s/-spm12-cohort-qc//')"
+            mkdir -p "$DEST/sub-$subject"
+            find "$folder" -type f ! -name '*.nii' ! -name '*.nii.gz' -exec cp --parents {} "$DEST/sub-$subject/" \;
+          done
+          find experiments/replication/results/ir1_2_spm12_cohort -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > experiments/replication/results/ir1_2_spm12_cohort/SHA256SUMS
+
+      - name: Commit cohort QC evidence to main
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/replication/results/ir1_2_spm12_cohort/
+          if git diff --cached --quiet; then
+            echo "No cohort evidence changes to commit."
+          else
+            git commit -m "Record IR1.2 primary-cohort SPM12 preprocessing QC"
+            git push origin HEAD:main
+          fi
+
+      - name: Upload durable cohort summary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ds005684-ir1-2-primary-cohort-spm12-summary
+          path: experiments/replication/results/ir1_2_spm12_cohort/
+          if-no-files-found: warn
+          retention-days: 90

@@ -8,6 +8,7 @@ import pytest
 from qc_spm_preprocess_sub01 import (
     EXPECTED_SHAPE,
     EXPECTED_AFFINE,
+    SPM_PREPROCESSING_SCRIPT,
     expected_smoothed_volume_names,
     power_framewise_displacement,
     validate_image_header,
@@ -92,3 +93,7 @@ def test_header_validator_rejects_shifted_but_internally_valid_grid(tmp_path):
     nib.save(nib.Nifti1Image(np.zeros(EXPECTED_SHAPE, dtype=np.int16), affine), path)
     with pytest.raises(ValueError, match="declared SPM MNI grid"):
         validate_image_header(path)
+
+
+def test_qc_provenance_names_the_exact_invoked_spm_script():
+    assert SPM_PREPROCESSING_SCRIPT == "experiments/replication/spm_preprocess_subject_octave.m"

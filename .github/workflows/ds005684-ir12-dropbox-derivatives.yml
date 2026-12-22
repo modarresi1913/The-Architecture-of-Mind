@@ -1,6 +1,10 @@
 name: IR1.2 verified derivative transfer to Dropbox
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ds005684-ir12-dropbox-derivatives.yml"
   workflow_dispatch:
     inputs:
       subject:
@@ -13,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ir12-dropbox-transfer-${{ github.event.inputs.subject }}
+  group: ir12-dropbox-transfer-${{ inputs.subject || '03' }}
   cancel-in-progress: false
 
 jobs:
@@ -23,7 +27,7 @@ jobs:
     steps:
       - name: Validate subject input
         env:
-          SUBJECT: ${{ github.event.inputs.subject }}
+          SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
           [[ "$SUBJECT" =~ ^[0-9]{2}$ ]]
@@ -52,7 +56,7 @@ jobs:
 
       - name: Retrieve pinned OpenNeuro v1.0.1 subject inputs
         env:
-          SUBJECT: ${{ github.event.inputs.subject }}
+          SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
           datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
@@ -74,7 +78,7 @@ jobs:
 
       - name: Split retained BOLD volumes and preserve exact event inputs
         env:
-          SUBJECT: ${{ github.event.inputs.subject }}
+          SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
           python experiments/replication/split_ds005684_sub01_for_spm.py --bids-root ds005684 --work-root work --subject "$SUBJECT"
@@ -95,7 +99,7 @@ jobs:
 
       - name: Run BIDS-timing-corrected SPM12 preprocessing (outcome-blind)
         env:
-          SUBJECT: ${{ github.event.inputs.subject }}
+          SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
           SPM_DIR="$(pwd)/spm12-r7771"
@@ -104,7 +108,7 @@ jobs:
 
       - name: Validate smoothed voxel payloads and actual motion regressors
         env:
-          SUBJECT: ${{ github.event.inputs.subject }}
+          SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
           python experiments/replication/qc_spm_preprocess_sub01.py --work-root work --subject "$SUBJECT" --out work/preprocessing-qc.json
@@ -122,7 +126,7 @@ jobs:
       - name: Stream derivatives to Dropbox and verify retrieval SHA-256
         env:
           DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
-          SUBJECT: ${{ github.event.inputs.subject }}
+          SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
           python experiments/replication/upload_ir12_subject_to_dropbox.py --work-root work --subject "$SUBJECT" | tee dropbox-transfer-verification.json
@@ -131,7 +135,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ir12-dropbox-transfer-sub-${{ github.event.inputs.subject }}-receipt
+          name: ir12-dropbox-transfer-sub-${{ inputs.subject || '03' }}-receipt
           path: |
             dropbox-transfer-verification.json
             work/dropbox-upload-manifest.json

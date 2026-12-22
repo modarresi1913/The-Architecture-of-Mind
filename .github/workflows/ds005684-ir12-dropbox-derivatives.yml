@@ -38,6 +38,12 @@ jobs:
         with:
           ref: ${{ github.sha }}
 
+      - name: Set up pinned Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
       - name: Install pinned Python, DataLad, Octave, and SPM build dependencies
         run: |
           set -euo pipefail

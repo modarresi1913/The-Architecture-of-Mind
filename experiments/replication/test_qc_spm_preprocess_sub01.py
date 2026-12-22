@@ -174,3 +174,8 @@ def test_input_manifest_rejects_wrong_dataset_label(tmp_path):
     path.write_text(__import__("json").dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="dataset must be"):
         validate_input_manifest(path, expected_subject="01")
+
+
+def test_input_manifest_rejects_missing_file(tmp_path):
+    with pytest.raises(FileNotFoundError, match="Missing preprocessing input manifest"):
+        validate_input_manifest(tmp_path / "missing.json", expected_subject="01")

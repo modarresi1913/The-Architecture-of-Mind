@@ -100,7 +100,7 @@ def test_qc_provenance_names_the_exact_invoked_spm_script():
     assert SPM_PREPROCESSING_SCRIPT == "experiments/replication/spm_preprocess_subject_octave.m"
 
 
-def _write_manifest(path, *, reference_delta_ms=0.0, reference_index=1, runs=4):
+def _write_manifest(path, *, reference_delta_ms=0.0, reference_index=1, runs=4, subject="sub-01"):
     run_records = []
     times = [float(i * 10) for i in range(45)]
     for _ in range(runs):
@@ -111,13 +111,13 @@ def _write_manifest(path, *, reference_delta_ms=0.0, reference_index=1, runs=4):
                 "spm_reference_time_ms": times[0] + reference_delta_ms,
             }
         })
-    path.write_text(__import__("json").dumps({"runs": run_records}), encoding="utf-8")
+    path.write_text(__import__("json").dumps({"subject": subject, "runs": run_records}), encoding="utf-8")
 
 
 def test_input_manifest_accepts_four_valid_bids_slice1_references(tmp_path):
     path = tmp_path / "input-manifest.json"
     _write_manifest(path)
-    result = validate_input_manifest(path)
+    result = validate_input_manifest(path, expected_subject="01")
     assert result["status"] == "PASS"
     assert result["runs_validated"] == 4
     assert all(r["reference_slice_index"] == 1 for r in result["runs"])
@@ -142,3 +142,10 @@ def test_input_manifest_rejects_incomplete_four_run_manifest(tmp_path):
     _write_manifest(path, runs=3)
     with pytest.raises(ValueError, match="Expected four run timing records"):
         validate_input_manifest(path)
+
+
+def test_input_manifest_rejects_subject_identity_mismatch(tmp_path):
+    path = tmp_path / "input-manifest.json"
+    _write_manifest(path, subject="sub-03")
+    with pytest.raises(ValueError, match="does not match requested sub-01"):
+        validate_input_manifest(path, expected_subject="01")

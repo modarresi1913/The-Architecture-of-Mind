@@ -35,6 +35,7 @@ EXPECTED_MASK_AFFINE = np.array([
 ])
 AFFINE_ATOL = 1e-4
 FD_ROTATION_RADIUS_MM = 50.0
+SPM_PREPROCESSING_SCRIPT = "experiments/replication/spm_preprocess_subject_octave.m"
 
 
 def sha256(path: Path) -> str:
@@ -223,7 +224,7 @@ def main() -> int:
         "status": "PASS",
         "subject": f"sub-{args.subject}",
         "pipeline": "SPM12 r7771 patched for GNU Octave; independent execution of pinned source settings",
-        "spm_preprocessing_script": "experiments/replication/spm_preprocess_sub01_octave.m",
+        "spm_preprocessing_script": SPM_PREPROCESSING_SCRIPT,
         "runs": runs,
         "anatomical_mask": {
             "file": str(mask_path),

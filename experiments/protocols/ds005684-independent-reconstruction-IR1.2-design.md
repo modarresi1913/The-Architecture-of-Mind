@@ -143,10 +143,10 @@ An outcome-blind SPM12/Octave implementation has now completed two real-subject 
 - [Preprocessing/motion QC](../replication/qc_spm_preprocess_sub01.py)
 - [Outcome-blind design-with-motion screen](../replication/audit_ds005684_design_with_motion_sub01.py)
 - [GitHub Actions workflow](../../.github/workflows/ds005684-spm12-octave-preprocessing-pilot.yml)
-- [sub-01 workflow run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50630521646)
+- [sub-01 workflow run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50652352020)
 - [sub-03 workflow run](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/50866244783)
 
-Both runs completed successfully using SPM12 r7771 with the official Octave compatibility patch and the pinned ds005684 v1.0.1 source snapshot. Each processed four runs and retained volumes 31–862 (832 volumes/run). The sub-01 and sub-03 QC reports document output integrity, motion estimates, and design-with-motion screens. For sub-03, all 3,328 smoothed-volume payloads were checked, all four six-column motion files passed, and all eight 62-column event-plus-motion designs were full rank (condition number 161.13–330.04; zero rank failures). The sub-03 artifact ID is `17469808800`; its ZIP SHA-256 is `98b0ca6d62f480394a0defd5695827522c373cdd1a3b9bb5914a7704d09c8a66`.
+Both runs completed successfully using SPM12 r7771 with the official Octave compatibility patch and the pinned ds005684 v1.0.1 source snapshot. Each processed four runs and retained volumes 31–862 (832 volumes/run). The sub-01 and sub-03 QC reports document output integrity, motion estimates, and design-with-motion screens. For sub-03, all 3,328 smoothed-volume payloads were checked, all four six-column motion files passed, and all eight 62-column event-plus-motion designs were full rank (condition number 161.13–330.04; zero rank failures). The sub-01 artifact ID is `17378146776` (ZIP SHA-256 `14a83b50c2f0439682f0e26c0a2d58d649205ec1a88a6b97708150937842a51d`). The sub-03 artifact ID is `17469808800` (ZIP SHA-256 `98b0ca6d62f480394a0defd5695827522c373cdd1a3b9bb5914a7704d09c8a66`).
 
 These are two-subject feasibility pilots only. They do not establish cohort-wide preprocessing validity and do not authorize neural outcome analysis.
 

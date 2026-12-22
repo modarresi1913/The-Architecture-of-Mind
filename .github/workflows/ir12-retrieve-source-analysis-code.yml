@@ -46,12 +46,15 @@ jobs:
       - name: Retrieve original fMRI analysis scripts from Git-annex
         run: |
           set -euo pipefail
-          datalad -C ds005684 get --jobs 2 -- code/fmri_analysis
+          datalad -C ds005684 get --jobs 2 -- code/fmri_analysis code/task
           find -L ds005684/code/fmri_analysis -maxdepth 2 -type f -print
           test -s ds005684/code/fmri_analysis/job_preprocess_ColSim_verXXXX.m
           test -s ds005684/code/fmri_analysis/set_general_info_ColSim.m
+          test -s ds005684/code/task/task_0212_block1_CB1.sce
+          test -s ds005684/code/task/task_0212_block1_CB2.sce
           mkdir -p retrieved-source-code
           cp -L ds005684/code/fmri_analysis/*.m retrieved-source-code/
+          cp -L ds005684/code/task/*.sce retrieved-source-code/
           test -s retrieved-source-code/job_preprocess_ColSim_verXXXX.m
           test -s retrieved-source-code/set_general_info_ColSim.m
           sha256sum ds005684/code/fmri_analysis/*.m
@@ -61,7 +64,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           root=Path("retrieved-source-code")
-          for path in sorted(root.glob("*.m")):
+          for path in sorted(p for p in root.iterdir() if p.is_file()):
               print(f"\n===== BEGIN {path.name} =====")
               print(path.read_text(encoding="utf-8",errors="replace"))
               print(f"===== END {path.name} =====\n")
@@ -72,6 +75,8 @@ jobs:
           set -euo pipefail
           echo "a0b8efeb57619c50ea01ef151acf3bc6470fa03bc2e08b12b8802d985919534c  retrieved-source-code/job_preprocess_ColSim_verXXXX.m" | sha256sum -c -
           echo "79852e1b9cfa2a8c66817a37007b44d55c35393d25f606e548ca9bac2a3d119c  retrieved-source-code/set_general_info_ColSim.m" | sha256sum -c -
+          echo "b30c56a230a20951697eaaf7cae1bf7f3ba417046507e0abec4bac7e3804119f  retrieved-source-code/task_0212_block1_CB1.sce" | sha256sum -c -
+          echo "e9a5e1dfdb437f5eb14ecb1f9f6bd1ae78139314c52e2d4273656559a2015ae0  retrieved-source-code/task_0212_block1_CB2.sce" | sha256sum -c -
           git fetch origin main
           git checkout main
           git pull --ff-only origin main
@@ -79,6 +84,9 @@ jobs:
           mkdir -p "$DEST"
           cp retrieved-source-code/job_preprocess_ColSim_verXXXX.m "$DEST/"
           cp retrieved-source-code/set_general_info_ColSim.m "$DEST/"
+          mkdir -p "$DEST/task"
+          cp retrieved-source-code/task_0212_block1_CB1.sce "$DEST/task/"
+          cp retrieved-source-code/task_0212_block1_CB2.sce "$DEST/task/"
           cat > "$DEST/SOURCE_PROVENANCE.md" <<'EOF'
           # Original ds005684 fMRI analysis source
 
@@ -92,8 +100,10 @@ jobs:
           SHA-256:
           - `job_preprocess_ColSim_verXXXX.m`: `a0b8efeb57619c50ea01ef151acf3bc6470fa03bc2e08b12b8802d985919534c`
           - `set_general_info_ColSim.m`: `79852e1b9cfa2a8c66817a37007b44d55c35393d25f606e548ca9bac2a3d119c`
+          - `task/task_0212_block1_CB1.sce`: `b30c56a230a20951697eaaf7cae1bf7f3ba417046507e0abec4bac7e3804119f`
+          - `task/task_0212_block1_CB2.sce`: `e9a5e1dfdb437f5eb14ecb1f9f6bd1ae78139314c52e2d4273656559a2015ae0`
 
-          These files are preserved as source evidence and have not been edited.
+          These MATLAB and task source files are preserved as source evidence and have not been edited.
           The referenced `regressors.xlsm` workbook is not included in the pinned
           dataset's `code/fmri_analysis` directory. See the IR1.2 source-code and
           slice-timing reconciliation report for limitations and the SPM12

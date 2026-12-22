@@ -90,3 +90,49 @@ def test_ensure_folder_does_not_suppress_file_conflict(monkeypatch):
     import pytest
     with pytest.raises(RuntimeError, match="folder creation failed"):
         uploader.ensure_dropbox_folder("fake-token", "/IR1.2-ds005684/sub-03")
+
+def test_verify_dropbox_download_checks_size_and_sha256(monkeypatch):
+    import hashlib
+    import io
+
+    class FakeResponse:
+        def __init__(self, payload):
+            self.payload = io.BytesIO(payload)
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def read(self, size=-1): return self.payload.read(size)
+
+    monkeypatch.setattr(
+        uploader.urllib.request,
+        "urlopen",
+        lambda request, timeout=300: FakeResponse(b"archive-bytes"),
+    )
+    expected = hashlib.sha256(b"archive-bytes").hexdigest()
+    result = uploader.verify_dropbox_download(
+        "fake-token", "/IR1.2-ds005684/sub-03/archive.tar", 13, expected
+    )
+    assert result["downloaded_bytes"] == 13
+    assert result["downloaded_sha256"] == expected
+    assert result["byte_for_byte_verified"] is True
+
+
+def test_verify_dropbox_download_rejects_hash_mismatch(monkeypatch):
+    import io
+    import pytest
+
+    class FakeResponse:
+        def __init__(self):
+            self.payload = io.BytesIO(b"archive-bytes")
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def read(self, size=-1): return self.payload.read(size)
+
+    monkeypatch.setattr(
+        uploader.urllib.request,
+        "urlopen",
+        lambda request, timeout=300: FakeResponse(),
+    )
+    with pytest.raises(RuntimeError, match="SHA-256 mismatch"):
+        uploader.verify_dropbox_download(
+            "fake-token", "/archive.tar", 13, "0" * 64
+        )

@@ -132,6 +132,38 @@ class DropboxTarStream:
         return result
 
 
+
+def verify_dropbox_download(token: str, path: str, expected_size: int, expected_sha256: str) -> dict:
+    """Download the committed archive and verify byte count and SHA-256."""
+    request = urllib.request.Request(
+        f"{API}/files/download",
+        data=b"",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Dropbox-API-Arg": json.dumps({"path": path}, separators=(",", ":")),
+        },
+        method="POST",
+    )
+    digest = hashlib.sha256()
+    total = 0
+    try:
+        with urllib.request.urlopen(request, timeout=300) as response:
+            while True:
+                block = response.read(4 * 1024 * 1024)
+                if not block:
+                    break
+                digest.update(block)
+                total += len(block)
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:2000]
+        raise RuntimeError(f"Dropbox download verification failed ({exc.code}): {detail}") from exc
+    actual_hash = digest.hexdigest()
+    if total != expected_size:
+        raise RuntimeError(f"Dropbox retrieval size mismatch: downloaded {total}, expected {expected_size}")
+    if actual_hash != expected_sha256:
+        raise RuntimeError(f"Dropbox retrieval SHA-256 mismatch: downloaded {actual_hash}, expected {expected_sha256}")
+    return {"downloaded_bytes": total, "downloaded_sha256": actual_hash, "byte_for_byte_verified": True}
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -214,14 +246,16 @@ def main() -> int:
     actual_size = result.get("size")
     if actual_size is not None and int(actual_size) != expected_size:
         raise RuntimeError(f"Dropbox size mismatch: uploaded {actual_size}, streamed {expected_size}")
+    retrieval = verify_dropbox_download(token, result.get("path_lower", destination), expected_size, sink.archive_hash.hexdigest())
     print(json.dumps({
-        "status": "uploaded",
+        "status": "uploaded_and_retrieved_verified",
         "destination": result.get("path_display", destination),
         "file_id": result.get("id"),
         "archive_bytes": expected_size,
         "archive_sha256": sink.archive_hash.hexdigest(),
         "manifest_file_count": len(files),
         "dropbox_size_verified": actual_size is None or int(actual_size) == expected_size,
+        "retrieval_verification": retrieval,
     }, indent=2))
     return 0
 

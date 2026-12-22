@@ -37,6 +37,7 @@ AFFINE_ATOL = 1e-4
 FD_ROTATION_RADIUS_MM = 50.0
 SPM_PREPROCESSING_SCRIPT = "experiments/replication/spm_preprocess_subject_octave.m"
 EXPECTED_DATASET_SOURCE_COMMIT = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
+EXPECTED_DATASET_LABEL = "OpenNeuro ds005684 v1.0.1"
 
 
 def sha256(path: Path) -> str:
@@ -57,6 +58,8 @@ def validate_input_manifest(path: Path, expected_subject: str | None = None) -> 
             f"Input manifest subject {manifest.get('subject')!r} does not match "
             f"requested sub-{expected_subject}"
         )
+    if manifest.get("dataset") != EXPECTED_DATASET_LABEL:
+        raise ValueError(f"Input manifest dataset must be {EXPECTED_DATASET_LABEL!r}")
     if manifest.get("preprocessing_source_commit") != EXPECTED_DATASET_SOURCE_COMMIT:
         raise ValueError("Input manifest does not identify the pinned OpenNeuro v1.0.1 source commit")
     runs = manifest.get("runs", [])
@@ -94,6 +97,7 @@ def validate_input_manifest(path: Path, expected_subject: str | None = None) -> 
         "manifest": str(path),
         "runs_validated": len(records),
         "reference_policy": "SPM reference slice 1 at its actual BIDS acquisition time",
+        "dataset": EXPECTED_DATASET_LABEL,
         "dataset_source_commit": EXPECTED_DATASET_SOURCE_COMMIT,
         "runs": records,
     }

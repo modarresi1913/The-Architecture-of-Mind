@@ -12,6 +12,7 @@ from qc_spm_preprocess_sub01 import (
     expected_smoothed_volume_names,
     power_framewise_displacement,
     validate_image_header,
+    validate_input_manifest,
 )
 
 
@@ -97,3 +98,47 @@ def test_header_validator_rejects_shifted_but_internally_valid_grid(tmp_path):
 
 def test_qc_provenance_names_the_exact_invoked_spm_script():
     assert SPM_PREPROCESSING_SCRIPT == "experiments/replication/spm_preprocess_subject_octave.m"
+
+
+def _write_manifest(path, *, reference_delta_ms=0.0, reference_index=1, runs=4):
+    run_records = []
+    times = [float(i * 10) for i in range(45)]
+    for _ in range(runs):
+        run_records.append({
+            "slice_timing": {
+                "slice_timing_ms": times,
+                "spm_reference_slice_index": reference_index,
+                "spm_reference_time_ms": times[0] + reference_delta_ms,
+            }
+        })
+    path.write_text(__import__("json").dumps({"runs": run_records}), encoding="utf-8")
+
+
+def test_input_manifest_accepts_four_valid_bids_slice1_references(tmp_path):
+    path = tmp_path / "input-manifest.json"
+    _write_manifest(path)
+    result = validate_input_manifest(path)
+    assert result["status"] == "PASS"
+    assert result["runs_validated"] == 4
+    assert all(r["reference_slice_index"] == 1 for r in result["runs"])
+
+
+def test_input_manifest_rejects_median_or_other_reference_time(tmp_path):
+    path = tmp_path / "input-manifest.json"
+    _write_manifest(path, reference_delta_ms=20.0)
+    with pytest.raises(ValueError, match="does not equal BIDS slice-1 time"):
+        validate_input_manifest(path)
+
+
+def test_input_manifest_rejects_wrong_reference_slice_index(tmp_path):
+    path = tmp_path / "input-manifest.json"
+    _write_manifest(path, reference_index=8)
+    with pytest.raises(ValueError, match="reference slice must be 1"):
+        validate_input_manifest(path)
+
+
+def test_input_manifest_rejects_incomplete_four_run_manifest(tmp_path):
+    path = tmp_path / "input-manifest.json"
+    _write_manifest(path, runs=3)
+    with pytest.raises(ValueError, match="Expected four run timing records"):
+        validate_input_manifest(path)

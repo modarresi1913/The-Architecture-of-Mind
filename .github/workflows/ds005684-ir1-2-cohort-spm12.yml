@@ -4,7 +4,6 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/ds005684-ir1-2-cohort-spm12.yml"
       - "experiments/replication/split_ds005684_sub01_for_spm.py"
       - "experiments/replication/spm_preprocess_subject_octave.m"
       - "experiments/replication/qc_spm_preprocess_sub01.py"
@@ -33,10 +32,10 @@ jobs:
         # are intentionally not processed for direct cross-run voxelwise analysis.
         subject: ["01", "03", "04", "05", "07", "08", "09", "10", "11", "12", "14", "15", "16", "17", "18", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35"]
     steps:
-      - name: Checkout pinned research repository state
+      - name: Checkout immutable workflow-trigger commit
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}
 
       - name: Install pinned Python, DataLad, Octave, and SPM build dependencies
         run: |

@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: ds005684-ir1-2-cohort-spm12-main
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   subject-preprocessing:

@@ -71,3 +71,10 @@ At the latest live check:
 - Two legacy single-subject runs [51043831985](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043831985) and [51043846941](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043846941) remain in SPM preprocessing. They were started before the BIDS reference-slice correction and are not accepted as corrected evidence.
 
 The subject-selectable and Dropbox pilot workflows are now manual-dispatch only, preventing further push-triggered duplicate subject runs. The cohort workflow's future jobs are pinned to `${{ github.sha }}` for both preprocessing and aggregation checkouts; its push path filter no longer triggers on workflow-only edits. Step labels now correctly say BIDS-timing-corrected rather than source-matched. The existing queued/in-progress runs were created under earlier workflow definitions, so their manifests must be inspected before any output is accepted.
+
+
+## Corrected slice-timing regression CI
+
+The isolated BIDS reference-slice regression workflow [51047547903](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51047547903) completed successfully: **6 passed**. It verifies the 45-slice multiband rank pattern, true BIDS per-slice times, first-slice reference time, run-specific timing, and that the Octave preprocessor consumes the manifest reference metadata.
+
+The cohort workflow's split-script push trigger has been restored for future changes. Its own workflow file is excluded from push paths, and both matrix and aggregate checkouts are pinned to the immutable triggering commit for future runs.

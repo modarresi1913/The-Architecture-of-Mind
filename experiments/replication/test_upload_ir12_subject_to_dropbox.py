@@ -67,3 +67,26 @@ def test_sha256_file(tmp_path: Path):
     path = tmp_path / "sample.bin"
     path.write_bytes(b"payload")
     assert uploader.sha256_file(path) == hashlib.sha256(b"payload").hexdigest()
+
+def test_ensure_folder_accepts_only_existing_folder_conflict(monkeypatch):
+    class Response:
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+    def conflict_folder(request, timeout=60):
+        import urllib.error
+        payload = b'{"error":{".tag":"path","path":{".tag":"conflict","conflict":{".tag":"folder"}}}}'
+        raise urllib.error.HTTPError(request.full_url, 409, "conflict", {}, __import__("io").BytesIO(payload))
+    monkeypatch.setattr(uploader.urllib.request, "urlopen", conflict_folder)
+    uploader.ensure_dropbox_folder("fake-token", "/IR1.2-ds005684/sub-03")
+
+
+def test_ensure_folder_does_not_suppress_file_conflict(monkeypatch):
+    import io
+    import urllib.error
+    def conflict_file(request, timeout=60):
+        payload = b'{"error":{".tag":"path","path":{".tag":"conflict","conflict":{".tag":"file"}}}}'
+        raise urllib.error.HTTPError(request.full_url, 409, "conflict", {}, io.BytesIO(payload))
+    monkeypatch.setattr(uploader.urllib.request, "urlopen", conflict_file)
+    import pytest
+    with pytest.raises(RuntimeError, match="folder creation failed"):
+        uploader.ensure_dropbox_folder("fake-token", "/IR1.2-ds005684/sub-03")

@@ -36,7 +36,7 @@ The BIDS sidecars' timing ranks match the source pattern, and slice 1 is acquire
 - Regression tests assert first-slice reference behavior and run-specific reference timing.
 - The subject-selectable preprocessing workflow is manual-dispatch only, preventing a duplicate sub-01 push run. The 31-subject cohort workflow remains the push-triggered validation path.
 
-A fresh 31-subject outcome-blind cohort run is triggered by the corrected split/timing and SPM preprocessing code. Its result must be inspected before downstream GLM work.
+A fresh 31-subject outcome-blind cohort run [51045060838](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51045060838) was triggered by the corrected split/timing and SPM preprocessing code. At the latest observation it was still `pending` and the job-list endpoint returned no jobs; no completion is inferred. The earlier sub-01 run [51043846941](https://github.com/modarresi1913/The-Architecture-of-Mind/actions/runs/51043846941) is still running the superseded median-reference implementation and must not be used. The cohort workflow has also been updated to pin future jobs to the immutable triggering commit. The corrected cohort result must be inspected before downstream GLM work.
 
 ## Other validation and storage status
 

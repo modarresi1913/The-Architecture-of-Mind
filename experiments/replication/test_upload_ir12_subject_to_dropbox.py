@@ -1,0 +1,69 @@
+import hashlib
+from pathlib import Path
+
+import upload_ir12_subject_to_dropbox as uploader
+
+
+def test_streaming_sink_uses_session_and_preserves_offsets(monkeypatch):
+    calls = []
+
+    def fake_api(endpoint, data, token, arg=None):
+        calls.append((endpoint, bytes(data), arg))
+        if endpoint.endswith("/start"):
+            return {"session_id": "session-1"}
+        if endpoint.endswith("/finish"):
+            return {"id": "id:archive", "size": sum(len(x[1]) for x in calls)}
+        return {}
+
+    monkeypatch.setattr(uploader, "api_post", fake_api)
+    monkeypatch.setattr(uploader, "CHUNK_SIZE", 4)
+    sink = uploader.DropboxTarStream("not-a-real-token", "/IR1.2-ds005684/sub-03/archive.tar")
+    sink.write(b"abc")
+    sink.write(b"defgh")
+    result = sink.finish()
+
+    assert result["id"] == "id:archive"
+    assert [c[0] for c in calls] == [
+        "files/upload_session/start",
+        "files/upload_session/append_v2",
+        "files/upload_session/finish",
+    ]
+    assert calls[0][1] == b"abcd"
+    assert calls[1][1] == b"efgh"
+    assert calls[1][2]["cursor"]["offset"] == 4
+    assert calls[2][1] == b""
+    assert calls[2][2]["cursor"]["offset"] == 8
+    assert sink.total == 8
+    assert sink.archive_hash.hexdigest() == hashlib.sha256(b"abcdefgh").hexdigest()
+
+
+def test_small_stream_finishes_with_single_session(monkeypatch):
+    calls = []
+
+    def fake_api(endpoint, data, token, arg=None):
+        calls.append((endpoint, bytes(data), arg))
+        if endpoint.endswith("/start"):
+            return {"session_id": "small-session"}
+        if endpoint.endswith("/finish"):
+            return {"id": "id:small", "size": 3}
+        return {}
+
+    monkeypatch.setattr(uploader, "api_post", fake_api)
+    monkeypatch.setattr(uploader, "CHUNK_SIZE", 8)
+    sink = uploader.DropboxTarStream("fake", "/small.tar")
+    sink.write(b"xyz")
+    result = sink.finish()
+
+    assert result["id"] == "id:small"
+    assert [c[0] for c in calls] == [
+        "files/upload_session/start",
+        "files/upload_session/finish",
+    ]
+    assert calls[0][1] == b"xyz"
+    assert calls[1][1] == b""
+
+
+def test_sha256_file(tmp_path: Path):
+    path = tmp_path / "sample.bin"
+    path.write_bytes(b"payload")
+    assert uploader.sha256_file(path) == hashlib.sha256(b"payload").hexdigest()

@@ -175,10 +175,31 @@ jobs:
               qc= json.loads(qc_path.read_text()) if qc_path and qc_path.is_file() else None
               design=json.loads(design_paths[0].read_text()) if design_paths else None
               manifest_data=json.loads(manifest.read_text()) if manifest and manifest.is_file() else None
+              timing_errors=[]
+              if manifest_data is None:
+                  timing_status="MISSING"
+              else:
+                  runs=manifest_data.get("runs",[])
+                  if len(runs)!=4:
+                      timing_errors.append(f"expected 4 run manifests, found {len(runs)}")
+                  for run_index,run_data in enumerate(runs, start=1):
+                      timing=run_data.get("slice_timing",{})
+                      times=timing.get("slice_timing_ms",[])
+                      ref=timing.get("spm_reference_time_ms")
+                      ref_index=timing.get("spm_reference_slice_index")
+                      if len(times)!=45:
+                          timing_errors.append(f"run {run_index}: expected 45 BIDS slice times, found {len(times)}")
+                      elif ref is None or abs(float(ref)-float(times[0]))>1e-6:
+                          timing_errors.append(f"run {run_index}: reference time does not equal BIDS slice 1")
+                      if ref_index!=1:
+                          timing_errors.append(f"run {run_index}: reference slice index is not 1")
+                  timing_status="PASS" if not timing_errors else "FAIL"
               rows.append({
                 "subject":f"sub-{subject}",
                 "artifact_present":folder is not None,
                 "manifest_present":manifest_data is not None,
+                "manifest_timing_status":timing_status,
+                "manifest_timing_errors":timing_errors,
                 "preprocessing_qc_status":qc.get("status") if qc else "MISSING",
                 "design_screen_status":design.get("status") if design else "MISSING",
                 "runs_qc":len(qc.get("runs",[])) if qc else 0,
@@ -191,12 +212,14 @@ jobs:
                 "motion_gt_1_0_by_run":[r.get("framewise_displacement",{}).get("n_gt_1mm") for r in qc.get("runs",[])] if qc else [],
                 "errors":(design or {}).get("errors",[]),
               })
-          all_pass=all(r["preprocessing_qc_status"]=="PASS" and r["design_screen_status"]=="PASS_SCREEN" and r["runs_qc"]==4 and r["smoothed_volumes_checked"]==3328 and r["designs_evaluated"]==8 and r["rank_failures"]==0 for r in rows)
+          all_pass=all(r["manifest_timing_status"]=="PASS" and r["preprocessing_qc_status"]=="PASS" and r["design_screen_status"]=="PASS_SCREEN" and r["runs_qc"]==4 and r["smoothed_volumes_checked"]==3328 and r["designs_evaluated"]==8 and r["rank_failures"]==0 for r in rows)
           summary={
             "dataset":"OpenNeuro ds005684 v1.0.1",
             "source_commit":"87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0",
             "primary_geometry_eligible_subjects_expected":31,
             "subjects_with_artifacts":sum(r["artifact_present"] for r in rows),
+            "subjects_manifest_timing_pass":sum(r["manifest_timing_status"]=="PASS" for r in rows),
+            "subjects_manifest_timing_fail":sum(r["manifest_timing_status"]=="FAIL" for r in rows),
             "subjects_preprocessing_qc_pass":sum(r["preprocessing_qc_status"]=="PASS" for r in rows),
             "subjects_design_screen_pass":sum(r["design_screen_status"]=="PASS_SCREEN" for r in rows),
             "subjects_fully_passed":sum(r["preprocessing_qc_status"]=="PASS" and r["design_screen_status"]=="PASS_SCREEN" and r["runs_qc"]==4 and r["smoothed_volumes_checked"]==3328 and r["designs_evaluated"]==8 and r["rank_failures"]==0 for r in rows),
@@ -217,7 +240,7 @@ jobs:
           out.mkdir(parents=True,exist_ok=True)
           (out/"cohort-preprocessing-qc-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           with (out/"cohort-preprocessing-qc-register.csv").open("w",newline="") as f:
-              w=csv.DictWriter(f,fieldnames=["subject","artifact_present","manifest_present","preprocessing_qc_status","design_screen_status","runs_qc","smoothed_volumes_checked","designs_evaluated","rank_failures","condition_number_max","mean_fd_by_run","motion_gt_0_5_by_run","motion_gt_1_0_by_run","errors"])
+              w=csv.DictWriter(f,fieldnames=["subject","artifact_present","manifest_present","manifest_timing_status","manifest_timing_errors","preprocessing_qc_status","design_screen_status","runs_qc","smoothed_volumes_checked","designs_evaluated","rank_failures","condition_number_max","mean_fd_by_run","motion_gt_0_5_by_run","motion_gt_1_0_by_run","errors"])
               w.writeheader()
               for r in rows: w.writerow({k:json.dumps(v) if isinstance(v,(list,dict)) else v for k,v in r.items()})
           print(json.dumps({k:v for k,v in summary.items() if k!="participants"},indent=2))

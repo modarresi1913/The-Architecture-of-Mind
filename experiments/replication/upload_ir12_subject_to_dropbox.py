@@ -4,23 +4,71 @@
 The archive is built as a streaming tar (no second multi-GB local copy). Dropbox
 upload sessions receive fixed-size chunks. The script never prints the access
 token and verifies the returned Dropbox file size against the streamed byte
-count. Set DROPBOX_ACCESS_TOKEN only through a secure environment/CI secret.
+count. Prefer DROPBOX_APP_KEY, DROPBOX_APP_SECRET, and DROPBOX_REFRESH_TOKEN as
+secure CI secrets. A short-lived DROPBOX_ACCESS_TOKEN is supported only as a
+temporary fallback.
 """
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import io
 import json
 import os
 import tarfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 API = "https://content.dropboxapi.com/2"
 RPC_API = "https://api.dropboxapi.com/2"
 CHUNK_SIZE = 8 * 1024 * 1024
+
+
+def get_dropbox_access_token() -> str:
+    """Return a fresh Dropbox access token, refreshing with offline OAuth credentials."""
+    app_key = os.environ.get("DROPBOX_APP_KEY")
+    app_secret = os.environ.get("DROPBOX_APP_SECRET")
+    refresh_token = os.environ.get("DROPBOX_REFRESH_TOKEN")
+    if app_key and app_secret and refresh_token:
+        credentials = base64.b64encode(f"{app_key}:{app_secret}".encode()).decode()
+        body = urllib.parse.urlencode({
+            "grant_type": "refresh_token",
+            "refresh_token": refresh_token,
+        }).encode()
+        request = urllib.request.Request(
+            "https://api.dropbox.com/oauth2/token",
+            data=body,
+            headers={
+                "Authorization": f"Basic {credentials}",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=60) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="replace")[:1000]
+            raise RuntimeError(
+                f"Dropbox OAuth refresh failed ({exc.code}); verify the app key, "
+                f"app secret, refresh token, and offline access configuration: {detail}"
+            ) from exc
+        token = payload.get("access_token")
+        if not token:
+            raise RuntimeError("Dropbox OAuth refresh response did not contain an access_token")
+        return token
+
+    # Compatibility fallback for a manually supplied short-lived token.
+    token = os.environ.get("DROPBOX_ACCESS_TOKEN")
+    if token:
+        return token
+    raise RuntimeError(
+        "Configure DROPBOX_APP_KEY, DROPBOX_APP_SECRET, and DROPBOX_REFRESH_TOKEN "
+        "as GitHub Actions secrets (preferred), or temporarily set DROPBOX_ACCESS_TOKEN"
+    )
 
 
 def api_post(endpoint: str, data: bytes, token: str, arg: dict | None = None) -> dict:
@@ -209,9 +257,7 @@ def main() -> int:
     args = parser.parse_args()
     if len(args.subject) != 2 or not args.subject.isdigit():
         parser.error("--subject must be a two-digit label")
-    token = os.environ.get("DROPBOX_ACCESS_TOKEN")
-    if not token:
-        raise RuntimeError("DROPBOX_ACCESS_TOKEN is not set; configure it as a GitHub Actions secret")
+    token = get_dropbox_access_token()
     work = args.work_root.resolve()
     files = collect_files(work)
     manifest = {

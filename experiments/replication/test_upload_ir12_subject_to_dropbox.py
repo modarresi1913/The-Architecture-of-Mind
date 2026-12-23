@@ -136,3 +136,41 @@ def test_verify_dropbox_download_rejects_hash_mismatch(monkeypatch):
         uploader.verify_dropbox_download(
             "fake-token", "/archive.tar", 13, "0" * 64
         )
+
+
+
+def test_get_dropbox_access_token_uses_refresh_credentials(monkeypatch):
+    import io
+    import json
+
+    captured = {}
+    class FakeResponse:
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def read(self): return json.dumps({"access_token": "fresh-token"}).encode()
+
+    def fake_urlopen(request, timeout=60):
+        captured["url"] = request.full_url
+        captured["headers"] = request.headers
+        captured["body"] = request.data.decode()
+        return FakeResponse()
+
+    monkeypatch.setattr(uploader.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setenv("DROPBOX_APP_KEY", "test-app-key")
+    monkeypatch.setenv("DROPBOX_APP_SECRET", "test-app-secret")
+    monkeypatch.setenv("DROPBOX_REFRESH_TOKEN", "test-refresh-token")
+    monkeypatch.setenv("DROPBOX_ACCESS_TOKEN", "expired-token")
+
+    assert uploader.get_dropbox_access_token() == "fresh-token"
+    assert captured["url"] == "https://api.dropbox.com/oauth2/token"
+    assert "grant_type=refresh_token" in captured["body"]
+    assert "refresh_token=test-refresh-token" in captured["body"]
+    assert captured["headers"]["Authorization"].startswith("Basic ")
+
+
+def test_get_dropbox_access_token_falls_back_to_access_token(monkeypatch):
+    monkeypatch.delenv("DROPBOX_APP_KEY", raising=False)
+    monkeypatch.delenv("DROPBOX_APP_SECRET", raising=False)
+    monkeypatch.delenv("DROPBOX_REFRESH_TOKEN", raising=False)
+    monkeypatch.setenv("DROPBOX_ACCESS_TOKEN", "temporary-token")
+    assert uploader.get_dropbox_access_token() == "temporary-token"

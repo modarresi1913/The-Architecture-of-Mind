@@ -1,4 +1,4 @@
-name: IR1.2 verified derivative transfer to Dropbox
+name: IR1.2 SPM12 preprocessing and durable GitHub artifact
 
 on:
   push:
@@ -60,19 +60,6 @@ jobs:
           pytest -q \
             experiments/replication/test_ds005684_spm_multiband_timing.py \
             experiments/replication/test_qc_spm_preprocess_sub01.py \
-            experiments/replication/test_upload_ir12_subject_to_dropbox.py
-
-      - name: Validate Dropbox refresh credentials are configured
-        env:
-          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
-          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
-          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
-        run: |
-          set -euo pipefail
-          test -n "$DROPBOX_APP_KEY" || { echo "Missing DROPBOX_APP_KEY repository secret"; exit 1; }
-          test -n "$DROPBOX_APP_SECRET" || { echo "Missing DROPBOX_APP_SECRET repository secret"; exit 1; }
-          test -n "$DROPBOX_REFRESH_TOKEN" || { echo "Missing DROPBOX_REFRESH_TOKEN repository secret"; exit 1; }
-          echo "Dropbox offline OAuth credentials are configured."
 
       - name: Retrieve pinned OpenNeuro v1.0.1 subject inputs
         env:
@@ -147,27 +134,67 @@ jobs:
           print("Pre-upload preprocessing QC passed: four runs, 3328 smoothed volumes.")
           PY
 
-      - name: Stream derivatives to Dropbox and verify retrieval SHA-256
+      - name: Build derivative SHA-256 manifest
         env:
-          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
-          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
-          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
-          DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
           SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
-          python experiments/replication/upload_ir12_subject_to_dropbox.py --work-root work --subject "$SUBJECT" | tee dropbox-transfer-verification.json
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path("work")
+          subject = os.environ["SUBJECT"]
+          volumes = sorted(root.glob("EPIs/*/swar*.nii"))
+          motion = sorted(root.glob("EPIs/*/rp_*.txt"))
+          assert len(volumes) == 3328, f"Expected 3328 smoothed volumes, found {len(volumes)}"
+          assert len(motion) == 4, f"Expected 4 motion files, found {len(motion)}"
+          required = [
+              root / "input-manifest.json",
+              root / "preprocessing-qc.json",
+              root / "3D" / "wBrainmask.nii",
+              root / "spm-preprocessing.log",
+          ]
+          for p in required:
+              assert p.is_file(), f"Missing required derivative/support file: {p}"
+          selected = volumes + motion + required
+          selected += sorted((root / "bids-events").rglob("*")) if (root / "bids-events").exists() else []
+          selected += sorted((root / "design-with-motion").rglob("*")) if (root / "design-with-motion").exists() else []
+          selected = sorted({p for p in selected if p.is_file()})
+          records = []
+          for p in selected:
+              h = hashlib.sha256()
+              with p.open("rb") as f:
+                  for chunk in iter(lambda: f.read(8 * 1024 * 1024), b""):
+                      h.update(chunk)
+              records.append({"path": str(p), "bytes": p.stat().st_size, "sha256": h.hexdigest()})
+          manifest = {
+              "subject": f"sub-{subject}",
+              "status": "PASS",
+              "artifact_scope": "SPM12 preprocessing derivatives and provenance; no GLM or neural outcome analysis",
+              "smoothed_volume_count": len(volumes),
+              "motion_file_count": len(motion),
+              "file_count": len(records),
+              "total_bytes": sum(x["bytes"] for x in records),
+              "files": records,
+          }
+          (root / "derivative-sha256-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          print(json.dumps({k:v for k,v in manifest.items() if k != "files"}, indent=2))
+          PY
 
-      - name: Preserve transfer verification receipt
-        if: always()
+      - name: Upload verified SPM12 derivatives and provenance
         uses: actions/upload-artifact@v4
         with:
-          name: ir12-dropbox-transfer-sub-${{ inputs.subject || '03' }}-receipt
+          name: ir12-spm12-derivatives-sub-${{ inputs.subject || '03' }}
           path: |
-            dropbox-transfer-verification.json
-            work/dropbox-upload-manifest.json
-            work/preprocessing-qc.json
+            work/EPIs/*/swar*.nii
+            work/EPIs/*/rp_*.txt
+            work/3D/
+            work/bids-events/
             work/input-manifest.json
+            work/preprocessing-qc.json
             work/design-with-motion/
-          if-no-files-found: warn
+            work/spm-preprocessing.log
+            work/derivative-sha256-manifest.json
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 90

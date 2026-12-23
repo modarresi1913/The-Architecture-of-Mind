@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/ds005684-ir12-dropbox-derivatives.yml"
+      - "experiments/replication/upload_ir12_subject_to_dropbox.py"
+      - "experiments/replication/test_upload_ir12_subject_to_dropbox.py"
   workflow_dispatch:
     inputs:
       subject:
@@ -135,6 +137,9 @@ jobs:
 
       - name: Stream derivatives to Dropbox and verify retrieval SHA-256
         env:
+          DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
+          DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
+          DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
           DROPBOX_ACCESS_TOKEN: ${{ secrets.DROPBOX_ACCESS_TOKEN }}
           SUBJECT: ${{ inputs.subject || '03' }}
         run: |

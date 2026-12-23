@@ -65,6 +65,10 @@ jobs:
           SUBJECT: ${{ inputs.subject || '03' }}
         run: |
           set -euo pipefail
+          # DataLad initializes a local git-annex branch and requires an identity.
+          # This identity is confined to the ephemeral CI runner.
+          git config --global user.name "IR1.2 CI"
+          git config --global user.email "ir1.2-ci@users.noreply.github.com"
           datalad install https://github.com/OpenNeuroDatasets/ds005684.git ds005684
           git -C ds005684 checkout --detach 87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0
           test "$(git -C ds005684 rev-parse HEAD)" = "87ac231ed1d282d5e1e5d1bd7d210e65ae1152a0"
